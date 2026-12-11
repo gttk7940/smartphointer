@@ -10,12 +10,12 @@
     "deploy": "gcloud run deploy smartphointer-signaling --project smartphointer --source . --region asia-northeast1 --allow-unauthenticated --min-instances 0 --max-instances 1 --memory 256Mi --cpu 1"
   },
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0",
-    "@types/ws": "^8.18.1",
-    "tsx": "^4.20.5",
-    "typescript": "~5.9.3"
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
   }
 }
