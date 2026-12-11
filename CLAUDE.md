@@ -64,6 +64,8 @@ smartphointer/
 ├── CLAUDE.md                  本ファイル（仕様 + 実装ガイド）
 ├── README.md                  使い方
 ├── .github/workflows/deploy.yml  main への push で apps を GitHub Pages へ自動デプロイ
+├── .github/workflows/deploy-server.yml  main への push で server/ に変更があれば Cloud Run へ自動デプロイ（Workload Identity 連携）
+├── docs/server-deploy-setup.md  上記の自動デプロイに必要な Google Cloud / GitHub の初期設定手順
 ├── apps/                      モニター・コントローラを兼ねる SPA（Vite + React 19）
 │   ├── src/
 │   │   ├── main.tsx           エントリ（ChakraProvider でラップ）

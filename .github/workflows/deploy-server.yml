@@ -1,0 +1,53 @@
+# シグナリングサーバ（server/）を Cloud Run へデプロイする
+# 認証には Workload Identity 連携を使う。初回の準備は docs/server-deploy-setup.md を参照
+name: Deploy signaling server to Cloud Run
+
+on:
+  # main への push のうち、server/ かこのファイルが変わったときだけ動く
+  push:
+    branches: ['main']
+    paths:
+      - 'server/**'
+      - '.github/workflows/deploy-server.yml'
+
+  # Actions タブから手動でも実行できる
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # GitHub から一時的な証明書（OIDC トークン）を受け取るために必要
+  id-token: write
+
+# デプロイ中に次の push が来ても、途中で止めずに順番に実行する
+concurrency:
+  group: 'cloud-run'
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v3
+      # server/package.json の deploy スクリプトと同じ設定でデプロイする。
+      # ただし --allow-unauthenticated は付けない。サービスはすでに公開済みで、
+      # 公開設定を変える権限（run.admin）をデプロイ用アカウントに与えずに済むため。
+      - name: Deploy
+        working-directory: server
+        run: >-
+          gcloud run deploy smartphointer-signaling
+          --project smartphointer
+          --source .
+          --region asia-northeast1
+          --min-instances 0
+          --max-instances 1
+          --memory 256Mi
+          --cpu 1
+          --quiet

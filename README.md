@@ -36,7 +36,7 @@ localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://local
 ## デプロイ
 **apps（GitHub Pages）** — main への push を契機に GitHub Actions（`.github/workflows/deploy.yml`）が自動でビルドと Pages へのアップロードを行います。ビルド時に GitHub Actions のリポジトリ Variables `VITE_SIGNALING_URL`（`wss://...`）が埋め込まれます。
 
-**server（Cloud Run）** — `cd server && npm run deploy` を手動で実行。デプロイ先: `smartphointer-signaling`（asia-northeast1, min 0 / max 1, 256Mi, 1 CPU）。URL が変わったら GitHub Actions Variables の `VITE_SIGNALING_URL` を更新し、apps を再デプロイ。
+**server（Cloud Run）** — main への push のうち `server/` に変更があるとき、GitHub Actions（`.github/workflows/deploy-server.yml`）が自動でデプロイします。初回だけ Google Cloud と GitHub の準備が必要です（`docs/server-deploy-setup.md`）。手元から `cd server && npm run deploy` で手動デプロイもできます。デプロイ先: `smartphointer-signaling`（asia-northeast1, min 0 / max 1, 256Mi, 1 CPU）。URL が変わったら GitHub Actions Variables の `VITE_SIGNALING_URL` を更新し、apps を再デプロイ。
 
 ## シグナリングサーバ仕様
 - 接続 URL: `ws://localhost:8080/?room=<id>` または `wss://<Cloud Run URL>/?room=<id>`
