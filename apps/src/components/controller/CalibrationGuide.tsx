@@ -26,7 +26,7 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
           <Text textStyle="sm" fontWeight="bold">
             {currentStep} / {totalSteps}
           </Text>
-          <Progress.Root value={currentStep} max={totalSteps} w={16}>
+          <Progress.Root value={currentStep} max={totalSteps} w={16} colorPalette="red">
             <Progress.Track>
               <Progress.Range />
             </Progress.Track>
@@ -42,7 +42,7 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
           下のボタンを押してください
         </Text>
       </Center>
-      <Button size="xl" w="full" onClick={onConfirm}>
+      <Button size="xl" w="full" colorPalette="red" onClick={onConfirm}>
         モニターの{cornerLabel}を指しています
       </Button>
     </Flex>
