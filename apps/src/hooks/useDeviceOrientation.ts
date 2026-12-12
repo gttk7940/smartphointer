@@ -6,11 +6,13 @@ import type {
 
 export type UseDeviceOrientation = {
   orientation: DeviceOrientationData | null
+  isPermitted: boolean
   handleRequestDeviceOrientationPermission: () => void
 }
 
 export const useDeviceOrientation = (): UseDeviceOrientation => {
   const [orientation, setOrientation] = useState<DeviceOrientationData | null>(null)
+  const [isPermitted, setIsPermitted] = useState(false)
   const isListeningRef = useRef(false)
 
   const handleDeviceOrientation = useCallback((event: DeviceOrientationEvent) => {
@@ -25,6 +27,7 @@ export const useDeviceOrientation = (): UseDeviceOrientation => {
     if (isListeningRef.current) return
     window.addEventListener('deviceorientation', handleDeviceOrientation)
     isListeningRef.current = true
+    setIsPermitted(true)
   }, [handleDeviceOrientation])
 
   const handleRequestDeviceOrientationPermission = useCallback(() => {
@@ -57,6 +60,7 @@ export const useDeviceOrientation = (): UseDeviceOrientation => {
 
   return {
     orientation,
+    isPermitted,
     handleRequestDeviceOrientationPermission,
   }
 }

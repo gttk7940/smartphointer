@@ -8,11 +8,13 @@ import { getSignalingUrl } from '../../domain/signaling'
 import { usePointer } from '../../hooks/usePointer'
 import { AppHeader } from '../common/AppHeader'
 import { NoRoomScreen } from './NoRoomScreen'
-import { ControlScreen } from './ControlScreen'
+import { SensorPermissionScreen } from './SensorPermissionScreen'
+import { CalibrationScreen } from './CalibrationScreen'
+import { ReadyScreen } from './ReadyScreen'
 
 export const Controller: FC = () => {
   const roomId = useRoomId()
-  const { orientation, handleRequestDeviceOrientationPermission } =
+  const { orientation, isPermitted, handleRequestDeviceOrientationPermission } =
     useDeviceOrientation()
   const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
     usePointer(orientation)
@@ -27,20 +29,27 @@ export const Controller: FC = () => {
     send(JSON.stringify({ type: 'pointer', payload: position }))
   }, [isConnected, position, roomId, send])
 
+  const renderScreen = () => {
+    if (!roomId) return <NoRoomScreen />
+    if (!isPermitted) {
+      return (
+        <SensorPermissionScreen onRequestPermission={handleRequestDeviceOrientationPermission} />
+      )
+    }
+    switch (step) {
+      case 'topLeft':
+        return <CalibrationScreen corner="topLeft" onConfirm={confirmTopLeft} />
+      case 'bottomRight':
+        return <CalibrationScreen corner="bottomRight" onConfirm={confirmBottomRight} />
+      case 'done':
+        return <ReadyScreen onRecalibrate={startCalibration} />
+    }
+  }
+
   return (
     <VStack minH="100vh" p={5} gap={5}>
       <AppHeader isConnected={isConnected} />
-      {roomId ? (
-        <ControlScreen
-          step={step}
-          onRequestPermission={handleRequestDeviceOrientationPermission}
-          onStartCalibration={startCalibration}
-          onConfirmTopLeft={confirmTopLeft}
-          onConfirmBottomRight={confirmBottomRight}
-        />
-      ) : (
-        <NoRoomScreen />
-      )}
+      {renderScreen()}
     </VStack>
   )
 }

@@ -11,7 +11,7 @@ type CalibrationPoint = {
   beta: number
 }
 
-export type CalibrationStep = 'idle' | 'topLeft' | 'bottomRight'
+export type CalibrationStep = 'topLeft' | 'bottomRight' | 'done'
 
 const toPointerPositionFromOrientation = (
   orientation: DeviceOrientationData | null,
@@ -28,7 +28,7 @@ const toPointerPositionFromOrientation = (
 
 export const usePointer = (orientation: DeviceOrientationData | null) => {
   const [calibration, setCalibration] = useState<PointerCalibration | null>(null)
-  const [step, setStep] = useState<CalibrationStep>('idle')
+  const [step, setStep] = useState<CalibrationStep>('topLeft')
   const [topLeft, setTopLeft] = useState<CalibrationPoint | null>(null)
 
   const startCalibration = useCallback(() => {
@@ -54,7 +54,7 @@ export const usePointer = (orientation: DeviceOrientationData | null) => {
     if (alpha === null || alpha === undefined) return
     if (beta === null || beta === undefined) return
     setCalibration({ topLeft, bottomRight: { alpha, beta } })
-    setStep('idle')
+    setStep('done')
   }, [orientation, topLeft])
 
   const position = useMemo(
