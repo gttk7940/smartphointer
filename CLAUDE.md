@@ -86,9 +86,9 @@ smartphointer/
 │   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
 │   │   │   │   └── Clicker.tsx               調整完了後の操作画面
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
-│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerCanvas に渡す
+│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
-│   │   │       └── PointerCanvas.tsx 接続後の画面。白背景に赤い円を描画
+│   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
@@ -112,7 +112,7 @@ smartphointer/
 4. 接続後すぐ `{type:'ready'}` を送信。両者が `ready` を受け取ると Initiator（Monitor）が offer を作成
 5. offer/answer/candidate を WebSocket 経由で交換し RTCDataChannel `signaling` を確立
 6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` を流す
-7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を ±100 にマッピング → Monitor の Canvas へ
+7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を ±100 にマッピング → Monitor の PointerLayer へ
 
 ## 既知の特性・注意点
 
