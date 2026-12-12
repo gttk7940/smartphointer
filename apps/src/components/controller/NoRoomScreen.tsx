@@ -1,7 +1,6 @@
 import type { FC } from 'react'
 import { Text, VStack } from '@chakra-ui/react'
 
-// URL に ?room が無いとき（QR を読み取らずに開いたとき）の案内画面。
 export const NoRoomScreen: FC = () => {
   return (
     <VStack>

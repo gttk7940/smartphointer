@@ -10,7 +10,6 @@ type ControlScreenProps = {
   onConfirmBottomRight: () => void
 }
 
-// センサの許可と位置の調整を行う画面。
 export const ControlScreen: FC<ControlScreenProps> = ({
   step,
   onRequestPermission,

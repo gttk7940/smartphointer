@@ -10,7 +10,6 @@ import { AppHeader } from '../common/AppHeader'
 import { NoRoomScreen } from './NoRoomScreen'
 import { ControlScreen } from './ControlScreen'
 
-// スマホ側の親コンポーネント。状態を持ち、どの画面を表示するかを決める。
 export const Controller: FC = () => {
   const roomId = useRoomId()
   const { orientation, handleRequestDeviceOrientationPermission } =

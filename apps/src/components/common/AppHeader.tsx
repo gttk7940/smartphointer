@@ -5,7 +5,6 @@ type AppHeaderProps = {
   isConnected: boolean
 }
 
-// PC とスマホで共通のヘッダー。アプリ名と接続状態を表示する。
 export const AppHeader: FC<AppHeaderProps> = ({ isConnected }) => {
   return (
     <Flex as="header" w="full" align="center" justify="space-between">
