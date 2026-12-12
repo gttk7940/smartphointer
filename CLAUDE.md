@@ -56,7 +56,7 @@
     2. 位置調整 1/2（「左上端を指しています」ボタン）
     3. 位置調整 2/2（「右下端を指しています」ボタン）
     4. 調整完了
-- ヘッダーのメニュー: 「使い方」
+- ヘッダーのメニュー: 「使い方」「位置の調整をやり直す」（センサの許可後のみ。選ぶと 2 に戻る）
 - ジャイロセンサには DeviceOrientationEvent を使う
     - https://developer.mozilla.org/ja/docs/Web/API/DeviceOrientationEvent
 
