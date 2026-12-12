@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import { Badge, Circle, Flex, Heading, HStack, IconButton, Menu, Portal } from '@chakra-ui/react'
 import { LuEllipsisVertical } from 'react-icons/lu'
 import { HowToUseDialog } from './HowToUseDialog'
+import { DisconnectDialog } from './DisconnectDialog'
 
 export type AppHeaderMenuItem = {
   value: string
@@ -13,10 +14,16 @@ export type AppHeaderMenuItem = {
 type AppHeaderProps = {
   isConnected: boolean
   menuItems?: AppHeaderMenuItem[]
+  // 確認ダイアログの説明文は PC とスマホで違うため、呼び出し側から渡す
+  disconnect?: {
+    description: string
+    onConfirm: () => void
+  }
 }
 
-export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [] }) => {
+export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], disconnect }) => {
   const [isHowToUseOpen, setIsHowToUseOpen] = useState(false)
+  const [isDisconnectOpen, setIsDisconnectOpen] = useState(false)
 
   return (
     <Flex as="header" w="full" align="center" justify="space-between">
@@ -47,12 +54,32 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [] }) =
                     {item.label}
                   </Menu.Item>
                 ))}
+                {disconnect && (
+                  <Menu.Item
+                    value="disconnect"
+                    color="fg.error"
+                    onSelect={() => setIsDisconnectOpen(true)}
+                  >
+                    接続を切る
+                  </Menu.Item>
+                )}
               </Menu.Content>
             </Menu.Positioner>
           </Portal>
         </Menu.Root>
       </HStack>
       <HowToUseDialog open={isHowToUseOpen} onClose={() => setIsHowToUseOpen(false)} />
+      {disconnect && (
+        <DisconnectDialog
+          open={isDisconnectOpen}
+          description={disconnect.description}
+          onConfirm={() => {
+            setIsDisconnectOpen(false)
+            disconnect.onConfirm()
+          }}
+          onClose={() => setIsDisconnectOpen(false)}
+        />
+      )}
     </Flex>
   )
 }

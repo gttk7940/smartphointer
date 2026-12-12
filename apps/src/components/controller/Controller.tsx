@@ -11,6 +11,7 @@ import { QrScanGuide } from './QrScanGuide'
 import { SensorPermissionGuide } from './SensorPermissionGuide'
 import { CalibrationGuide } from './CalibrationGuide'
 import { Clicker } from './Clicker'
+import { DisconnectedGuide } from './DisconnectedGuide'
 
 export const Controller: FC = () => {
   const roomId = useRoomId()
@@ -18,7 +19,7 @@ export const Controller: FC = () => {
     useDeviceOrientation()
   const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
     usePointer(orientation)
-  const { send, isConnected } = useWebRtcDataChannel({
+  const { send, disconnect, isConnected, isDisconnected } = useWebRtcDataChannel({
     roomId,
     isInitiator: false,
     signalingUrl: getSignalingUrl(),
@@ -30,10 +31,11 @@ export const Controller: FC = () => {
   }, [isConnected, position, roomId, send])
 
   // センサの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
-  const canRecalibrate = roomId !== null && isPermitted
+  const canRecalibrate = roomId !== null && isPermitted && !isDisconnected
 
   const renderScreen = () => {
     if (!roomId) return <QrScanGuide />
+    if (isDisconnected) return <DisconnectedGuide />
     if (!isPermitted) {
       return (
         <SensorPermissionGuide onRequestPermission={handleRequestDeviceOrientationPermission} />
@@ -58,6 +60,15 @@ export const Controller: FC = () => {
           canRecalibrate
             ? [{ value: 'recalibrate', label: '位置の調整をやり直す', onSelect: startCalibration }]
             : []
+        }
+        disconnect={
+          isConnected
+            ? {
+                description:
+                  '接続を切ってよろしいですか？もう一度使うときは、モニターに表示された QR コードをスマホのカメラで読み取ってください。',
+                onConfirm: disconnect,
+              }
+            : undefined
         }
       />
       {renderScreen()}
