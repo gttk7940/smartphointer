@@ -36,7 +36,7 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
         </HStack>
       </Flex>
       <VStack flex="1" justify="center" gap={8}>
-        <Image src={illustration} alt="" w="64" />
+        <Image src={illustration} alt="" w="52" />
         <Text textAlign="center" fontSize="xl" fontWeight="bold">
           スマホの上部を
           <br />
