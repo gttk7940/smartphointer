@@ -35,17 +35,21 @@ export const Monitor: FC = () => {
     }
   }, [])
 
-  const { isConnected } = useWebRtcDataChannel({
+  const { disconnect, connectionStatus } = useWebRtcDataChannel({
     roomId,
     isInitiator: true,
     signalingUrl: getSignalingUrl(),
     onMessage: handleMessage,
   })
+  const isConnected = connectionStatus === 'connected'
 
   return (
     <Box position="relative" h="100dvh" bg="bg">
       <Box position="absolute" top="0" insetX="0" px={8} py={3}>
-        <AppHeader isConnected={isConnected} />
+        <AppHeader
+          isConnected={isConnected}
+          onDisconnect={isConnected ? disconnect : undefined}
+        />
       </Box>
       {isConnected ? (
         <PointerLayer position={position} />
