@@ -15,7 +15,7 @@ export const SensorPermissionGuide: FC<SensorPermissionGuideProps> = ({
         センサの許可
       </Heading>
       <VStack flex="1" justify="center" gap={7}>
-        <Image src={phoneMotion} alt="" />
+        <Image src={phoneMotion} alt="" w="44" />
         <Text textAlign="center" fontSize="lg" fontWeight="bold">
           下のボタンを押して
           <br />
