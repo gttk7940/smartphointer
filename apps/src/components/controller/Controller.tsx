@@ -7,14 +7,16 @@ import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { usePointer } from '../../hooks/usePointer'
 import { AppHeader } from '../common/AppHeader'
-import { NoRoomScreen } from './NoRoomScreen'
-import { ControlScreen } from './ControlScreen'
+import { QrScanGuide } from './QrScanGuide'
+import { SensorPermissionGuide } from './SensorPermissionGuide'
+import { CalibrationGuide } from './CalibrationGuide'
+import { Clicker } from './Clicker'
 
 export const Controller: FC = () => {
   const roomId = useRoomId()
-  const { orientation, handleRequestDeviceOrientationPermission } =
+  const { orientation, isPermitted, handleRequestDeviceOrientationPermission } =
     useDeviceOrientation()
-  const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
+  const { position, step, confirmTopLeft, confirmBottomRight } =
     usePointer(orientation)
   const { send, isConnected } = useWebRtcDataChannel({
     roomId,
@@ -27,20 +29,27 @@ export const Controller: FC = () => {
     send(JSON.stringify({ type: 'pointer', payload: position }))
   }, [isConnected, position, roomId, send])
 
+  const renderScreen = () => {
+    if (!roomId) return <QrScanGuide />
+    if (!isPermitted) {
+      return (
+        <SensorPermissionGuide onRequestPermission={handleRequestDeviceOrientationPermission} />
+      )
+    }
+    switch (step) {
+      case 'topLeft':
+        return <CalibrationGuide corner="topLeft" onConfirm={confirmTopLeft} />
+      case 'bottomRight':
+        return <CalibrationGuide corner="bottomRight" onConfirm={confirmBottomRight} />
+      case 'done':
+        return <Clicker />
+    }
+  }
+
   return (
     <VStack minH="100vh" p={5} gap={5}>
       <AppHeader isConnected={isConnected} />
-      {roomId ? (
-        <ControlScreen
-          step={step}
-          onRequestPermission={handleRequestDeviceOrientationPermission}
-          onStartCalibration={startCalibration}
-          onConfirmTopLeft={confirmTopLeft}
-          onConfirmBottomRight={confirmBottomRight}
-        />
-      ) : (
-        <NoRoomScreen />
-      )}
+      {renderScreen()}
     </VStack>
   )
 }

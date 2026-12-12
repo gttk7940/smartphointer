@@ -32,9 +32,10 @@
 
 1. モニターアプリを PC で開く
 2. スマホでカメラを開き、モニターアプリに表示された QR コードを読み取るとコントローラアプリが起動し、モニターアプリと P2P 通信を開始する
-3. スマホのジャイロセンサの使用を許可されていない場合、コントローラアプリの「センサの使用を許可」を押すことでユーザに許可を求める
-4. コントローラアプリの「位置を調整」ボタンを押すと、コントローラに「左上端を指しています」「右下端を指しています」ボタンが順に表示される。スマホをモニターアプリ画面の左上端／右下端に向けた状態でそれぞれを押すと、ジャイロセンサが較正される
-5. P2P 通信が切断されたら、モニターアプリは再び QR コードが表示される
+3. コントローラアプリの「センサの使用を許可」を押すと、ユーザにジャイロセンサの使用許可を求める
+4. 許可されると、コントローラに「左上端を指しています」「右下端を指しています」ボタンが 1 画面ずつ順に表示される。スマホをモニターアプリ画面の左上端／右下端に向けた状態でそれぞれを押すと、ジャイロセンサが較正される
+5. 較正が終わると完了画面になる
+6. P2P 通信が切断されたら、モニターアプリは再び QR コードが表示される
 
 ## 仕様
 
@@ -49,9 +50,11 @@
 
 ### コントローラアプリ
 
-- 画面に表示されるのは以下
-    - 「センサの使用を許可」ボタン
-    - 「位置を調整」ボタン（押すと「左上端を指しています」ボタンと「右下端を指しています」ボタンが順に表示される）
+- 画面は次の順に切り替わる
+    1. センサの許可（「センサの使用を許可」ボタン）
+    2. 位置調整 1/2（「左上端を指しています」ボタン）
+    3. 位置調整 2/2（「右下端を指しています」ボタン）
+    4. 調整完了
 - ジャイロセンサには DeviceOrientationEvent を使う
     - https://developer.mozilla.org/ja/docs/Web/API/DeviceOrientationEvent
 
@@ -74,8 +77,10 @@ smartphointer/
 │   │   │   │   └── AppHeader.tsx アプリ名と接続状態を表示する共通ヘッダー
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
-│   │   │   │   ├── NoRoomScreen.tsx  ?room が無いときの案内
-│   │   │   │   └── ControlScreen.tsx センサ許可ボタンとキャリブ UI
+│   │   │   │   ├── QrScanGuide.tsx           ?room が無いとき、QR を読み取るよう案内
+│   │   │   │   ├── SensorPermissionGuide.tsx センサの許可を案内
+│   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
+│   │   │   │   └── Clicker.tsx               調整完了後の操作画面
 │   │   │   └── PointerCanvas.tsx 白背景に赤い円を描画
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
@@ -84,7 +89,7 @@ smartphointer/
 │   │   └── hooks/
 │   │       ├── useRoomId.ts   URL の ?room=... を取得（Monitor は無ければ UUID 生成）
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
-│   │       ├── usePointer.ts  idle → topLeft → bottomRight の 3 ステップでキャリブ
+│   │       ├── usePointer.ts  topLeft → bottomRight → done の順でキャリブ
 │   │       └── useWebRtcDataChannel.ts WebSocket シグナリング＋ RTCPeerConnection を 1 つの effect で管理
 │   ├── .env.local             VITE_SIGNALING_URL（git ignore 済み）
 │   └── vite.config.ts         base: '/smartphointer/'（GitHub Pages 用）
