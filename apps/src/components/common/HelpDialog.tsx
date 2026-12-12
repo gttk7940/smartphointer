@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { Button, Dialog, List, Portal, Text } from '@chakra-ui/react'
+import { Button, CloseButton, Dialog, List, Portal, Text } from '@chakra-ui/react'
 
 export type HelpStep = {
   title: string
@@ -23,7 +23,7 @@ export const HelpDialog: FC<HelpDialogProps> = ({ open, onClose, steps }) => {
     >
       <Portal>
         <Dialog.Backdrop />
-        <Dialog.Positioner>
+        <Dialog.Positioner px={6}>
           <Dialog.Content>
             <Dialog.Header>
               <Dialog.Title>使い方</Dialog.Title>
@@ -43,6 +43,9 @@ export const HelpDialog: FC<HelpDialogProps> = ({ open, onClose, steps }) => {
                 <Button>閉じる</Button>
               </Dialog.ActionTrigger>
             </Dialog.Footer>
+            <Dialog.CloseTrigger asChild>
+              <CloseButton aria-label="閉じる" />
+            </Dialog.CloseTrigger>
           </Dialog.Content>
         </Dialog.Positioner>
       </Portal>
