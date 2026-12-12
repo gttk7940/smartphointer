@@ -4,5 +4,6 @@
 }
 
 #root {
-  min-height: 100vh;
+  /* iOS Safari の 100vh はアドレスバーが隠れたときの高さになり、表示中はスクロールが出るため dvh を使う */
+  min-height: 100dvh;
 }
