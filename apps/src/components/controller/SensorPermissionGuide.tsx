@@ -1,5 +1,6 @@
 import type { FC } from 'react'
-import { Button, Center, Flex, Heading, Text } from '@chakra-ui/react'
+import { Button, Flex, Heading, Image, Text, VStack } from '@chakra-ui/react'
+import phoneMotion from '../../assets/phone-motion.svg'
 
 type SensorPermissionGuideProps = {
   onRequestPermission: () => void
@@ -13,13 +14,14 @@ export const SensorPermissionGuide: FC<SensorPermissionGuideProps> = ({
       <Heading as="h2" size="md">
         センサの許可
       </Heading>
-      <Center flex="1">
+      <VStack flex="1" justify="center" gap={7}>
+        <Image src={phoneMotion} alt="" />
         <Text textAlign="center" fontSize="lg" fontWeight="bold">
           下のボタンを押して
           <br />
           センサの使用を許可してください
         </Text>
-      </Center>
+      </VStack>
       <Button size="xl" w="full" colorPalette="red" onClick={onRequestPermission}>
         センサの使用を許可
       </Button>

@@ -1,5 +1,7 @@
 import type { FC } from 'react'
-import { Button, Center, Flex, Heading, HStack, Progress, Text } from '@chakra-ui/react'
+import { Button, Flex, Heading, HStack, Image, Progress, Text, VStack } from '@chakra-ui/react'
+import pointingTopLeft from '../../assets/pointing-top-left.svg'
+import pointingBottomRight from '../../assets/pointing-bottom-right.svg'
 
 type CalibrationGuideProps = {
   corner: 'topLeft' | 'bottomRight'
@@ -9,12 +11,12 @@ type CalibrationGuideProps = {
 const totalSteps = 2
 
 const contents = {
-  topLeft: { currentStep: 1, cornerLabel: '左上端' },
-  bottomRight: { currentStep: 2, cornerLabel: '右下端' },
+  topLeft: { currentStep: 1, cornerLabel: '左上端', illustration: pointingTopLeft },
+  bottomRight: { currentStep: 2, cornerLabel: '右下端', illustration: pointingBottomRight },
 }
 
 export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm }) => {
-  const { currentStep, cornerLabel } = contents[corner]
+  const { currentStep, cornerLabel, illustration } = contents[corner]
 
   return (
     <Flex direction="column" flex="1" w="full">
@@ -33,7 +35,8 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
           </Progress.Root>
         </HStack>
       </Flex>
-      <Center flex="1">
+      <VStack flex="1" justify="center" gap={8}>
+        <Image src={illustration} alt="" />
         <Text textAlign="center" fontSize="xl" fontWeight="bold">
           スマホの上部を
           <br />
@@ -41,7 +44,7 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
           <br />
           下のボタンを押してください
         </Text>
-      </Center>
+      </VStack>
       <Button size="xl" w="full" colorPalette="red" onClick={onConfirm}>
         モニターの{cornerLabel}を指しています
       </Button>
