@@ -19,11 +19,12 @@ export const Controller: FC = () => {
     useDeviceOrientation()
   const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
     usePointer(orientation)
-  const { send, disconnect, isConnected, isDisconnected } = useWebRtcDataChannel({
+  const { send, disconnect, connectionStatus } = useWebRtcDataChannel({
     roomId,
     isInitiator: false,
     signalingUrl: getSignalingUrl(),
   })
+  const isConnected = connectionStatus === 'connected'
 
   useEffect(() => {
     if (!roomId || !isConnected || !position) return
@@ -31,11 +32,11 @@ export const Controller: FC = () => {
   }, [isConnected, position, roomId, send])
 
   // センサの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
-  const canRecalibrate = roomId !== null && isPermitted && !isDisconnected
+  const canRecalibrate = roomId !== null && isPermitted && connectionStatus !== 'disconnected'
 
   const renderScreen = () => {
     if (!roomId) return <QrScanGuide />
-    if (isDisconnected) return <DisconnectedGuide />
+    if (connectionStatus === 'disconnected') return <DisconnectedGuide />
     if (!isPermitted) {
       return (
         <SensorPermissionGuide onRequestPermission={handleRequestDeviceOrientationPermission} />

@@ -13,11 +13,13 @@ type UseWebRtcDataChannelOptions = {
   onMessage?: (data: string) => void
 }
 
+// Initiator（Monitor）は切断後すぐ次の接続を待つため、disconnected になるのは Controller だけ
+export type ConnectionStatus = 'waiting' | 'connected' | 'disconnected'
+
 type UseWebRtcDataChannelResult = {
   send: (data: string) => void
   disconnect: () => void
-  isConnected: boolean
-  isDisconnected: boolean
+  connectionStatus: ConnectionStatus
 }
 
 const buildSignalingUrl = (signalingUrl: string, roomId: string) =>
@@ -38,8 +40,7 @@ export const useWebRtcDataChannel = ({
   signalingUrl,
   onMessage,
 }: UseWebRtcDataChannelOptions): UseWebRtcDataChannelResult => {
-  const [isConnected, setIsConnected] = useState(false)
-  const [isDisconnected, setIsDisconnected] = useState(false)
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('waiting')
   // 切断後に Monitor が同じ roomId で次の接続を待てるよう、effect を張り直すための番号
   const [session, setSession] = useState(0)
   const channelRef = useRef<RTCDataChannel | null>(null)
@@ -90,22 +91,18 @@ export const useWebRtcDataChannel = ({
       channelRef.current = channel
 
       channel.onopen = () => {
-        setIsConnected(true)
+        setConnectionStatus('connected')
         // P2P が確立したらシグナリングは不要なので閉じる。
         closeSignaling()
       }
 
       channel.onclose = () => {
-        setIsConnected(false)
-        if (isInitiator) {
-          setSession((value) => value + 1)
-        } else {
-          setIsDisconnected(true)
-        }
+        setConnectionStatus(isInitiator ? 'waiting' : 'disconnected')
+        if (isInitiator) setSession((value) => value + 1)
       }
 
       channel.onerror = () => {
-        setIsConnected(false)
+        setConnectionStatus('waiting')
       }
 
       channel.onmessage = (event) => {
@@ -205,7 +202,6 @@ export const useWebRtcDataChannel = ({
   return {
     send,
     disconnect,
-    isConnected: roomId ? isConnected : false,
-    isDisconnected: roomId ? isDisconnected : false,
+    connectionStatus: roomId ? connectionStatus : 'waiting',
   }
 }
