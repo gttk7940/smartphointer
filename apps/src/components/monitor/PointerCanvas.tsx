@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import type { FC } from 'react'
 import { Box } from '@chakra-ui/react'
-import type { PointerPosition } from '../domain/pointer'
-import { pointerRange } from '../domain/pointer'
+import type { PointerPosition } from '../../domain/pointer'
+import { pointerRange } from '../../domain/pointer'
 
 type PointerCanvasProps = {
   position: PointerPosition
