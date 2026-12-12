@@ -70,7 +70,10 @@ smartphointer/
 │   │   ├── components/
 │   │   │   ├── App.tsx        react-device-detect の isMobile で Monitor/Controller を切替
 │   │   │   ├── Monitor.tsx    PC 側。QR 表示・WebRTC initiator・受信 position を Canvas に反映
-│   │   │   ├── Controller.tsx スマホ側。センサ許可ボタン・キャリブ UI・position 送信
+│   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
+│   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
+│   │   │   │   ├── NoRoomScreen.tsx  ?room が無いときの案内
+│   │   │   │   └── ControlScreen.tsx センサ許可ボタンとキャリブ UI
 │   │   │   └── PointerCanvas.tsx 白背景に赤い円を描画
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
