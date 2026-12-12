@@ -19,7 +19,7 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
   const { currentStep, cornerLabel, illustration } = contents[corner]
 
   return (
-    <Flex direction="column" flex="1" minH="0" w="full">
+    <Flex direction="column" flex="1" w="full">
       <Flex justify="space-between" align="center">
         <Heading as="h2" size="md">
           位置調整
@@ -35,8 +35,8 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
           </Progress.Root>
         </HStack>
       </Flex>
-      <VStack flex="1" minH="0" justify="center" gap={8}>
-        <Image src={illustration} alt="" minH="0" objectFit="contain" />
+      <VStack flex="1" justify="center" gap={8}>
+        <Image src={illustration} alt="" />
         <Text textAlign="center" fontSize="xl" fontWeight="bold">
           スマホの上部を
           <br />

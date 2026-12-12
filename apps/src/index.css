@@ -2,8 +2,3 @@
   color: #0f172a;
   background-color: #f8fafc;
 }
-
-#root {
-  /* iOS Safari の 100vh はアドレスバーが隠れたときの高さになり、表示中はスクロールが出るため dvh を使う */
-  min-height: 100dvh;
-}
