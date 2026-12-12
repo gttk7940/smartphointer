@@ -1,18 +1,32 @@
 import type { FC } from 'react'
 import { Button, CloseButton, Dialog, List, Portal, Text } from '@chakra-ui/react'
 
-export type HelpStep = {
-  title: string
-  description: string
-}
+const steps = [
+  {
+    title: 'モニターの QR コードを読み取る',
+    description: 'スマホのカメラで読み取ると、スマホと接続します。',
+  },
+  {
+    title: 'センサの使用を許可する',
+    description: 'スマホの画面にある「センサの使用を許可」ボタンを押します。',
+  },
+  {
+    title: '位置を調整する',
+    description:
+      '「位置調整」で、スマホの上部をモニターの左上端、右下端に向けながら、それぞれボタンを押します。',
+  },
+  {
+    title: 'ポインターを動かす',
+    description: 'スマホを動かすとポインターが動きます。',
+  },
+]
 
 type HelpDialogProps = {
   open: boolean
   onClose: () => void
-  steps: HelpStep[]
 }
 
-export const HelpDialog: FC<HelpDialogProps> = ({ open, onClose, steps }) => {
+export const HelpDialog: FC<HelpDialogProps> = ({ open, onClose }) => {
   return (
     <Dialog.Root
       open={open}

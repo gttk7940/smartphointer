@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import type { FC } from 'react'
 import { Badge, Flex, Heading, HStack, IconButton, Menu, Portal } from '@chakra-ui/react'
+import { HelpDialog } from './HelpDialog'
 
 export type AppHeaderMenuItem = {
   value: string
@@ -9,10 +11,12 @@ export type AppHeaderMenuItem = {
 
 type AppHeaderProps = {
   isConnected: boolean
-  menuItems: AppHeaderMenuItem[]
+  menuItems?: AppHeaderMenuItem[]
 }
 
-export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems }) => {
+export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [] }) => {
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
+
   return (
     <Flex as="header" w="full" align="center" justify="space-between">
       <Heading as="h1" size="lg">
@@ -31,6 +35,9 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems }) => {
           <Portal>
             <Menu.Positioner>
               <Menu.Content>
+                <Menu.Item value="help" onSelect={() => setIsHelpOpen(true)}>
+                  使い方
+                </Menu.Item>
                 {menuItems.map((item) => (
                   <Menu.Item key={item.value} value={item.value} onSelect={item.onSelect}>
                     {item.label}
@@ -41,6 +48,7 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems }) => {
           </Portal>
         </Menu.Root>
       </HStack>
+      <HelpDialog open={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
     </Flex>
   )
 }

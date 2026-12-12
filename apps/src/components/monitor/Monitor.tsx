@@ -5,35 +5,14 @@ import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { AppHeader } from '../common/AppHeader'
-import { HelpDialog, type HelpStep } from '../common/HelpDialog'
 import { PointerCanvas } from './PointerCanvas'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
 import { defaultPointerPosition } from '../../domain/pointer'
 
-const helpSteps: HelpStep[] = [
-  {
-    title: 'モニターの QR コードを読み取る',
-    description: 'スマホのカメラで読み取ると、スマホと接続します。',
-  },
-  {
-    title: 'センサの使用を許可する',
-    description: 'スマホの画面にある「センサの使用を許可」ボタンを押します。',
-  },
-  {
-    title: '位置を調整する',
-    description: 'スマホの上部をモニターの左上端、右下端に向けながら、それぞれボタンを押します。',
-  },
-  {
-    title: 'ポインターを動かす',
-    description: 'スマホを動かすとポインターが動きます。',
-  },
-]
-
 export const Monitor: FC = () => {
   const roomId = useRoomId({ generateIfMissing: true })
   const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
-  const [isHelpOpen, setIsHelpOpen] = useState(false)
 
   const controllerUrl = useMemo(() => {
     if (!roomId) return null
@@ -65,11 +44,7 @@ export const Monitor: FC = () => {
 
   return (
     <VStack p={5} gap={5}>
-      <AppHeader
-        isConnected={isConnected}
-        menuItems={[{ value: 'help', label: '使い方', onSelect: () => setIsHelpOpen(true) }]}
-      />
-      <HelpDialog open={isHelpOpen} onClose={() => setIsHelpOpen(false)} steps={helpSteps} />
+      <AppHeader isConnected={isConnected} />
       {isConnected ? (
         <PointerCanvas position={position} />
       ) : (
