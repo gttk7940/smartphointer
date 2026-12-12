@@ -1,12 +1,14 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { FC } from 'react'
-import { QrCode, Text, VStack } from '@chakra-ui/react'
-import { useWebRtcDataChannel } from '../hooks/useWebRtcDataChannel'
-import { useRoomId } from '../hooks/useRoomId'
-import { getSignalingUrl } from '../domain/signaling'
+import { VStack } from '@chakra-ui/react'
+import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
+import { useRoomId } from '../../hooks/useRoomId'
+import { getSignalingUrl } from '../../domain/signaling'
+import { AppHeader } from '../common/AppHeader'
 import { PointerCanvas } from './PointerCanvas'
-import type { PointerPosition } from '../domain/pointer'
-import { defaultPointerPosition } from '../domain/pointer'
+import { QrCodeGuide } from './QrCodeGuide'
+import type { PointerPosition } from '../../domain/pointer'
+import { defaultPointerPosition } from '../../domain/pointer'
 
 export const Monitor: FC = () => {
   const roomId = useRoomId({ generateIfMissing: true })
@@ -41,22 +43,13 @@ export const Monitor: FC = () => {
   })
 
   return (
-    <VStack p={5}>
-      {!isConnected &&
-        (controllerUrl ? (
-          <>
-            <Text>スマホのカメラで以下の接続用 QR コードを読み取ってください。</Text>
-            <QrCode.Root value={controllerUrl} size="2xl">
-              <QrCode.Frame>
-                <QrCode.Pattern />
-              </QrCode.Frame>
-            </QrCode.Root>
-          </>
-        ) : (
-          <Text>接続用 QR コードを準備中です。</Text>
-        ))}
-      <Text>接続状態: {isConnected ? '接続済み' : '接続待ち'}</Text>
-      {isConnected && <PointerCanvas position={position} />}
+    <VStack p={5} gap={5}>
+      <AppHeader isConnected={isConnected} />
+      {isConnected ? (
+        <PointerCanvas position={position} />
+      ) : (
+        <QrCodeGuide controllerUrl={controllerUrl} />
+      )}
     </VStack>
   )
 }

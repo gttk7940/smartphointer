@@ -72,7 +72,6 @@ smartphointer/
 │   │   ├── main.tsx           エントリ（ChakraProvider でラップ）
 │   │   ├── components/
 │   │   │   ├── App.tsx        react-device-detect の isMobile で Monitor/Controller を切替
-│   │   │   ├── Monitor.tsx    PC 側。QR 表示・WebRTC initiator・受信 position を Canvas に反映
 │   │   │   ├── common/
 │   │   │   │   └── AppHeader.tsx アプリ名と接続状態を表示する共通ヘッダー
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
@@ -81,7 +80,10 @@ smartphointer/
 │   │   │   │   ├── SensorPermissionGuide.tsx センサの許可を案内
 │   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
 │   │   │   │   └── Clicker.tsx               調整完了後の操作画面
-│   │   │   └── PointerCanvas.tsx 白背景に赤い円を描画
+│   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
+│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerCanvas に渡す
+│   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
+│   │   │       └── PointerCanvas.tsx 接続後の画面。白背景に赤い円を描画
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
