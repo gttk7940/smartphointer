@@ -66,7 +66,7 @@ smartphointer/
 ├── .github/workflows/deploy.yml  main への push で apps を GitHub Pages へ自動デプロイ
 ├── apps/                      モニター・コントローラを兼ねる SPA（Vite + React 19）
 │   ├── src/
-│   │   ├── main.tsx           エントリ（ChakraProvider でラップ）
+│   │   ├── main.tsx           エントリ（theme/system.ts の system で ChakraProvider をラップ）
 │   │   ├── components/
 │   │   │   ├── App.tsx        react-device-detect の isMobile で Monitor/Controller を切替
 │   │   │   ├── Monitor.tsx    PC 側。QR 表示・WebRTC initiator・受信 position を Canvas に反映
@@ -76,6 +76,8 @@ smartphointer/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
+│   │   ├── theme/
+│   │   │   └── system.ts      Chakra のテーマ（デザイン案の色・フォントのトークン）。画面では色コードを直接書かずトークンを使う
 │   │   └── hooks/
 │   │       ├── useRoomId.ts   URL の ?room=... を取得（Monitor は無ければ UUID 生成）
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
