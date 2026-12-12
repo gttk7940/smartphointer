@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { Box, Button, Center, Flex, Heading, HStack, Text } from '@chakra-ui/react'
+import { Button, Center, Flex, Heading, HStack, Progress, Text } from '@chakra-ui/react'
 
 type CalibrationGuideProps = {
   corner: 'topLeft' | 'bottomRight'
@@ -22,19 +22,15 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
         <Heading as="h2" size="md">
           位置調整
         </Heading>
-        <HStack gap={1.5}>
+        <HStack>
           <Text textStyle="sm" fontWeight="bold">
             {currentStep} / {totalSteps}
           </Text>
-          {Array.from({ length: totalSteps }, (_, i) => (
-            <Box
-              key={i}
-              w={7}
-              h={1.5}
-              rounded="full"
-              bg={i < currentStep ? 'fg' : 'border'}
-            />
-          ))}
+          <Progress.Root value={currentStep} max={totalSteps} w={16}>
+            <Progress.Track>
+              <Progress.Range />
+            </Progress.Track>
+          </Progress.Root>
         </HStack>
       </Flex>
       <Center flex="1">
