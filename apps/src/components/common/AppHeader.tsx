@@ -14,14 +14,10 @@ export type AppHeaderMenuItem = {
 type AppHeaderProps = {
   isConnected: boolean
   menuItems?: AppHeaderMenuItem[]
-  // 確認ダイアログの説明文は PC とスマホで違うため、呼び出し側から渡す
-  disconnect?: {
-    description: string
-    onConfirm: () => void
-  }
+  onDisconnect?: () => void
 }
 
-export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], disconnect }) => {
+export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], onDisconnect }) => {
   const [isHowToUseOpen, setIsHowToUseOpen] = useState(false)
   const [isDisconnectOpen, setIsDisconnectOpen] = useState(false)
 
@@ -54,7 +50,7 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], dis
                     {item.label}
                   </Menu.Item>
                 ))}
-                {disconnect && (
+                {onDisconnect && (
                   <Menu.Item
                     value="disconnect"
                     color="fg.error"
@@ -69,13 +65,12 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], dis
         </Menu.Root>
       </HStack>
       <HowToUseDialog open={isHowToUseOpen} onClose={() => setIsHowToUseOpen(false)} />
-      {disconnect && (
+      {onDisconnect && (
         <DisconnectDialog
           open={isDisconnectOpen}
-          description={disconnect.description}
           onConfirm={() => {
             setIsDisconnectOpen(false)
-            disconnect.onConfirm()
+            onDisconnect()
           }}
           onClose={() => setIsDisconnectOpen(false)}
         />

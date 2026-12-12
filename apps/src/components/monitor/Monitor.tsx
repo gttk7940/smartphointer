@@ -47,14 +47,7 @@ export const Monitor: FC = () => {
       <Box position="absolute" top="0" insetX="0" px={8} py={3}>
         <AppHeader
           isConnected={isConnected}
-          disconnect={
-            isConnected
-              ? {
-                  description: '接続を切ってよろしいですか？QR コードを読み取る画面に戻ります。',
-                  onConfirm: disconnect,
-                }
-              : undefined
-          }
+          onDisconnect={isConnected ? disconnect : undefined}
         />
       </Box>
       {isConnected ? (

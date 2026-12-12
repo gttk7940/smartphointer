@@ -61,15 +61,7 @@ export const Controller: FC = () => {
             ? [{ value: 'recalibrate', label: '位置の調整をやり直す', onSelect: startCalibration }]
             : []
         }
-        disconnect={
-          isConnected
-            ? {
-                description:
-                  '接続を切ってよろしいですか？もう一度使うときは、モニターに表示された QR コードをスマホのカメラで読み取ってください。',
-                onConfirm: disconnect,
-              }
-            : undefined
-        }
+        onDisconnect={isConnected ? disconnect : undefined}
       />
       {renderScreen()}
     </VStack>

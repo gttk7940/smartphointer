@@ -80,7 +80,7 @@ smartphointer/
 │   │   │   ├── common/
 │   │   │   │   ├── AppHeader.tsx  アプリ名・接続状態・メニュー。「使い方」は共通で持ち、それ以外の項目は呼び出し側から渡す
 │   │   │   │   ├── HowToUseDialog.tsx 「使い方」ダイアログ。手順は PC とスマホで共通
-│   │   │   │   └── DisconnectDialog.tsx 「接続を切る」の確認ダイアログ。説明文は呼び出し側から渡す
+│   │   │   │   └── DisconnectDialog.tsx 「接続を切る」の確認ダイアログ。文言は PC とスマホで共通
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
 │   │   │   │   ├── QrScanGuide.tsx           ?room が無いとき、QR を読み取るよう案内

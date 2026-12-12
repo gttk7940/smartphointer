@@ -4,17 +4,11 @@ import { Button, Dialog, Portal, Text } from '@chakra-ui/react'
 
 type DisconnectDialogProps = {
   open: boolean
-  description: string
   onConfirm: () => void
   onClose: () => void
 }
 
-export const DisconnectDialog: FC<DisconnectDialogProps> = ({
-  open,
-  description,
-  onConfirm,
-  onClose,
-}) => {
+export const DisconnectDialog: FC<DisconnectDialogProps> = ({ open, onConfirm, onClose }) => {
   const cancelRef = useRef<HTMLButtonElement>(null)
 
   return (
@@ -36,7 +30,7 @@ export const DisconnectDialog: FC<DisconnectDialogProps> = ({
               <Dialog.Title>確認</Dialog.Title>
             </Dialog.Header>
             <Dialog.Body>
-              <Text color="fg.muted">{description}</Text>
+              <Text color="fg.muted">接続を切ってもよろしいですか？</Text>
             </Dialog.Body>
             <Dialog.Footer flexDirection="column" alignItems="stretch">
               <Button colorPalette="red" onClick={onConfirm}>
