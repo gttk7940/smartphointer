@@ -16,7 +16,7 @@ export const Controller: FC = () => {
   const roomId = useRoomId()
   const { orientation, isPermitted, handleRequestDeviceOrientationPermission } =
     useDeviceOrientation()
-  const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
+  const { position, step, confirmTopLeft, confirmBottomRight } =
     usePointer(orientation)
   const { send, isConnected } = useWebRtcDataChannel({
     roomId,
@@ -42,7 +42,7 @@ export const Controller: FC = () => {
       case 'bottomRight':
         return <CalibrationScreen corner="bottomRight" onConfirm={confirmBottomRight} />
       case 'done':
-        return <ReadyScreen onRecalibrate={startCalibration} />
+        return <ReadyScreen />
     }
   }
 
