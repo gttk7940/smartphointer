@@ -16,7 +16,7 @@ export const Controller: FC = () => {
   const roomId = useRoomId()
   const { orientation, isPermitted, handleRequestDeviceOrientationPermission } =
     useDeviceOrientation()
-  const { position, step, confirmTopLeft, confirmBottomRight } =
+  const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
     usePointer(orientation)
   const { send, isConnected } = useWebRtcDataChannel({
     roomId,
@@ -28,6 +28,9 @@ export const Controller: FC = () => {
     if (!roomId || !isConnected || !position) return
     send(JSON.stringify({ type: 'pointer', payload: position }))
   }, [isConnected, position, roomId, send])
+
+  // センサの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
+  const canRecalibrate = roomId !== null && isPermitted
 
   const renderScreen = () => {
     if (!roomId) return <QrScanGuide />
@@ -48,7 +51,14 @@ export const Controller: FC = () => {
 
   return (
     <VStack minH="100vh" p={5} gap={5}>
-      <AppHeader isConnected={isConnected} />
+      <AppHeader
+        isConnected={isConnected}
+        menuItems={
+          canRecalibrate
+            ? [{ value: 'recalibrate', label: '位置の調整をやり直す', onSelect: startCalibration }]
+            : []
+        }
+      />
       {renderScreen()}
     </VStack>
   )
