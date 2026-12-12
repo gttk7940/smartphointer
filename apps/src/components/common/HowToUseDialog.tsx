@@ -21,12 +21,12 @@ const steps = [
   },
 ]
 
-type HelpDialogProps = {
+type HowToUseDialogProps = {
   open: boolean
   onClose: () => void
 }
 
-export const HelpDialog: FC<HelpDialogProps> = ({ open, onClose }) => {
+export const HowToUseDialog: FC<HowToUseDialogProps> = ({ open, onClose }) => {
   return (
     <Dialog.Root
       open={open}
