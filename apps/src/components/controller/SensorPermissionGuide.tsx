@@ -20,7 +20,7 @@ export const SensorPermissionGuide: FC<SensorPermissionGuideProps> = ({
           センサの使用を許可してください
         </Text>
       </Center>
-      <Button size="xl" w="full" onClick={onRequestPermission}>
+      <Button size="xl" w="full" colorPalette="red" onClick={onRequestPermission}>
         センサの使用を許可
       </Button>
     </Flex>

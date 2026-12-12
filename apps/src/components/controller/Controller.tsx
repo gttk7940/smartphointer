@@ -50,7 +50,7 @@ export const Controller: FC = () => {
   }
 
   return (
-    <VStack minH="100vh" p={5} gap={5}>
+    <VStack minH="100vh" p={5} gap={5} bg="bg.subtle">
       <AppHeader
         isConnected={isConnected}
         menuItems={
