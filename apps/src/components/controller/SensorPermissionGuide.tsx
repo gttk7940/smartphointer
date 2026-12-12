@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { Button, Text, VStack } from '@chakra-ui/react'
+import { Button, Center, Flex, Heading, Text } from '@chakra-ui/react'
 
 type SensorPermissionGuideProps = {
   onRequestPermission: () => void
@@ -9,15 +9,20 @@ export const SensorPermissionGuide: FC<SensorPermissionGuideProps> = ({
   onRequestPermission,
 }) => {
   return (
-    <VStack flex="1" justify="center" gap={8}>
-      <Text textAlign="center">
-        下のボタンを押して
-        <br />
-        センサの使用を許可してください
-      </Text>
-      <Button size="xl" onClick={onRequestPermission}>
+    <Flex direction="column" flex="1" w="full">
+      <Heading as="h2" size="md">
+        センサの許可
+      </Heading>
+      <Center flex="1">
+        <Text textAlign="center" fontSize="lg" fontWeight="bold">
+          下のボタンを押して
+          <br />
+          センサの使用を許可してください
+        </Text>
+      </Center>
+      <Button size="xl" w="full" onClick={onRequestPermission}>
         センサの使用を許可
       </Button>
-    </VStack>
+    </Flex>
   )
 }
