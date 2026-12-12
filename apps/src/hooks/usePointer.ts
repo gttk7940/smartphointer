@@ -11,7 +11,7 @@ type CalibrationPoint = {
   beta: number
 }
 
-type CalibrationStep = 'idle' | 'topLeft' | 'bottomRight'
+export type CalibrationStep = 'idle' | 'topLeft' | 'bottomRight'
 
 const toPointerPositionFromOrientation = (
   orientation: DeviceOrientationData | null,
