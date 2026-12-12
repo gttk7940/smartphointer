@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { FC } from 'react'
-import { VStack } from '@chakra-ui/react'
+import { Box } from '@chakra-ui/react'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
@@ -43,13 +43,15 @@ export const Monitor: FC = () => {
   })
 
   return (
-    <VStack p={5} gap={5}>
-      <AppHeader isConnected={isConnected} />
+    <Box position="relative" h="100dvh" bg="bg">
+      <Box position="absolute" top="0" insetX="0" px={8} py={3}>
+        <AppHeader isConnected={isConnected} />
+      </Box>
       {isConnected ? (
         <PointerCanvas position={position} />
       ) : (
         <QrCodeGuide controllerUrl={controllerUrl} />
       )}
-    </VStack>
+    </Box>
   )
 }
