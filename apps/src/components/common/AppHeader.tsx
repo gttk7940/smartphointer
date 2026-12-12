@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FC } from 'react'
 import { Badge, Flex, Heading, HStack, IconButton, Menu, Portal } from '@chakra-ui/react'
+import { LuEllipsisVertical } from 'react-icons/lu'
 import { HelpDialog } from './HelpDialog'
 
 export type AppHeaderMenuItem = {
@@ -29,7 +30,7 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [] }) =
         <Menu.Root>
           <Menu.Trigger asChild>
             <IconButton aria-label="メニュー" variant="outline" rounded="full">
-              ⋮
+              <LuEllipsisVertical />
             </IconButton>
           </Menu.Trigger>
           <Portal>

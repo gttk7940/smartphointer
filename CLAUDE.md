@@ -22,6 +22,8 @@
         - スマホ -> PC にジャイロセンサなどの値を送信する
     - Chakra UI v3
         - UI コンポーネントライブラリ。QR コード表示（QrCode コンポーネント）も含む
+    - react-icons
+        - アイコン。Chakra UI v3 が推奨するもので、見た目をそろえるため Lucide のセット（`react-icons/lu`）だけを使う
 - シグナリングサーバー
     - Google Cloud Run
     - WebSocket
