@@ -1,9 +1,10 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { FC } from 'react'
-import { Text, VStack } from '@chakra-ui/react'
+import { VStack } from '@chakra-ui/react'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
+import { AppHeader } from '../common/AppHeader'
 import { PointerCanvas } from './PointerCanvas'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
@@ -42,10 +43,13 @@ export const Monitor: FC = () => {
   })
 
   return (
-    <VStack p={5}>
-      {!isConnected && <QrCodeGuide controllerUrl={controllerUrl} />}
-      <Text>接続状態: {isConnected ? '接続済み' : '接続待ち'}</Text>
-      {isConnected && <PointerCanvas position={position} />}
+    <VStack p={5} gap={5}>
+      <AppHeader isConnected={isConnected} />
+      {isConnected ? (
+        <PointerCanvas position={position} />
+      ) : (
+        <QrCodeGuide controllerUrl={controllerUrl} />
+      )}
     </VStack>
   )
 }
