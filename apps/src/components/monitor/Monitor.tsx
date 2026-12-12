@@ -5,7 +5,7 @@ import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { AppHeader } from '../common/AppHeader'
-import { PointerCanvas } from './PointerCanvas'
+import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
 import { defaultPointerPosition } from '../../domain/pointer'
@@ -48,7 +48,7 @@ export const Monitor: FC = () => {
         <AppHeader isConnected={isConnected} />
       </Box>
       {isConnected ? (
-        <PointerCanvas position={position} />
+        <PointerLayer position={position} />
       ) : (
         <QrCodeGuide controllerUrl={controllerUrl} />
       )}
