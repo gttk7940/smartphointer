@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { Card, Center, QrCode, Text } from '@chakra-ui/react'
+import { Card, Center, QrCode, Text, VStack } from '@chakra-ui/react'
 
 type QrCodeGuideProps = {
   controllerUrl: string | null
@@ -14,14 +14,21 @@ export const QrCodeGuide: FC<QrCodeGuideProps> = ({ controllerUrl }) => {
     <Center h="full">
       <Card.Root>
         <Card.Body alignItems="center" gap={8} px={16} py={12}>
-          <Text fontSize="xl" fontWeight="bold">
-            スマホのカメラで以下の接続用 QR コードを読み取ってください。
-          </Text>
           <QrCode.Root value={controllerUrl} size="2xl">
             <QrCode.Frame>
               <QrCode.Pattern />
             </QrCode.Frame>
           </QrCode.Root>
+          <VStack gap={2}>
+            <Text fontSize="xl" fontWeight="bold">
+              スマホのカメラで QR コードを読み取ってください
+            </Text>
+            <Text textAlign="center" color="fg.muted">
+              スマホがレーザポインタになるアプリです。
+              <br />
+              詳しい使い方は右上の三点リーダーから。
+            </Text>
+          </VStack>
         </Card.Body>
       </Card.Root>
     </Center>
