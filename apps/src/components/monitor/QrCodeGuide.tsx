@@ -24,7 +24,7 @@ export const QrCodeGuide: FC<QrCodeGuideProps> = ({ controllerUrl }) => {
               スマホのカメラで QR コードを読み取ってください
             </Text>
             <Text textAlign="center" color="fg.muted">
-              スマホがレーザーポインターになるアプリです。
+              スマホがレーザポインタになるアプリです。
               <br />
               詳しい使い方は右上の三点リーダーから。
             </Text>
