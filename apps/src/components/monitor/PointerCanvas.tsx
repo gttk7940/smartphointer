@@ -21,8 +21,6 @@ export const PointerCanvas: FC<PointerCanvasProps> = ({ position }) => {
     const { width, height } = canvas
 
     ctx.clearRect(0, 0, width, height)
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, width, height)
 
     const xRatio = Math.max(-pointerRange, Math.min(pointerRange, position.x)) / pointerRange
     const yRatio = Math.max(-pointerRange, Math.min(pointerRange, position.y)) / pointerRange
@@ -36,12 +34,13 @@ export const PointerCanvas: FC<PointerCanvasProps> = ({ position }) => {
   }, [position])
 
   return (
-    <Box>
+    // ヘッダーの上にもポインターを描くためにキャンバスを前面へ重ねる。クリックはヘッダーへ通す
+    <Box position="fixed" inset="0" pointerEvents="none">
       <canvas
         ref={canvasRef}
         width={window.innerWidth}
-        height={Math.floor(window.innerHeight * 0.8)}
-        style={{ display: 'block', width: '100vw', height: '80vh' }}
+        height={window.innerHeight}
+        style={{ display: 'block', width: '100%', height: '100%' }}
       />
     </Box>
   )
