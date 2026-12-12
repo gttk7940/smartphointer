@@ -77,10 +77,10 @@ smartphointer/
 │   │   │   │   └── AppHeader.tsx アプリ名と接続状態を表示する共通ヘッダー
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
-│   │   │   │   ├── NoRoomScreen.tsx  ?room が無いときの案内
-│   │   │   │   ├── SensorPermissionScreen.tsx センサの許可
-│   │   │   │   ├── CalibrationScreen.tsx      位置調整（左上端 / 右下端）
-│   │   │   │   └── ReadyScreen.tsx            調整完了
+│   │   │   │   ├── QrScanGuide.tsx           ?room が無いとき、QR を読み取るよう案内
+│   │   │   │   ├── SensorPermissionGuide.tsx センサの許可を案内
+│   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
+│   │   │   │   └── Clicker.tsx               調整完了後の操作画面
 │   │   │   └── PointerCanvas.tsx 白背景に赤い円を描画
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）

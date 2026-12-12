@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { Button, Heading, Text, VStack } from '@chakra-ui/react'
 
-type CalibrationScreenProps = {
+type CalibrationGuideProps = {
   corner: 'topLeft' | 'bottomRight'
   onConfirm: () => void
 }
@@ -11,7 +11,7 @@ const contents = {
   bottomRight: { progress: '2 / 2', cornerLabel: '右下端' },
 }
 
-export const CalibrationScreen: FC<CalibrationScreenProps> = ({ corner, onConfirm }) => {
+export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm }) => {
   const { progress, cornerLabel } = contents[corner]
 
   return (

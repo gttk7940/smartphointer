@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 import { Button, Text, VStack } from '@chakra-ui/react'
 
-type SensorPermissionScreenProps = {
+type SensorPermissionGuideProps = {
   onRequestPermission: () => void
 }
 
-export const SensorPermissionScreen: FC<SensorPermissionScreenProps> = ({
+export const SensorPermissionGuide: FC<SensorPermissionGuideProps> = ({
   onRequestPermission,
 }) => {
   return (
