@@ -20,6 +20,7 @@ export const PointerLayer: FC<PointerLayerProps> = ({ position }) => {
       <Image
         src={pointer}
         alt=""
+        w="14"
         position="absolute"
         left={`${toPercent(position.x)}%`}
         top={`${100 - toPercent(position.y)}%`}
