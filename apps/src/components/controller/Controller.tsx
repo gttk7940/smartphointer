@@ -50,7 +50,8 @@ export const Controller: FC = () => {
   }
 
   return (
-    <VStack minH="100vh" p={5} gap={5} bg="bg.subtle">
+    // iOS Safari の 100vh はツールバーが隠れたときの高さになり、表示中は下端のボタンがはみ出すため dvh を使う
+    <VStack minH="100dvh" p={5} gap={5} bg="bg.subtle">
       <AppHeader
         isConnected={isConnected}
         menuItems={
