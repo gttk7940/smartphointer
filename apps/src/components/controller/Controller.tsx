@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { FC } from 'react'
 import { VStack } from '@chakra-ui/react'
 import { useDeviceOrientation } from '../../hooks/useDeviceOrientation'
@@ -7,12 +7,29 @@ import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { usePointer } from '../../hooks/usePointer'
 import { AppHeader } from '../common/AppHeader'
+import { HelpDialog, type HelpStep } from '../common/HelpDialog'
 import { QrScanGuide } from './QrScanGuide'
 import { SensorPermissionGuide } from './SensorPermissionGuide'
 import { CalibrationGuide } from './CalibrationGuide'
 import { Clicker } from './Clicker'
 
+const helpSteps: HelpStep[] = [
+  {
+    title: 'センサの使用を許可する',
+    description: '「センサの使用を許可」ボタンを押します。',
+  },
+  {
+    title: '位置を調整する',
+    description: 'スマホの上部をモニターの左上端、右下端に向けて、それぞれボタンを押します。',
+  },
+  {
+    title: 'ポインターを動かす',
+    description: 'スマホを動かすとポインターが動きます。',
+  },
+]
+
 export const Controller: FC = () => {
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
   const roomId = useRoomId()
   const { orientation, isPermitted, handleRequestDeviceOrientationPermission } =
     useDeviceOrientation()
@@ -48,7 +65,11 @@ export const Controller: FC = () => {
 
   return (
     <VStack minH="100vh" p={5} gap={5}>
-      <AppHeader isConnected={isConnected} />
+      <AppHeader
+        isConnected={isConnected}
+        menuItems={[{ value: 'help', label: '使い方', onSelect: () => setIsHelpOpen(true) }]}
+      />
+      <HelpDialog open={isHelpOpen} onClose={() => setIsHelpOpen(false)} steps={helpSteps} />
       {renderScreen()}
     </VStack>
   )

@@ -47,6 +47,7 @@
 
 - P2P 通信が開始していない場合、P2P 通信を開始するための QR コードが表示される
 - P2P 通信が開始すると QR コードは消える
+- ヘッダーのメニュー: 「使い方」
 
 ### コントローラアプリ
 
@@ -55,6 +56,7 @@
     2. 位置調整 1/2（「左上端を指しています」ボタン）
     3. 位置調整 2/2（「右下端を指しています」ボタン）
     4. 調整完了
+- ヘッダーのメニュー: 「使い方」
 - ジャイロセンサには DeviceOrientationEvent を使う
     - https://developer.mozilla.org/ja/docs/Web/API/DeviceOrientationEvent
 
@@ -73,7 +75,8 @@ smartphointer/
 │   │   ├── components/
 │   │   │   ├── App.tsx        react-device-detect の isMobile で Monitor/Controller を切替
 │   │   │   ├── common/
-│   │   │   │   └── AppHeader.tsx アプリ名と接続状態を表示する共通ヘッダー
+│   │   │   │   ├── AppHeader.tsx  アプリ名・接続状態・メニュー（項目は呼び出し側から渡す）
+│   │   │   │   └── HelpDialog.tsx 「使い方」ダイアログ（手順は呼び出し側から渡す）
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
 │   │   │   │   ├── QrScanGuide.tsx           ?room が無いとき、QR を読み取るよう案内
