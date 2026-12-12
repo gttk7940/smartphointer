@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { Button, Flex, Heading, HStack, Image, Progress, Text, VStack } from '@chakra-ui/react'
-import monitorTopLeft from '../../assets/monitor-top-left.svg'
-import monitorBottomRight from '../../assets/monitor-bottom-right.svg'
+import pointingTopLeft from '../../assets/pointing-top-left.svg'
+import pointingBottomRight from '../../assets/pointing-bottom-right.svg'
 
 type CalibrationGuideProps = {
   corner: 'topLeft' | 'bottomRight'
@@ -11,8 +11,8 @@ type CalibrationGuideProps = {
 const totalSteps = 2
 
 const contents = {
-  topLeft: { currentStep: 1, cornerLabel: '左上端', illustration: monitorTopLeft },
-  bottomRight: { currentStep: 2, cornerLabel: '右下端', illustration: monitorBottomRight },
+  topLeft: { currentStep: 1, cornerLabel: '左上端', illustration: pointingTopLeft },
+  bottomRight: { currentStep: 2, cornerLabel: '右下端', illustration: pointingBottomRight },
 }
 
 export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm }) => {
