@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 import type { FC } from 'react'
-import { Text, VStack } from '@chakra-ui/react'
+import { VStack } from '@chakra-ui/react'
 import { useDeviceOrientation } from '../../hooks/useDeviceOrientation'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { usePointer } from '../../hooks/usePointer'
+import { AppHeader } from '../common/AppHeader'
 import { NoRoomScreen } from './NoRoomScreen'
 import { ControlScreen } from './ControlScreen'
 
@@ -28,18 +29,16 @@ export const Controller: FC = () => {
   }, [isConnected, position, roomId, send])
 
   return (
-    <VStack minH="100vh" p={5}>
+    <VStack minH="100vh" p={5} gap={5}>
+      <AppHeader isConnected={isConnected} />
       {roomId ? (
-        <>
-          <Text>接続状態: {isConnected ? '接続済み' : '接続中...'}</Text>
-          <ControlScreen
-            step={step}
-            onRequestPermission={handleRequestDeviceOrientationPermission}
-            onStartCalibration={startCalibration}
-            onConfirmTopLeft={confirmTopLeft}
-            onConfirmBottomRight={confirmBottomRight}
-          />
-        </>
+        <ControlScreen
+          step={step}
+          onRequestPermission={handleRequestDeviceOrientationPermission}
+          onStartCalibration={startCalibration}
+          onConfirmTopLeft={confirmTopLeft}
+          onConfirmBottomRight={confirmBottomRight}
+        />
       ) : (
         <NoRoomScreen />
       )}

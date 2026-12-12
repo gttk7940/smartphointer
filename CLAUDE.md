@@ -70,6 +70,8 @@ smartphointer/
 │   │   ├── components/
 │   │   │   ├── App.tsx        react-device-detect の isMobile で Monitor/Controller を切替
 │   │   │   ├── Monitor.tsx    PC 側。QR 表示・WebRTC initiator・受信 position を Canvas に反映
+│   │   │   ├── common/
+│   │   │   │   └── AppHeader.tsx アプリ名と接続状態を表示する共通ヘッダー
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
 │   │   │   │   ├── NoRoomScreen.tsx  ?room が無いときの案内
