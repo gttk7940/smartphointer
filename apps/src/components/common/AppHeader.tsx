@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { FC } from 'react'
-import { Badge, Circle, Flex, Heading, HStack, IconButton, Menu, Portal } from '@chakra-ui/react'
+import { Badge, Flex, Heading, HStack, IconButton, Image, Menu, Portal } from '@chakra-ui/react'
 import { LuEllipsisVertical } from 'react-icons/lu'
 import { HowToUseDialog } from './HowToUseDialog'
 import { DisconnectDialog } from './DisconnectDialog'
+import appIcon from '../../assets/app-icon.svg'
 
 export type AppHeaderMenuItem = {
   value: string
@@ -24,7 +25,7 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], onD
   return (
     <Flex as="header" w="full" align="center" justify="space-between">
       <HStack>
-        <Circle size={3.5} bg="red.solid" />
+        <Image src={appIcon} alt="" boxSize="7" />
         <Heading as="h1" size="lg">
           smartphointer
         </Heading>
