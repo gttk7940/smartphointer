@@ -54,11 +54,7 @@ export const Controller: FC = () => {
     <VStack minH="100dvh" p={5} gap={5} bg="bg.subtle">
       <AppHeader
         isConnected={isConnected}
-        menuItems={
-          canRecalibrate
-            ? [{ value: 'recalibrate', label: '位置の調整をやり直す', onSelect: startCalibration }]
-            : []
-        }
+        onRecalibrate={canRecalibrate ? startCalibration : undefined}
         onDisconnect={isConnected ? disconnect : undefined}
       />
       {renderScreen()}

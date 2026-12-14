@@ -5,19 +5,13 @@ import { LuEllipsisVertical } from 'react-icons/lu'
 import { HowToUseDialog } from './HowToUseDialog'
 import { DisconnectDialog } from './DisconnectDialog'
 
-export type AppHeaderMenuItem = {
-  value: string
-  label: string
-  onSelect: () => void
-}
-
 type AppHeaderProps = {
   isConnected: boolean
-  menuItems?: AppHeaderMenuItem[]
+  onRecalibrate?: () => void
   onDisconnect?: () => void
 }
 
-export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], onDisconnect }) => {
+export const AppHeader: FC<AppHeaderProps> = ({ isConnected, onRecalibrate, onDisconnect }) => {
   const [isHowToUseOpen, setIsHowToUseOpen] = useState(false)
   const [isDisconnectOpen, setIsDisconnectOpen] = useState(false)
 
@@ -45,11 +39,11 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, menuItems = [], onD
                 <Menu.Item value="how-to-use" onSelect={() => setIsHowToUseOpen(true)}>
                   使い方
                 </Menu.Item>
-                {menuItems.map((item) => (
-                  <Menu.Item key={item.value} value={item.value} onSelect={item.onSelect}>
-                    {item.label}
+                {onRecalibrate && (
+                  <Menu.Item value="recalibrate" onSelect={onRecalibrate}>
+                    位置の調整をやり直す
                   </Menu.Item>
-                ))}
+                )}
                 {onDisconnect && (
                   <Menu.Item
                     value="disconnect"
