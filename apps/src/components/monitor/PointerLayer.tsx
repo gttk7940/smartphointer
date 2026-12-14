@@ -8,9 +8,10 @@ import pointerPressed from '../../assets/pointer-pressed.svg'
 type PointerLayerProps = {
   position: PointerPosition
   isPressed: boolean
+  clickCount: number
 }
 
-export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => {
+export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed, clickCount }) => {
   const ratio = toScreenRatio(position)
 
   return (
@@ -46,6 +47,21 @@ export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => 
           transitionProperty="opacity"
           transitionDuration="fast"
         />
+        {clickCount > 0 && (
+          <Box
+            // key が変わると要素が作り直されるため、クリックのたびにアニメーションが最初から再生される
+            key={clickCount}
+            position="absolute"
+            inset="0"
+            rounded="full"
+            borderWidth="2px"
+            borderColor="red.solid"
+            animationName="ping"
+            animationDuration="slowest"
+            animationTimingFunction="ease-out"
+            animationFillMode="forwards"
+          />
+        )}
       </Box>
     </Box>
   )

@@ -29,6 +29,7 @@ export const Monitor: FC = () => {
   const roomId = useRoomId({ generateIfMissing: true })
   const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
   const [isPressed, setIsPressed] = useState(false)
+  const [clickCount, setClickCount] = useState(0)
   // メッセージを受け取る関数を作り直すと接続が張り直されるため、最新の位置は ref から読む
   const positionRef = useRef(position)
 
@@ -48,7 +49,10 @@ export const Monitor: FC = () => {
       }
       if (message.type === 'press') {
         setIsPressed(message.payload.isPressed)
-        if (!message.payload.isPressed) clickAt(positionRef.current)
+        if (!message.payload.isPressed) {
+          clickAt(positionRef.current)
+          setClickCount((count) => count + 1)
+        }
       }
     } catch (error) {
       console.error(error)
@@ -71,7 +75,7 @@ export const Monitor: FC = () => {
         />
       </Box>
       {isConnected ? (
-        <PointerLayer position={position} isPressed={isPressed} />
+        <PointerLayer position={position} isPressed={isPressed} clickCount={clickCount} />
       ) : (
         <QrCodeGuide controllerUrl={controllerUrl} />
       )}
