@@ -48,6 +48,8 @@ export const FruitShooting: FC<FruitShootingProps> = ({ onExit }) => {
         borderWidth="2px"
         borderColor="fg"
         rounded="2xl"
+        // 後ろを通るフルーツも撃てるように、クリックを下へ通す
+        pointerEvents="none"
       >
         <Text fontSize="sm" fontWeight="bold" letterSpacing="widest" color="fg.muted">
           SCORE
