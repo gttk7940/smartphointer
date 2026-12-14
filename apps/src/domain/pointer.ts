@@ -24,6 +24,12 @@ export type PointerCalibration = {
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value))
 
+// 画面の左上を (0, 0)、右下を (1, 1) とした位置に変換する。ポインターの描画とクリック位置の両方で使う
+export const toScreenRatio = ({ x, y }: PointerPosition) => ({
+  x: (clamp(x, -pointerRange, pointerRange) / pointerRange + 1) / 2,
+  y: (1 - clamp(y, -pointerRange, pointerRange) / pointerRange) / 2,
+})
+
 // 角度差を (-180, 180] に正規化。alpha の 360→0 循環を吸収するために使う。
 const wrapDelta = (delta: number) => (((delta % 360) + 540) % 360) - 180
 

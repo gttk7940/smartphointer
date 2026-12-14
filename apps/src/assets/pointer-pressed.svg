@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <circle cx="55" cy="55" r="50.5" fill="none" stroke="#B3122B" stroke-opacity="0.5" stroke-width="3"/>
+  <circle cx="55" cy="55" r="28" fill="#B3122B" fill-opacity="0.45" filter="url(#glow)"/>
+  <circle cx="55" cy="55" r="22" fill="#B3122B"/>
+  <circle cx="55" cy="55" r="6" fill="#FFFFFF" fill-opacity="0.85"/>
+</svg>
