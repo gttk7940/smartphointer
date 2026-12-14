@@ -31,7 +31,7 @@ export const Clicker: FC<ClickerProps> = ({ onPressChange }) => {
       <Text textAlign="center" color="fg.muted">
         スマホを動かしてポインターを合わせ、
         <br />
-        ボタンを押すとクリックになります。
+        ボタンを押すとクリックします。
       </Text>
     </VStack>
   )
