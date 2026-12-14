@@ -12,18 +12,18 @@ export const SensorPermissionGuide: FC<SensorPermissionGuideProps> = ({
   return (
     <Flex direction="column" flex="1" w="full">
       <Heading as="h2" size="md">
-        センサの許可
+        センサーの許可
       </Heading>
       <VStack flex="1" justify="center" gap={7}>
         <Image src={phoneMotion} alt="" w="44" />
         <Text textAlign="center" fontSize="lg" fontWeight="bold">
           下のボタンを押して
           <br />
-          センサの使用を許可してください
+          センサーの使用を許可してください
         </Text>
       </VStack>
       <Button size="xl" w="full" colorPalette="red" onClick={onRequestPermission}>
-        センサの使用を許可
+        センサーの使用を許可
       </Button>
     </Flex>
   )
