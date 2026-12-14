@@ -14,8 +14,8 @@ export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => 
   const ratio = toScreenRatio(position)
 
   return (
-    // ヘッダーの上にもポインターを描くために前面へ重ねる。クリックはヘッダーへ通す
-    <Box position="fixed" inset="0" pointerEvents="none">
+    // ヘッダーやダイアログ、メニューの上にもポインターを描くために最前面へ重ねる。クリックは下の要素へ通す
+    <Box position="fixed" inset="0" zIndex="max" pointerEvents="none">
       <Box
         position="absolute"
         left={`${ratio.x * 100}%`}
