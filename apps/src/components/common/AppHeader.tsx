@@ -25,6 +25,7 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, onRecalibrate, onDi
       </HStack>
       <HStack>
         <Badge colorPalette={isConnected ? 'green' : 'gray'}>
+          <Circle size="2" bg={isConnected ? 'green.solid' : 'fg.subtle'} />
           {isConnected ? '接続済み' : '未接続'}
         </Badge>
         <Menu.Root>
