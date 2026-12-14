@@ -22,9 +22,8 @@ export const Clicker: FC<ClickerProps> = ({ onPressChange }) => {
         userSelect="none"
         touchAction="manipulation"
         onPointerDown={() => onPressChange(true)}
+        // タッチでは指をボタンの外へずらしても pointerup はボタンに届くため、pointerleave は扱わない
         onPointerUp={() => onPressChange(false)}
-        // 押したまま指がボタンの外に出たときも、押しっぱなしにならないよう離したことにする
-        onPointerLeave={() => onPressChange(false)}
         onPointerCancel={() => onPressChange(false)}
       >
         クリック

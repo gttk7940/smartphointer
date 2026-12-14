@@ -113,7 +113,7 @@ smartphointer/
 3. 双方が同じ `roomId` で WebSocket（シグナリング）に接続
 4. 接続後すぐ `{type:'ready'}` を送信。両者が `ready` を受け取ると Initiator（Monitor）が offer を作成
 5. offer/answer/candidate を WebSocket 経由で交換し RTCDataChannel `controller` を確立
-6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'click', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、ポインターの位置の要素へ click イベントを送る
+6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'press', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、ポインターの位置の要素へ click イベントを送る
 7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を ±100 にマッピング → Monitor の PointerLayer へ
 
 ## 既知の特性・注意点

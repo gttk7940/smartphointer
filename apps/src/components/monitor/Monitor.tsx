@@ -12,7 +12,7 @@ import { defaultPointerPosition, toScreenRatio } from '../../domain/pointer'
 
 type ControllerMessage =
   | { type: 'pointer'; payload: PointerPosition }
-  | { type: 'click'; payload: { isPressed: boolean } }
+  | { type: 'press'; payload: { isPressed: boolean } }
 
 // ボタンを離したときに、ポインターの下にある要素（ヘッダーのメニューなど）をクリックする
 const clickAt = (position: PointerPosition) => {
@@ -31,7 +31,6 @@ export const Monitor: FC = () => {
   const [isPressed, setIsPressed] = useState(false)
   // メッセージを受け取る関数を作り直すと接続が張り直されるため、最新の位置は ref から読む
   const positionRef = useRef(position)
-  const isPressedRef = useRef(false)
 
   const controllerUrl = useMemo(() => {
     if (!roomId) return null
@@ -47,12 +46,9 @@ export const Monitor: FC = () => {
         positionRef.current = message.payload
         setPosition(message.payload)
       }
-      if (message.type === 'click') {
-        const wasPressed = isPressedRef.current
-        isPressedRef.current = message.payload.isPressed
+      if (message.type === 'press') {
         setIsPressed(message.payload.isPressed)
-        // スマホでは指を離すと pointerup と pointerleave の両方が届くため、押していたときだけクリックする
-        if (wasPressed && !message.payload.isPressed) clickAt(positionRef.current)
+        if (!message.payload.isPressed) clickAt(positionRef.current)
       }
     } catch (error) {
       console.error(error)

@@ -30,7 +30,7 @@ export const Controller: FC = () => {
   }, [isConnected, position, send])
 
   const sendPress = (isPressed: boolean) => {
-    send(JSON.stringify({ type: 'click', payload: { isPressed } }))
+    send(JSON.stringify({ type: 'press', payload: { isPressed } }))
   }
 
   // センサーの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
