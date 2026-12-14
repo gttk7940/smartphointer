@@ -3,7 +3,9 @@ import type { FC, ReactNode } from 'react'
 import { Box, Button, Center, HStack, Image, VStack } from '@chakra-ui/react'
 import { FruitShooting } from './FruitShooting'
 import { QuickPress } from './QuickPress'
-import { countColors, fruitImages } from './gameVisuals'
+import watermelon from '../../assets/fruit-shooting/watermelon.svg'
+import peach from '../../assets/fruit-shooting/peach.svg'
+import strawberry from '../../assets/fruit-shooting/strawberry.svg'
 
 type Game = 'fruitShooting' | 'quickPress'
 
@@ -51,9 +53,9 @@ export const GameMenu: FC = () => {
           title="フルーツシューティング"
           icon={
             <>
-              <Image src={fruitImages.watermelon} alt="" boxSize={16} />
-              <Image src={fruitImages.peach} alt="" boxSize={12} ms={-6} />
-              <Image src={fruitImages.strawberry} alt="" boxSize={10} ms={-5} />
+              <Image src={watermelon} alt="" boxSize={16} />
+              <Image src={peach} alt="" boxSize={12} ms={-6} />
+              <Image src={strawberry} alt="" boxSize={10} ms={-5} />
             </>
           }
           onClick={() => setGame('fruitShooting')}
@@ -62,8 +64,8 @@ export const GameMenu: FC = () => {
           title="5 × 5 早押し"
           icon={
             <HStack gap={1}>
-              {[5, 2, 0].map((count) => (
-                <Box key={count} w={9} h={12} rounded="lg" bg={countColors[count]} borderWidth="2px" borderColor="fg" />
+              {['green.600', 'yellow.600', 'red.600'].map((color) => (
+                <Box key={color} w={9} h={12} rounded="lg" bg={color} borderWidth="2px" borderColor="fg" />
               ))}
             </HStack>
           }

@@ -8,7 +8,11 @@ import { GameIntroDialog } from './GameIntroDialog'
 import { GameOverDialog } from './GameOverDialog'
 import ground from '../../assets/fruit-shooting/ground.svg'
 import cannon from '../../assets/fruit-shooting/cannon.svg'
-import { fruitImages } from './gameVisuals'
+import watermelon from '../../assets/fruit-shooting/watermelon.svg'
+import peach from '../../assets/fruit-shooting/peach.svg'
+import strawberry from '../../assets/fruit-shooting/strawberry.svg'
+
+const fruitImages: Record<FruitKind, string> = { watermelon, peach, strawberry }
 
 type FruitShootingProps = {
   onExit: () => void

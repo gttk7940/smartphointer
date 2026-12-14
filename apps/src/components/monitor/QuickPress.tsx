@@ -2,7 +2,6 @@ import type { FC } from 'react'
 import { Box, Button, Center, HStack, List, SimpleGrid, Text } from '@chakra-ui/react'
 import { useQuickPress } from '../../hooks/useQuickPress'
 import { countAt, gridSize } from '../../domain/quickPress'
-import { countColors } from './gameVisuals'
 import { ScoreBoard } from './ScoreBoard'
 import { GameIntroDialog } from './GameIntroDialog'
 import { GameOverDialog } from './GameOverDialog'
@@ -10,6 +9,9 @@ import { GameOverDialog } from './GameOverDialog'
 type QuickPressProps = {
   onExit: () => void
 }
+
+// 0 に近づくほど赤くして、急ぐべきマスを目立たせる。添字が数字に対応する
+const countColors = ['red.600', 'orange.600', 'yellow.600', 'yellow.500', 'green.500', 'green.600']
 
 export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
   const { phase, score, cells, now, start, hit } = useQuickPress()
