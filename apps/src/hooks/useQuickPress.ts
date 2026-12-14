@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react'
-import { appearIntervalAt, countAt, gridSize } from '../domain/quickPress'
+import { appearIntervalAt, gridSize, isGameOver, pickEmptyCell } from '../domain/quickPress'
 
 type Phase = 'intro' | 'playing' | 'over'
 
@@ -41,20 +41,15 @@ const reducer = (state: State, action: Action): State => {
     case 'advance': {
       if (state.phase !== 'playing') return state
       const { now, random } = action
-      if (state.cells.some((appearedAt) => appearedAt !== null && countAt(appearedAt, now) === 0)) {
-        return { ...state, phase: 'over', now }
-      }
+      if (isGameOver(state.cells, now)) return { ...state, phase: 'over', now }
       if (now < state.nextAppearAt) return { ...state, now }
-      const emptyCells = state.cells.flatMap((appearedAt, cellIndex) =>
-        appearedAt === null ? [cellIndex] : [],
-      )
+      const cellIndex = pickEmptyCell(state.cells, random)
       // 空いているマスがないときは、空くまで次の数字を出さない
-      if (emptyCells.length === 0) return { ...state, now }
-      const target = emptyCells[Math.floor(random * emptyCells.length)]
+      if (cellIndex === undefined) return { ...state, now }
       return {
         ...state,
         now,
-        cells: state.cells.map((appearedAt, cellIndex) => (cellIndex === target ? now : appearedAt)),
+        cells: state.cells.with(cellIndex, now),
         nextAppearAt: now + appearIntervalAt(now - state.startedAt),
       }
     }
@@ -63,7 +58,7 @@ const reducer = (state: State, action: Action): State => {
       return {
         ...state,
         score: state.score + 1,
-        cells: state.cells.map((appearedAt, cellIndex) => (cellIndex === action.cellIndex ? null : appearedAt)),
+        cells: state.cells.with(action.cellIndex, null),
       }
   }
 }

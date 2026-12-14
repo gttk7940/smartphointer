@@ -8,3 +8,11 @@ export const countAt = (appearedAt: number, now: number) =>
 
 // 数字が出る間隔は時間がたつほど短くなる。30 秒で半分になる
 export const appearIntervalAt = (elapsed: number) => 1500 / (1 + elapsed / 30000)
+
+export const isGameOver = (cells: (number | null)[], now: number) =>
+  cells.some((appearedAt) => appearedAt !== null && countAt(appearedAt, now) === 0)
+
+export const pickEmptyCell = (cells: (number | null)[], random: number): number | undefined => {
+  const emptyCells = cells.flatMap((appearedAt, cellIndex) => (appearedAt === null ? [cellIndex] : []))
+  return emptyCells[Math.floor(random * emptyCells.length)]
+}

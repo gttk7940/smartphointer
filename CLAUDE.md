@@ -102,7 +102,7 @@ smartphointer/
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── fruitShooting.ts フルーツの種類・点数、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
-│   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方、数字が出る間隔
+│   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方、数字が出る間隔、ゲームオーバーの判定、数字を出すマスの選び方
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/
