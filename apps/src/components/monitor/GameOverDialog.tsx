@@ -1,14 +1,15 @@
-import type { FC } from 'react'
-import { Box, Button, Dialog, Portal, Text } from '@chakra-ui/react'
+import type { FC, ReactNode } from 'react'
+import { Button, Dialog, Portal } from '@chakra-ui/react'
 
 type GameOverDialogProps = {
   open: boolean
-  score: number
+  // ゲームによって、ぶつかった理由や最終スコアなどを表示する
+  children?: ReactNode
   onRetry: () => void
   onBackToMenu: () => void
 }
 
-export const GameOverDialog: FC<GameOverDialogProps> = ({ open, score, onRetry, onBackToMenu }) => {
+export const GameOverDialog: FC<GameOverDialogProps> = ({ open, children, onRetry, onBackToMenu }) => {
   return (
     // どちらかのボタンを選ぶまで閉じないよう、onOpenChange は受け取らない
     <Dialog.Root open={open} placement="center">
@@ -21,17 +22,7 @@ export const GameOverDialog: FC<GameOverDialogProps> = ({ open, score, onRetry, 
                 ゲームオーバー
               </Dialog.Title>
             </Dialog.Header>
-            <Dialog.Body>
-              <Text color="fg.muted">フルーツがぶつかりました。</Text>
-              <Box mt={5} py={4} bg="bg.subtle" rounded="xl">
-                <Text fontSize="sm" fontWeight="bold" letterSpacing="widest" color="fg.muted">
-                  SCORE
-                </Text>
-                <Text fontSize="6xl" fontWeight="bold" lineHeight="1.1">
-                  {score}
-                </Text>
-              </Box>
-            </Dialog.Body>
+            {children && <Dialog.Body>{children}</Dialog.Body>}
             <Dialog.Footer flexDirection="column" alignItems="center">
               <Button colorPalette="red" size="xl" w={80} onClick={onRetry}>
                 もう一度あそぶ

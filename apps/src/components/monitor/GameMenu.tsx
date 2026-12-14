@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FC } from 'react'
 import { Button, Center, HStack, Image } from '@chakra-ui/react'
-import { FruitShooting } from './fruitShooting/FruitShooting'
+import { FruitShooting } from './FruitShooting'
 import { fruitKinds } from '../../domain/fruitShooting'
 
 export const GameMenu: FC = () => {
