@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FC } from 'react'
-import { Badge, Flex, Heading, HStack, IconButton, Image, Menu, Portal } from '@chakra-ui/react'
+import { Badge, Circle, Flex, Heading, HStack, IconButton, Image, Menu, Portal } from '@chakra-ui/react'
 import { LuEllipsisVertical } from 'react-icons/lu'
 import { HowToUseDialog } from './HowToUseDialog'
 import { DisconnectDialog } from './DisconnectDialog'
