@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FC } from 'react'
-import { Badge, Flex, Heading, HStack, IconButton, Image, Menu, Portal } from '@chakra-ui/react'
+import { Badge, Circle, Flex, Heading, HStack, IconButton, Image, Menu, Portal } from '@chakra-ui/react'
 import { LuEllipsisVertical } from 'react-icons/lu'
 import { HowToUseDialog } from './HowToUseDialog'
 import { DisconnectDialog } from './DisconnectDialog'
@@ -26,6 +26,7 @@ export const AppHeader: FC<AppHeaderProps> = ({ isConnected, onRecalibrate, onDi
       </HStack>
       <HStack>
         <Badge colorPalette={isConnected ? 'green' : 'gray'}>
+          <Circle size="2" bg={isConnected ? 'green.solid' : 'fg.subtle'} />
           {isConnected ? '接続済み' : '未接続'}
         </Badge>
         <Menu.Root>
