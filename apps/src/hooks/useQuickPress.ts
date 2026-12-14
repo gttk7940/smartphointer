@@ -16,8 +16,8 @@ type State = {
 type Action =
   | { type: 'start'; now: number }
   // 乱数を使うとリデューサーが同じ入力で同じ結果を返さなくなるため、乱数は外で作って渡す
-  | { type: 'tick'; now: number; random: number }
-  | { type: 'hit'; cell: number }
+  | { type: 'advance'; now: number; random: number }
+  | { type: 'hit'; cellIndex: number }
 
 const initialState: State = {
   phase: 'intro',
@@ -38,30 +38,32 @@ const reducer = (state: State, action: Action): State => {
         startedAt: action.now,
         nextAppearAt: action.now,
       }
-    case 'tick': {
+    case 'advance': {
       if (state.phase !== 'playing') return state
       const { now, random } = action
       if (state.cells.some((appearedAt) => appearedAt !== null && countAt(appearedAt, now) === 0)) {
         return { ...state, phase: 'over', now }
       }
       if (now < state.nextAppearAt) return { ...state, now }
-      const free = state.cells.flatMap((appearedAt, cell) => (appearedAt === null ? [cell] : []))
+      const emptyCells = state.cells.flatMap((appearedAt, cellIndex) =>
+        appearedAt === null ? [cellIndex] : [],
+      )
       // 空いているマスがないときは、空くまで次の数字を出さない
-      if (free.length === 0) return { ...state, now }
-      const cell = free[Math.floor(random * free.length)]
+      if (emptyCells.length === 0) return { ...state, now }
+      const target = emptyCells[Math.floor(random * emptyCells.length)]
       return {
         ...state,
         now,
-        cells: state.cells.map((appearedAt, index) => (index === cell ? now : appearedAt)),
+        cells: state.cells.map((appearedAt, cellIndex) => (cellIndex === target ? now : appearedAt)),
         nextAppearAt: now + appearIntervalAt(now - state.startedAt),
       }
     }
     case 'hit':
-      if (state.phase !== 'playing' || state.cells[action.cell] === null) return state
+      if (state.phase !== 'playing' || state.cells[action.cellIndex] === null) return state
       return {
         ...state,
         score: state.score + 1,
-        cells: state.cells.map((appearedAt, index) => (index === action.cell ? null : appearedAt)),
+        cells: state.cells.map((appearedAt, cellIndex) => (cellIndex === action.cellIndex ? null : appearedAt)),
       }
   }
 }
@@ -71,9 +73,9 @@ export const useQuickPress = () => {
 
   useEffect(() => {
     if (state.phase !== 'playing') return
-    let frameId = requestAnimationFrame(function tick(now) {
-      dispatch({ type: 'tick', now, random: Math.random() })
-      frameId = requestAnimationFrame(tick)
+    let frameId = requestAnimationFrame(function advance(now) {
+      dispatch({ type: 'advance', now, random: Math.random() })
+      frameId = requestAnimationFrame(advance)
     })
     return () => cancelAnimationFrame(frameId)
   }, [state.phase])
@@ -84,6 +86,6 @@ export const useQuickPress = () => {
     cells: state.cells,
     now: state.now,
     start: () => dispatch({ type: 'start', now: performance.now() }),
-    hit: (cell: number) => dispatch({ type: 'hit', cell }),
+    hit: (cellIndex: number) => dispatch({ type: 'hit', cellIndex }),
   }
 }
