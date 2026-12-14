@@ -48,7 +48,8 @@
 ### モニターアプリ
 
 - P2P 通信が開始していない場合、P2P 通信を開始するための QR コードが表示される
-- P2P 通信が開始すると QR コードは消える
+- P2P 通信が開始すると QR コードは消え、ゲームのメニューが表示される
+- フルーツシューティング: 奥の大砲から飛んでくるフルーツ（すいか 10 点・もも 20 点・いちご 30 点）を、ポインターを合わせてクリックで撃ち落とす。フルーツが手前まで来るとゲームオーバー。時間制限はなく、時間がたつほど速くなる。説明ダイアログの「スタート」で始まり、ゲームオーバーのダイアログから「もう一度あそぶ」「メニューにもどる」を選べる
 - ヘッダーのメニュー: 「使い方」「接続を切る」（接続中だけ表示する。選ぶと確認ダイアログを出す）
 
 ### コントローラーアプリ
@@ -90,15 +91,19 @@ smartphointer/
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
+│   │   │       ├── GameMenu.tsx      接続後のゲームのメニュー。選んだゲームの表示も受け持つ（切断で消えるので、次の接続はメニューから始まる）
+│   │   │       ├── fruitShooting/    フルーツシューティングの画面（FruitShooting）と、説明・ゲームオーバーのダイアログ
 │   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
+│   │   │   ├── fruitShooting.ts フルーツの種類・点数・画像、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/
 │   │       ├── useRoomId.ts   URL の ?room=... を取得（Monitor は無ければ UUID 生成）
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
 │   │       ├── usePointer.ts  topLeft → bottomRight → done の順でキャリブ
+│   │       ├── useFruitShooting.ts フルーツシューティングの状態（intro → playing → over）を useReducer で持ち、requestAnimationFrame で毎フレーム進める
 │   │       └── useWebRtcDataChannel.ts WebSocket によるシグナリングと RTCPeerConnection を 1 つの effect で管理する。切断されると、PC 側は接続をやり直して次のスマホを待つ
 │   ├── .env.local             VITE_SIGNALING_URL（git ignore 済み）
 │   └── vite.config.ts         base: '/smartphointer/'（GitHub Pages 用）

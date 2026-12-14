@@ -5,6 +5,7 @@ import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { AppHeader } from '../common/AppHeader'
+import { GameMenu } from './GameMenu'
 import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
@@ -64,17 +65,15 @@ export const Monitor: FC = () => {
 
   return (
     <Box position="relative" h="100dvh" bg="bg">
+      {isConnected ? <GameMenu /> : <QrCodeGuide controllerUrl={controllerUrl} />}
+      {/* ゲーム画面は全面に広がるため、ヘッダーをあとに置いて前面に出す */}
       <Box position="absolute" top="0" insetX="0" px={8} py={3}>
         <AppHeader
           isConnected={isConnected}
           onDisconnect={isConnected ? disconnect : undefined}
         />
       </Box>
-      {isConnected ? (
-        <PointerLayer position={position} isPressed={isPressed} />
-      ) : (
-        <QrCodeGuide controllerUrl={controllerUrl} />
-      )}
+      {isConnected && <PointerLayer position={position} isPressed={isPressed} />}
     </Box>
   )
 }
