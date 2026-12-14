@@ -37,7 +37,7 @@
 3. コントローラアプリの「センサの使用を許可」を押すと、ユーザにジャイロセンサの使用許可を求める
 4. 許可されると、コントローラに「モニターの左上端を指しています」「モニターの右下端を指しています」ボタンが 1 画面ずつ順に表示される。スマホをモニターアプリ画面の左上端／右下端に向けた状態でそれぞれを押すと、ジャイロセンサが較正される
 5. 較正が終わると完了画面になる
-6. どちらかのメニューの「接続を切る」で P2P 通信を切断できる。切断されたら、モニターアプリは再び QR コードが表示され、同じ QR コードで新しく接続できる。コントローラアプリは「接続されていません」の画面になる
+6. どちらかのメニューで「接続を切る」を選ぶと、P2P 通信を切断できる。切断後、モニターアプリには再び QR コードが表示され、同じ QR コードで新しく接続できる。コントローラアプリには「接続されていません」の画面が表示される
 
 ## 仕様
 
@@ -49,7 +49,7 @@
 
 - P2P 通信が開始していない場合、P2P 通信を開始するための QR コードが表示される
 - P2P 通信が開始すると QR コードは消える
-- ヘッダーのメニュー: 「使い方」「接続を切る」（接続中のみ。確認ダイアログを出す）
+- ヘッダーのメニュー: 「使い方」「接続を切る」（接続中だけ表示する。選ぶと確認ダイアログを出す）
 
 ### コントローラアプリ
 
@@ -59,7 +59,7 @@
     3. 位置調整 2/2（「モニターの右下端を指しています」ボタン）
     4. 調整完了
     - 接続していないとき（接続が確立するまでの間、切断後、URL を直接開いたとき）は「接続されていません」の画面になる
-- ヘッダーのメニュー: 「使い方」「位置の調整をやり直す」（センサの許可後のみ。選ぶと 2 に戻る）「接続を切る」（接続中のみ。確認ダイアログを出す）
+- ヘッダーのメニュー: 「使い方」「位置の調整をやり直す」（センサの許可後のみ。選ぶと 2 に戻る）「接続を切る」（接続中だけ表示する。選ぶと確認ダイアログを出す）
 - ジャイロセンサには DeviceOrientationEvent を使う
     - https://developer.mozilla.org/ja/docs/Web/API/DeviceOrientationEvent
 
@@ -80,13 +80,13 @@ smartphointer/
 │   │   │   ├── common/
 │   │   │   │   ├── AppHeader.tsx  アプリ名・接続状態・メニュー。「使い方」は共通で持ち、それ以外の項目は呼び出し側から渡す
 │   │   │   │   ├── HowToUseDialog.tsx 「使い方」ダイアログ。手順は PC とスマホで共通
-│   │   │   │   └── DisconnectDialog.tsx 「接続を切る」の確認ダイアログ。文言は PC とスマホで共通
+│   │   │   │   └── DisconnectDialog.tsx 「接続を切る」を選んだときの確認ダイアログ。文言は PC とスマホで共通
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
 │   │   │   │   ├── SensorPermissionGuide.tsx センサの許可を案内
 │   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
 │   │   │   │   ├── Clicker.tsx               調整完了後の操作画面
-│   │   │   │   └── NotConnectedGuide.tsx     接続していないとき、QR を読み取るよう案内
+│   │   │   │   └── NotConnectedGuide.tsx     接続していないときに、QR コードを読み取るよう案内する
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
@@ -99,7 +99,7 @@ smartphointer/
 │   │       ├── useRoomId.ts   URL の ?room=... を取得（Monitor は無ければ UUID 生成）
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
 │   │       ├── usePointer.ts  topLeft → bottomRight → done の順でキャリブ
-│   │       └── useWebRtcDataChannel.ts WebSocket シグナリング＋ RTCPeerConnection を 1 つの effect で管理。切断時、Initiator は effect を張り直して次の接続を待つ
+│   │       └── useWebRtcDataChannel.ts WebSocket によるシグナリングと RTCPeerConnection を 1 つの effect で管理する。切断されると、PC 側は接続をやり直して次のスマホを待つ
 │   ├── .env.local             VITE_SIGNALING_URL（git ignore 済み）
 │   └── vite.config.ts         base: '/smartphointer/'（GitHub Pages 用）
 └── server/                    シグナリングサーバ（Cloud Run 上の WebSocketServer）
@@ -119,7 +119,7 @@ smartphointer/
 ## 既知の特性・注意点
 
 - **iOS の DeviceOrientationEvent**: ユーザ操作起点の `requestPermission()` が必要。`useDeviceOrientation` で対応済み。許可拒否時は `window.alert`。
-- **再接続**: 切断されると、Monitor（Initiator）は同じ roomId のままシグナリングをやり直して次の接続を待つ。Controller は自動で繋ぎ直さず「接続されていません」の画面になり、QR を読み取り直して繋ぐ運用。
+- **再接続**: 切断されると、PC（Monitor）は同じ roomId のまま接続をやり直し、次のスマホを待つ。スマホ（Controller）は自動では繋ぎ直さず「接続されていません」の画面になるので、QR コードを読み取り直して繋ぐ。
 - **ルーム上限**: server 側は同一ルーム最大 2 接続、3 番目は `1008 'room is full'` で拒否。
 - **`react-device-detect`** で Monitor/Controller を切替えているため、PC で開きたいのに iPad 等の判定で Controller になることがある。デバッグ時は端末判定を意識する。
 
