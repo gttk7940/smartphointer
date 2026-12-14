@@ -90,7 +90,7 @@ smartphointer/
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
-│   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える
+│   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ

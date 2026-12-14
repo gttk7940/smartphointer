@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { FC } from 'react'
 import { Box, Image } from '@chakra-ui/react'
 import type { PointerPosition } from '../../domain/pointer'
@@ -12,6 +13,15 @@ type PointerLayerProps = {
 
 export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => {
   const ratio = toScreenRatio(position)
+
+  // ブラウザの :hover は本物のマウスでしか付かないため、Chakra の _hover が見る data-hover を付ける
+  useEffect(() => {
+    const button = document
+      .elementFromPoint(ratio.x * window.innerWidth, ratio.y * window.innerHeight)
+      ?.closest('button')
+    button?.setAttribute('data-hover', '')
+    return () => button?.removeAttribute('data-hover')
+  }, [ratio.x, ratio.y])
 
   return (
     // ヘッダーやダイアログ、メニューの上にもポインターを描くために最前面へ重ねる。クリックは下の要素へ通す
