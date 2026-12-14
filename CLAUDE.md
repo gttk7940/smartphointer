@@ -94,7 +94,9 @@ smartphointer/
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
 │   │   │       ├── GameMenu.tsx      接続後のゲームのメニュー。選んだゲームの表示も受け持つ（切断で消えるので、次の接続はメニューから始まる）
 │   │   │       ├── FruitShooting.tsx フルーツシューティングの画面
-│   │   │       ├── QuickPress.tsx    5 × 5 早押しの画面
+│   │   │       ├── QuickPress.tsx    5 × 5 早押しの画面。盤面（QuickPressBoard）・スコア・ダイアログを組み合わせる
+│   │   │       ├── QuickPressBoard.tsx 5 × 5 のマス
+│   │   │       ├── QuickPressCount.tsx 数字のマス（CountButton）と、説明ダイアログの数字の色の見本（CountLegend）。数字の色を両方で使うので 1 ファイルにまとめる
 │   │   │       ├── ScoreBoard.tsx / GameIntroDialog.tsx / GameOverDialog.tsx  ゲーム共通のスコア表示と、説明・ゲームオーバーのダイアログ
 │   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
