@@ -35,7 +35,7 @@ export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => 
           src={pointerPressed}
           alt=""
           // 外側に波紋がある分だけ大きくし、中心の円の大きさを通常時とそろえる
-          w="24"
+          w="16"
           // 親の幅（通常時の画像の幅）に合わせて縮められないようにする
           maxW="none"
           position="absolute"
