@@ -18,11 +18,7 @@ export const Clicker: FC<ClickerProps> = ({ onPressChange }) => {
         boxSize="60"
         rounded="4xl"
         fontSize="3xl"
-        // 長押ししたときに、文字の選択や拡大などスマホ標準の動きが割り込まないようにする
-        userSelect="none"
-        touchAction="manipulation"
         onPointerDown={() => onPressChange(true)}
-        // タッチでは指をボタンの外へずらしても pointerup はボタンに届くため、pointerleave は扱わない
         onPointerUp={() => onPressChange(false)}
         onPointerCancel={() => onPressChange(false)}
       >
