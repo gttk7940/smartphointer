@@ -99,7 +99,7 @@ export const useWebRtcDataChannel = ({
     }
 
     if (isInitiator) {
-      setupDataChannel(pc.createDataChannel('pointer'))
+      setupDataChannel(pc.createDataChannel('controller'))
     } else {
       pc.ondatachannel = (event) => {
         setupDataChannel(event.channel)
