@@ -67,21 +67,10 @@ export const useWebRtcDataChannel = ({
       iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }],
     })
 
-    const closeSignaling = () => {
-      if (ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
-        return
-      }
-      ws.close()
-    }
-
     const sendSignal = (message: SignalingMessage) => {
       if (ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify(message))
       }
-    }
-
-    const sendReady = () => {
-      sendSignal({ type: 'ready' })
     }
 
     const setupDataChannel = (channel: RTCDataChannel) => {
@@ -90,16 +79,12 @@ export const useWebRtcDataChannel = ({
       channel.onopen = () => {
         setIsConnected(true)
         // P2P が確立したらシグナリングは不要なので閉じる。
-        closeSignaling()
+        ws.close()
       }
 
       channel.onclose = () => {
         setIsConnected(false)
         if (isInitiator) setSession((value) => value + 1)
-      }
-
-      channel.onerror = () => {
-        setIsConnected(false)
       }
 
       channel.onmessage = (event) => {
@@ -114,7 +99,7 @@ export const useWebRtcDataChannel = ({
     }
 
     if (isInitiator) {
-      setupDataChannel(pc.createDataChannel('signaling'))
+      setupDataChannel(pc.createDataChannel('controller'))
     } else {
       pc.ondatachannel = (event) => {
         setupDataChannel(event.channel)
@@ -177,7 +162,7 @@ export const useWebRtcDataChannel = ({
     }
 
     ws.onopen = () => {
-      sendReady()
+      sendSignal({ type: 'ready' })
     }
 
     ws.onmessage = async (event) => {
@@ -196,9 +181,5 @@ export const useWebRtcDataChannel = ({
     }
   }, [isInitiator, onMessage, roomId, signalingUrl, session])
 
-  return {
-    send,
-    disconnect,
-    isConnected: roomId ? isConnected : false,
-  }
+  return { send, disconnect, isConnected }
 }
