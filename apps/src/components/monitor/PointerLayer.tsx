@@ -16,16 +16,37 @@ export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => 
   return (
     // ヘッダーの上にもポインターを描くために前面へ重ねる。クリックはヘッダーへ通す
     <Box position="fixed" inset="0" pointerEvents="none">
-      <Image
-        src={isPressed ? pointerPressed : pointer}
-        alt=""
-        // 押したときの画像は外側に波紋がある分だけ大きく、中心の円の大きさは通常時とほぼ同じになる
-        w={isPressed ? '24' : '14'}
+      <Box
         position="absolute"
         left={`${ratio.x * 100}%`}
         top={`${ratio.y * 100}%`}
         transform="translate(-50%, -50%)"
-      />
+      >
+        {/* 画像を差し替えると見た目が急に変わるため、2 枚を重ねて透明度でなめらかに切り替える */}
+        <Image
+          src={pointer}
+          alt=""
+          w="14"
+          opacity={isPressed ? 0 : 1}
+          transitionProperty="opacity"
+          transitionDuration="fast"
+        />
+        <Image
+          src={pointerPressed}
+          alt=""
+          // 外側に波紋がある分だけ大きくし、中心の円の大きさを通常時とそろえる
+          w="24"
+          // 親の幅（通常時の画像の幅）に合わせて縮められないようにする
+          maxW="none"
+          position="absolute"
+          left="50%"
+          top="50%"
+          transform="translate(-50%, -50%)"
+          opacity={isPressed ? 1 : 0}
+          transitionProperty="opacity"
+          transitionDuration="fast"
+        />
+      </Box>
     </Box>
   )
 }
