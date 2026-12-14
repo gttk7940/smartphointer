@@ -27,10 +27,10 @@ export const GameMenu: FC = () => {
         fontWeight="bold"
         onClick={() => setIsPlaying(true)}
       >
-        <Box position="relative" w={32} h={16}>
+        <Box position="relative" w={28} h={16}>
           <Image src={fruitKinds.watermelon.image} alt="" position="absolute" left="0" top="0" boxSize={16} />
           <Image src={fruitKinds.peach.image} alt="" position="absolute" left={10} top={2} boxSize={12} />
-          <Image src={fruitKinds.strawberry.image} alt="" position="absolute" left={20} top={3} boxSize={10} />
+          <Image src={fruitKinds.strawberry.image} alt="" position="absolute" left={16} top={3} boxSize={10} />
         </Box>
         フルーツシューティング
       </Button>
