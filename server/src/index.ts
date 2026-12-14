@@ -45,7 +45,7 @@ const broadcast = (
 
 wss.on('connection', (ws, req) => {
   const url = new URL(req.url ?? '/', 'http://localhost')
-  // ルーム識別のために room パラメータを必須化
+  // ルーム識別のために room パラメーターを必須化
   const roomId = url.searchParams.get('room')
   if (roomId === null || roomId === '') {
     ws.close(1008, 'missing room')

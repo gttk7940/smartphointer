@@ -5,7 +5,7 @@
 ## アプリの概要
 
 本アプリはWeb アプリであり、スマホと PC を使いレーザーポインター機能を提供する。
-スマホをレーザーポインターとして使うことが技術的に可能かの PoC として開始し、動作確認を完了。今後はゲームとして複数ユーザに使ってもらうことを目指す。
+スマホをレーザーポインターとして使うことが技術的に可能かの PoC として開始し、動作確認を完了。今後はゲームとして複数ユーザーに使ってもらうことを目指す。
 「何かの画面の上にポインターを重ねる」のではなく、「白いキャンバスにポインターを表示する」だけに絞る。
 依存ライブラリと実装はできるだけ最小限・シンプルに保つ。
 
@@ -13,13 +13,13 @@
 
 - 全体
     - TypeScript
-- アプリ（モニターアプリ・コントローラアプリ）
+- アプリ（モニターアプリ・コントローラーアプリ）
     - React 19
     - Vite
     - SPA
     - GitHub Pages（ホスティング）
     - WebRTC
-        - スマホ -> PC にジャイロセンサなどの値を送信する
+        - スマホ -> PC にジャイロセンサーなどの値を送信する
     - Chakra UI v3
         - UI コンポーネントライブラリ。QR コード表示（QrCode コンポーネント）も含む
     - react-icons
@@ -30,12 +30,12 @@
         - WebRTC の接続確立のためのシグナリングに使う
         - Node.js
 
-## ユーザのフロー
+## ユーザーのフロー
 
 1. モニターアプリを PC で開く
-2. スマホでカメラを開き、モニターアプリに表示された QR コードを読み取るとコントローラアプリが起動し、モニターアプリと P2P 通信を開始する
-3. コントローラアプリの「センサの使用を許可」を押すと、ユーザにジャイロセンサの使用許可を求める
-4. 許可されると、コントローラに「モニターの左上端を指しています」「モニターの右下端を指しています」ボタンが 1 画面ずつ順に表示される。スマホをモニターアプリ画面の左上端／右下端に向けた状態でそれぞれを押すと、ジャイロセンサが較正される
+2. スマホでカメラを開き、モニターアプリに表示された QR コードを読み取るとコントローラーアプリが起動し、モニターアプリと P2P 通信を開始する
+3. コントローラーアプリの「センサーの使用を許可」を押すと、ユーザーにジャイロセンサーの使用許可を求める
+4. 許可されると、コントローラーに「モニターの左上端を指しています」「モニターの右下端を指しています」ボタンが 1 画面ずつ順に表示される。スマホをモニターアプリ画面の左上端／右下端に向けた状態でそれぞれを押すと、ジャイロセンサーが較正される
 5. 較正が終わると完了画面になる
 6. P2P 通信が切断されたら、モニターアプリは再び QR コードが表示される
 
@@ -43,7 +43,7 @@
 
 ### シグナリングサーバー
 
-モニターアプリとコントローラアプリの P2P 通信を確立する。
+モニターアプリとコントローラーアプリの P2P 通信を確立する。
 
 ### モニターアプリ
 
@@ -51,15 +51,15 @@
 - P2P 通信が開始すると QR コードは消える
 - ヘッダーのメニュー: 「使い方」
 
-### コントローラアプリ
+### コントローラーアプリ
 
 - 画面は次の順に切り替わる
-    1. センサの許可（「センサの使用を許可」ボタン）
+    1. センサーの許可（「センサーの使用を許可」ボタン）
     2. 位置調整 1/2（「モニターの左上端を指しています」ボタン）
     3. 位置調整 2/2（「モニターの右下端を指しています」ボタン）
     4. 調整完了
-- ヘッダーのメニュー: 「使い方」「位置の調整をやり直す」（センサの許可後のみ。選ぶと 2 に戻る）
-- ジャイロセンサには DeviceOrientationEvent を使う
+- ヘッダーのメニュー: 「使い方」「位置の調整をやり直す」（センサーの許可後のみ。選ぶと 2 に戻る）
+- ジャイロセンサーには DeviceOrientationEvent を使う
     - https://developer.mozilla.org/ja/docs/Web/API/DeviceOrientationEvent
 
 ## リポジトリ構成
@@ -71,7 +71,7 @@ smartphointer/
 ├── CLAUDE.md                  本ファイル（仕様 + 実装ガイド）
 ├── README.md                  使い方
 ├── .github/workflows/deploy.yml  main への push で apps を GitHub Pages へ自動デプロイ
-├── apps/                      モニター・コントローラを兼ねる SPA（Vite + React 19）
+├── apps/                      モニター・コントローラーを兼ねる SPA（Vite + React 19）
 │   ├── src/
 │   │   ├── main.tsx           エントリ（ChakraProvider でラップ）
 │   │   ├── components/
@@ -80,9 +80,9 @@ smartphointer/
 │   │   │   │   ├── AppHeader.tsx  アプリ名・接続状態・メニュー。「使い方」は共通で持ち、それ以外の項目は呼び出し側から渡す
 │   │   │   │   └── HowToUseDialog.tsx 「使い方」ダイアログ。手順は PC とスマホで共通
 │   │   │   ├── controller/    スマホ側。Controller.tsx が状態を持ち、表示する画面を出し分ける
-│   │   │   │   ├── Controller.tsx    センサ・キャリブ・WebRTC の状態を持ち、position を送信
+│   │   │   │   ├── Controller.tsx    センサー・キャリブ・WebRTC の状態を持ち、position を送信
 │   │   │   │   ├── QrScanGuide.tsx           ?room が無いとき、QR を読み取るよう案内
-│   │   │   │   ├── SensorPermissionGuide.tsx センサの許可を案内
+│   │   │   │   ├── SensorPermissionGuide.tsx センサーの許可を案内
 │   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
 │   │   │   │   └── Clicker.tsx               調整完了後の操作画面
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
@@ -100,7 +100,7 @@ smartphointer/
 │   │       └── useWebRtcDataChannel.ts WebSocket シグナリング＋ RTCPeerConnection を 1 つの effect で管理
 │   ├── .env.local             VITE_SIGNALING_URL（git ignore 済み）
 │   └── vite.config.ts         base: '/smartphointer/'（GitHub Pages 用）
-└── server/                    シグナリングサーバ（Cloud Run 上の WebSocketServer）
+└── server/                    シグナリングサーバー（Cloud Run 上の WebSocketServer）
     └── src/index.ts           1 ルーム最大 2 接続。受信メッセージはルーム内の他方へ broadcast。
 ```
 
@@ -116,7 +116,7 @@ smartphointer/
 
 ## 既知の特性・注意点
 
-- **iOS の DeviceOrientationEvent**: ユーザ操作起点の `requestPermission()` が必要。`useDeviceOrientation` で対応済み。許可拒否時は `window.alert`。
+- **iOS の DeviceOrientationEvent**: ユーザー操作起点の `requestPermission()` が必要。`useDeviceOrientation` で対応済み。許可拒否時は `window.alert`。
 - **再接続**: 自動再接続は実装しない方針。切断時は Monitor 側に QR が再表示されるので、両端をリロードして同じ roomId で繋ぎ直す運用。`useWebRtcDataChannel` は `roomId` 変化を依存にしているため、同一 roomId のまま自動的に再シグナリングは始まらない。
 - **ルーム上限**: server 側は同一ルーム最大 2 接続、3 番目は `1008 'room is full'` で拒否。
 - **`react-device-detect`** で Monitor/Controller を切替えているため、PC で開きたいのに iPad 等の判定で Controller になることがある。デバッグ時は端末判定を意識する。
@@ -125,4 +125,4 @@ smartphointer/
 
 - 仕様・運用ともに本ファイル、使い方は README.md。情報源を二重化しない。
 - ドキュメントだけを根拠にせず、コードと CI 設定を読んで実装と乖離していないか確認する。
-- バグ修正・リファクタを始める前にユーザの承認を取る方針（過去のやり取り）。
+- バグ修正・リファクタを始める前にユーザーの承認を取る方針（過去のやり取り）。

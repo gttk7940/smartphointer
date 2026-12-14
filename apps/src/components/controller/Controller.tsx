@@ -29,7 +29,7 @@ export const Controller: FC = () => {
     send(JSON.stringify({ type: 'pointer', payload: position }))
   }, [isConnected, position, roomId, send])
 
-  // センサの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
+  // センサーの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
   const canRecalibrate = roomId !== null && isPermitted
 
   const renderScreen = () => {

@@ -1,16 +1,16 @@
 # smartphointer
 
-スマホをレーザーポインタとして使う Web アプリ。スマホのジャイロセンサ値を WebRTC で PC に送り、PC 側のキャンバスに赤い円としてポインタを描画します。
+スマホをレーザーポインターとして使う Web アプリ。スマホのジャイロセンサー値を WebRTC で PC に送り、PC 側のキャンバスに赤い円としてポインターを描画します。
 
 ## ディレクトリ構成
-- `apps/` モニター・コントローラ兼用 SPA（Vite + React 19 + Chakra UI v3）
-- `server/` シグナリング用 WebSocket サーバ（Cloud Run）
+- `apps/` モニター・コントローラー兼用 SPA（Vite + React 19 + Chakra UI v3）
+- `server/` シグナリング用 WebSocket サーバー（Cloud Run）
 - 仕様と実装メモは `CLAUDE.md`
 
 ## セットアップ
 ```
 cd apps && npm install
-cd server && npm install     # ローカルでシグナリングサーバを動かす場合のみ
+cd server && npm install     # ローカルでシグナリングサーバーを動かす場合のみ
 ```
 
 ## ローカル開発
@@ -22,13 +22,13 @@ localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://local
 
 ## スクリプト
 **apps**（`apps/` 配下）
-- `npm run dev` ローカル開発サーバ
+- `npm run dev` ローカル開発サーバー
 - `npm run build` 型チェック + 本番ビルド（出力: `dist/`）
 - `npm run preview` ビルド成果物をローカルでプレビュー
 - `npm run lint` ESLint
 
 **server**（`server/` 配下）
-- `npm run dev` ローカル開発サーバを起動（`:8080` で待ち受け、変更を自動反映）
+- `npm run dev` ローカル開発サーバーを起動（`:8080` で待ち受け、変更を自動反映）
 - `npm run build` 本番ビルド（出力: `dist/`）
 - `npm start` ビルド成果物を Node.js で起動
 - `npm run deploy` Cloud Run へデプロイ（前提：`gcloud` CLI、`gcloud auth login` 済み、`smartphointer` プロジェクトへのアクセス権）
@@ -38,7 +38,7 @@ localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://local
 
 **server（Cloud Run）** — `cd server && npm run deploy` を手動で実行。デプロイ先: `smartphointer-signaling`（asia-northeast1, min 0 / max 1, 256Mi, 1 CPU）。URL が変わったら GitHub Actions Variables の `VITE_SIGNALING_URL` を更新し、apps を再デプロイ。
 
-## シグナリングサーバ仕様
+## シグナリングサーバー仕様
 - 接続 URL: `ws://localhost:8080/?room=<id>` または `wss://<Cloud Run URL>/?room=<id>`
 - 1 ルーム最大 2 接続まで（3 番目は `1008 'room is full'` で切断）
 - 受信メッセージは同ルームの他方の接続へ転送
