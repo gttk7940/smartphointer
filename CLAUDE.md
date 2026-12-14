@@ -36,7 +36,7 @@
 2. スマホでカメラを開き、モニターアプリに表示された QR コードを読み取るとコントローラーアプリが起動し、モニターアプリと P2P 通信を開始する
 3. コントローラーアプリの「センサーの使用を許可」を押すと、ユーザーにジャイロセンサーの使用許可を求める
 4. 許可されると、コントローラーに「モニターの左上端を指しています」「モニターの右下端を指しています」ボタンが 1 画面ずつ順に表示される。スマホをモニターアプリ画面の左上端／右下端に向けた状態でそれぞれを押すと、ジャイロセンサーが較正される
-5. 較正が終わると完了画面になる
+5. 較正が終わると完了画面になる。スマホを動かしてポインターを合わせ、「クリック」ボタンを押すと、モニターアプリのポインターの位置にある要素（ヘッダーのメニューなど）がクリックされる
 6. どちらかのメニューで「接続を切る」を選ぶと、P2P 通信を切断できる。切断後、モニターアプリには再び QR コードが表示され、同じ QR コードで新しく接続できる。コントローラーアプリには「接続されていません」の画面が表示される
 
 ## 仕様
@@ -85,12 +85,12 @@ smartphointer/
 │   │   │   │   ├── Controller.tsx    センサー・キャリブ・WebRTC の状態を持ち、position を送信
 │   │   │   │   ├── SensorPermissionGuide.tsx センサーの許可を案内
 │   │   │   │   ├── CalibrationGuide.tsx      位置調整（左上端 / 右下端）を案内
-│   │   │   │   ├── Clicker.tsx               調整完了後の操作画面
+│   │   │   │   ├── Clicker.tsx               調整完了後の操作画面。「クリック」ボタンを押した・離したことを送る
 │   │   │   │   └── NotConnectedGuide.tsx     接続していないときに、QR コードを読み取るよう案内する
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
-│   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示
+│   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像に切り替える
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
@@ -113,7 +113,7 @@ smartphointer/
 3. 双方が同じ `roomId` で WebSocket（シグナリング）に接続
 4. 接続後すぐ `{type:'ready'}` を送信。両者が `ready` を受け取ると Initiator（Monitor）が offer を作成
 5. offer/answer/candidate を WebSocket 経由で交換し RTCDataChannel `controller` を確立
-6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` を流す
+6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'click', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、ポインターの位置の要素へ click イベントを送る
 7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を ±100 にマッピング → Monitor の PointerLayer へ
 
 ## 既知の特性・注意点
