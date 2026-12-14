@@ -15,6 +15,7 @@ type UseWebRtcDataChannelOptions = {
 
 type UseWebRtcDataChannelResult = {
   send: (data: string) => void
+  disconnect: () => void
   isConnected: boolean
 }
 
@@ -37,6 +38,8 @@ export const useWebRtcDataChannel = ({
   onMessage,
 }: UseWebRtcDataChannelOptions): UseWebRtcDataChannelResult => {
   const [isConnected, setIsConnected] = useState(false)
+  // 切断後に Monitor が同じ roomId で次の接続を待てるよう、effect を張り直すための番号
+  const [session, setSession] = useState(0)
   const channelRef = useRef<RTCDataChannel | null>(null)
 
   const send = useCallback((data: string) => {
@@ -44,6 +47,10 @@ export const useWebRtcDataChannel = ({
     if (channel?.readyState === 'open') {
       channel.send(data)
     }
+  }, [])
+
+  const disconnect = useCallback(() => {
+    channelRef.current?.close()
   }, [])
 
   useEffect(() => {
@@ -88,6 +95,7 @@ export const useWebRtcDataChannel = ({
 
       channel.onclose = () => {
         setIsConnected(false)
+        if (isInitiator) setSession((value) => value + 1)
       }
 
       channel.onerror = () => {
@@ -179,12 +187,18 @@ export const useWebRtcDataChannel = ({
     }
 
     return () => {
+      // 張り直しのための close で onclose が動くと、張り直しが繰り返されるため外しておく
+      if (channelRef.current) channelRef.current.onclose = null
       channelRef.current?.close()
       pc.close()
       ws.close()
       channelRef.current = null
     }
-  }, [isInitiator, onMessage, roomId, signalingUrl])
+  }, [isInitiator, onMessage, roomId, signalingUrl, session])
 
-  return { send, isConnected: roomId ? isConnected : false }
+  return {
+    send,
+    disconnect,
+    isConnected: roomId ? isConnected : false,
+  }
 }
