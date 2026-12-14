@@ -13,13 +13,10 @@ type UseWebRtcDataChannelOptions = {
   onMessage?: (data: string) => void
 }
 
-// Initiator（Monitor）は切断後すぐ次の接続を待つため、disconnected になるのは Controller だけ
-export type ConnectionStatus = 'waiting' | 'connected' | 'disconnected'
-
 type UseWebRtcDataChannelResult = {
   send: (data: string) => void
   disconnect: () => void
-  connectionStatus: ConnectionStatus
+  isConnected: boolean
 }
 
 const buildSignalingUrl = (signalingUrl: string, roomId: string) =>
@@ -40,7 +37,7 @@ export const useWebRtcDataChannel = ({
   signalingUrl,
   onMessage,
 }: UseWebRtcDataChannelOptions): UseWebRtcDataChannelResult => {
-  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('waiting')
+  const [isConnected, setIsConnected] = useState(false)
   // 切断後に Monitor が同じ roomId で次の接続を待てるよう、effect を張り直すための番号
   const [session, setSession] = useState(0)
   const channelRef = useRef<RTCDataChannel | null>(null)
@@ -91,18 +88,18 @@ export const useWebRtcDataChannel = ({
       channelRef.current = channel
 
       channel.onopen = () => {
-        setConnectionStatus('connected')
+        setIsConnected(true)
         // P2P が確立したらシグナリングは不要なので閉じる。
         closeSignaling()
       }
 
       channel.onclose = () => {
-        setConnectionStatus(isInitiator ? 'waiting' : 'disconnected')
+        setIsConnected(false)
         if (isInitiator) setSession((value) => value + 1)
       }
 
       channel.onerror = () => {
-        setConnectionStatus('waiting')
+        setIsConnected(false)
       }
 
       channel.onmessage = (event) => {
@@ -202,6 +199,6 @@ export const useWebRtcDataChannel = ({
   return {
     send,
     disconnect,
-    connectionStatus: roomId ? connectionStatus : 'waiting',
+    isConnected: roomId ? isConnected : false,
   }
 }

@@ -1,19 +1,17 @@
 import type { FC } from 'react'
 import { Heading, Image, Text, VStack } from '@chakra-ui/react'
-import disconnected from '../../assets/disconnected.svg'
+import notConnected from '../../assets/not-connected.svg'
 
-export const DisconnectedGuide: FC = () => {
+export const NotConnectedGuide: FC = () => {
   return (
     <VStack flex="1" justify="center" gap={8}>
-      <Image src={disconnected} alt="" w="44" />
+      <Image src={notConnected} alt="" w="44" />
       <VStack gap={3}>
         <Heading as="h2" size="xl">
-          接続が切れました
+          接続されていません
         </Heading>
         <Text textAlign="center" color="fg.muted">
-          このタブを閉じてください。
-          <br />
-          もう一度使うときは、
+          接続するには、
           <br />
           モニターに表示された QR コードを
           <br />
