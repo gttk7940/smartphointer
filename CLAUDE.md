@@ -96,11 +96,12 @@ smartphointer/
 │   │   │       ├── FruitShooting.tsx フルーツシューティングの画面
 │   │   │       ├── QuickPress.tsx    5 × 5 早押しの画面
 │   │   │       ├── ScoreBoard.tsx / GameIntroDialog.tsx / GameOverDialog.tsx  ゲーム共通のスコア表示と、説明・ゲームオーバーのダイアログ
+│   │   │       ├── gameVisuals.ts    フルーツの画像と早押しの数字の色。見た目なのでドメインでなくこちらに置く
 │   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
-│   │   │   ├── fruitShooting.ts フルーツの種類・点数・画像、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
-│   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方と色、数字が出る間隔
+│   │   │   ├── fruitShooting.ts フルーツの種類・点数、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
+│   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方、数字が出る間隔
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/

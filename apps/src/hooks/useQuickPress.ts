@@ -11,8 +11,6 @@ type State = {
   now: number
   startedAt: number
   nextAppearAt: number
-  // 0 になってゲームオーバーの原因になったマス
-  overCell: number | null
 }
 
 type Action =
@@ -21,16 +19,13 @@ type Action =
   | { type: 'tick'; now: number; random: number }
   | { type: 'hit'; cell: number }
 
-const emptyCells = Array<null>(gridSize * gridSize).fill(null)
-
 const initialState: State = {
   phase: 'intro',
   score: 0,
-  cells: emptyCells,
+  cells: Array<null>(gridSize * gridSize).fill(null),
   now: 0,
   startedAt: 0,
   nextAppearAt: 0,
-  overCell: null,
 }
 
 const reducer = (state: State, action: Action): State => {
@@ -46,10 +41,9 @@ const reducer = (state: State, action: Action): State => {
     case 'tick': {
       if (state.phase !== 'playing') return state
       const { now, random } = action
-      const overCell = state.cells.findIndex(
-        (appearedAt) => appearedAt !== null && countAt(appearedAt, now) === 0,
-      )
-      if (overCell !== -1) return { ...state, phase: 'over', now, overCell }
+      if (state.cells.some((appearedAt) => appearedAt !== null && countAt(appearedAt, now) === 0)) {
+        return { ...state, phase: 'over', now }
+      }
       if (now < state.nextAppearAt) return { ...state, now }
       const free = state.cells.flatMap((appearedAt, cell) => (appearedAt === null ? [cell] : []))
       // 空いているマスがないときは、空くまで次の数字を出さない
@@ -89,7 +83,6 @@ export const useQuickPress = () => {
     score: state.score,
     cells: state.cells,
     now: state.now,
-    overCell: state.overCell,
     start: () => dispatch({ type: 'start', now: performance.now() }),
     hit: (cell: number) => dispatch({ type: 'hit', cell }),
   }

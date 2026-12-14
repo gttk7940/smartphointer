@@ -8,6 +8,7 @@ import { GameIntroDialog } from './GameIntroDialog'
 import { GameOverDialog } from './GameOverDialog'
 import ground from '../../assets/fruit-shooting/ground.svg'
 import cannon from '../../assets/fruit-shooting/cannon.svg'
+import { fruitImages } from './gameVisuals'
 
 type FruitShootingProps = {
   onExit: () => void
@@ -25,7 +26,7 @@ export const FruitShooting: FC<FruitShootingProps> = ({ onExit }) => {
         return (
           <Image
             key={fruit.launchedAt}
-            src={fruitKinds[fruit.kind].image}
+            src={fruitImages[fruit.kind]}
             alt={fruitKinds[fruit.kind].name}
             position="absolute"
             left={`${x * 100}%`}
@@ -46,7 +47,7 @@ export const FruitShooting: FC<FruitShootingProps> = ({ onExit }) => {
         <Box mt={5} px={5} py={1} bg="bg.subtle" rounded="xl">
           {(Object.keys(fruitKinds) as FruitKind[]).map((kind) => (
             <HStack key={kind} h={16} gap={4}>
-              <Image src={fruitKinds[kind].image} alt="" boxSize={12} />
+              <Image src={fruitImages[kind]} alt="" boxSize={12} />
               <Text flex="1" fontWeight="bold">
                 {fruitKinds[kind].name}
               </Text>

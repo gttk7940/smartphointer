@@ -3,8 +3,7 @@ import type { FC, ReactNode } from 'react'
 import { Box, Button, Center, HStack, Image, VStack } from '@chakra-ui/react'
 import { FruitShooting } from './FruitShooting'
 import { QuickPress } from './QuickPress'
-import { fruitKinds } from '../../domain/fruitShooting'
-import { countColors } from '../../domain/quickPress'
+import { countColors, fruitImages } from './gameVisuals'
 
 type Game = 'fruitShooting' | 'quickPress'
 
@@ -52,9 +51,9 @@ export const GameMenu: FC = () => {
           title="フルーツシューティング"
           icon={
             <>
-              <Image src={fruitKinds.watermelon.image} alt="" boxSize={16} />
-              <Image src={fruitKinds.peach.image} alt="" boxSize={12} ms={-6} />
-              <Image src={fruitKinds.strawberry.image} alt="" boxSize={10} ms={-5} />
+              <Image src={fruitImages.watermelon} alt="" boxSize={16} />
+              <Image src={fruitImages.peach} alt="" boxSize={12} ms={-6} />
+              <Image src={fruitImages.strawberry} alt="" boxSize={10} ms={-5} />
             </>
           }
           onClick={() => setGame('fruitShooting')}

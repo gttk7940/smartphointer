@@ -1,7 +1,8 @@
 import type { FC } from 'react'
 import { Box, Button, Center, HStack, List, SimpleGrid, Text } from '@chakra-ui/react'
 import { useQuickPress } from '../../hooks/useQuickPress'
-import { countAt, countColors, gridSize, startCount } from '../../domain/quickPress'
+import { countAt, gridSize } from '../../domain/quickPress'
+import { countColors } from './gameVisuals'
 import { ScoreBoard } from './ScoreBoard'
 import { GameIntroDialog } from './GameIntroDialog'
 import { GameOverDialog } from './GameOverDialog'
@@ -10,10 +11,8 @@ type QuickPressProps = {
   onExit: () => void
 }
 
-const counts = Array.from({ length: startCount + 1 }, (_, index) => startCount - index)
-
 export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
-  const { phase, score, cells, now, overCell, start, hit } = useQuickPress()
+  const { phase, score, cells, now, start, hit } = useQuickPress()
 
   return (
     <Box position="absolute" inset="0">
@@ -37,8 +36,8 @@ export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
                 fontWeight="bold"
                 borderWidth="3px"
                 borderColor="fg"
-                // ゲームオーバーの原因になったマスを、外側の輪で目立たせる
-                outline={cell === overCell ? '3px solid' : undefined}
+                // 0 が出るのはゲームオーバーになったときだけなので、原因のマスとして外側の輪で目立たせる
+                outline={count === 0 ? '3px solid' : undefined}
                 outlineColor="red.500/50"
                 outlineOffset="4px"
                 onClick={() => hit(cell)}
@@ -56,13 +55,14 @@ export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
           <List.Item>数字は 5 から減っていき、0 になったらゲームオーバーです。</List.Item>
           <List.Item>数字が出る間隔は、だんだん短くなります。</List.Item>
         </List.Root>
-        <HStack mt={5} py={5} gap={3} justify="center" bg="bg.subtle" rounded="xl">
-          {counts.map((count) => (
+        {/* 5 から 0 の順に並べたいので、添字の順の countColors を逆向きに並べる */}
+        <HStack mt={5} py={5} gap={3} justify="center" flexDirection="row-reverse" bg="bg.subtle" rounded="xl">
+          {countColors.map((color, count) => (
             <Center
               key={count}
               boxSize={14}
               rounded="xl"
-              bg={countColors[count]}
+              bg={color}
               borderWidth="2px"
               borderColor="fg"
             >
