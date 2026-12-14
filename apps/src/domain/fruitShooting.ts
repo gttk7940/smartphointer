@@ -1,19 +1,26 @@
+import watermelon from '../assets/fruit-shooting/watermelon.svg'
+import peach from '../assets/fruit-shooting/peach.svg'
+import strawberry from '../assets/fruit-shooting/strawberry.svg'
+
 // 位置と大きさは、画面の左上を (0, 0)、右下を (1, 1) とした割合で表す
 
 export type FruitKind = 'watermelon' | 'peach' | 'strawberry'
 
-export const fruitKinds: Record<FruitKind, { name: string; points: number; size: number }> = {
+export const fruitKinds: Record<
+  FruitKind,
+  { name: string; points: number; size: number; image: string }
+> = {
   // size は手前まで来たときの直径（画面の高さに対する割合）。小さいフルーツほど当てにくいので点数を高くする
-  watermelon: { name: 'すいか', points: 10, size: 0.3 },
-  peach: { name: 'もも', points: 20, size: 0.22 },
-  strawberry: { name: 'いちご', points: 30, size: 0.16 },
+  watermelon: { name: 'すいか', points: 10, size: 0.3, image: watermelon },
+  peach: { name: 'もも', points: 20, size: 0.22, image: peach },
+  strawberry: { name: 'いちご', points: 30, size: 0.16, image: strawberry },
 }
 
 const kinds = Object.keys(fruitKinds) as FruitKind[]
 
 export type Fruit = {
-  id: number
   kind: FruitKind
+  // 1 フレームに発射するのは最大 1 個なので、発射時刻をそのままフルーツの id として使う
   launchedAt: number
   duration: number
   landingX: number

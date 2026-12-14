@@ -2,7 +2,6 @@ import type { FC } from 'react'
 import { Box, Button, Dialog, HStack, Image, Portal, Text } from '@chakra-ui/react'
 import type { FruitKind } from '../../../domain/fruitShooting'
 import { fruitKinds } from '../../../domain/fruitShooting'
-import { fruitImages } from './fruitImages'
 
 type IntroDialogProps = {
   open: boolean
@@ -27,7 +26,7 @@ export const IntroDialog: FC<IntroDialogProps> = ({ open, onStart }) => {
               <Box mt={5} px={5} py={1} bg="bg.subtle" rounded="xl">
                 {(Object.keys(fruitKinds) as FruitKind[]).map((kind) => (
                   <HStack key={kind} h={16} gap={4}>
-                    <Image src={fruitImages[kind]} alt="" boxSize={12} />
+                    <Image src={fruitKinds[kind].image} alt="" boxSize={12} />
                     <Text flex="1" fontWeight="bold">
                       {fruitKinds[kind].name}
                     </Text>

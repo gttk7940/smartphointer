@@ -1,8 +1,7 @@
 import type { FC } from 'react'
 import { Box, HStack, Image, Text } from '@chakra-ui/react'
 import { useFruitShooting } from '../../../hooks/useFruitShooting'
-import { flightProgress, fruitKinds, fruitPlacement } from '../../../domain/fruitShooting'
-import { fruitImages } from './fruitImages'
+import { fruitKinds, fruitPlacement } from '../../../domain/fruitShooting'
 import { IntroDialog } from './IntroDialog'
 import { GameOverDialog } from './GameOverDialog'
 import ground from '../../../assets/fruit-shooting/ground.svg'
@@ -14,19 +13,17 @@ type FruitShootingProps = {
 
 export const FruitShooting: FC<FruitShootingProps> = ({ onExit }) => {
   const { phase, score, fruits, now, start, hit } = useFruitShooting()
-  // 手前（飛んでいる時間が長い）フルーツほど前面に重ねる
-  const fruitsFarToNear = [...fruits].sort((a, b) => flightProgress(a, now) - flightProgress(b, now))
 
   return (
     <Box position="absolute" inset="0" overflow="hidden">
       <Image src={ground} alt="" position="absolute" bottom="0" w="full" h="25%" />
       <Image src={cannon} alt="大砲" position="absolute" left="50%" top="62%" h="14%" transform="translateX(-50%)" />
-      {fruitsFarToNear.map((fruit) => {
+      {fruits.map((fruit) => {
         const { x, y, size } = fruitPlacement(fruit, now)
         return (
           <Image
-            key={fruit.id}
-            src={fruitImages[fruit.kind]}
+            key={fruit.launchedAt}
+            src={fruitKinds[fruit.kind].image}
             alt={fruitKinds[fruit.kind].name}
             position="absolute"
             left={`${x * 100}%`}
@@ -35,7 +32,7 @@ export const FruitShooting: FC<FruitShootingProps> = ({ onExit }) => {
             maxW="none"
             transform="translate(-50%, -50%)"
             draggable={false}
-            onClick={() => hit(fruit.id)}
+            onClick={() => hit(fruit.launchedAt)}
           />
         )
       })}

@@ -92,11 +92,11 @@ smartphointer/
 │   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
 │   │   │       ├── GameMenu.tsx      接続後のゲームのメニュー。選んだゲームの表示も受け持つ（切断で消えるので、次の接続はメニューから始まる）
-│   │   │       ├── fruitShooting/    フルーツシューティングの画面（FruitShooting）、説明・ゲームオーバーのダイアログ、フルーツの画像
+│   │   │       ├── fruitShooting/    フルーツシューティングの画面（FruitShooting）と、説明・ゲームオーバーのダイアログ
 │   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
-│   │   │   ├── fruitShooting.ts フルーツの種類・点数、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
+│   │   │   ├── fruitShooting.ts フルーツの種類・点数・画像、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/

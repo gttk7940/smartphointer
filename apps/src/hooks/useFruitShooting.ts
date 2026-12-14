@@ -17,14 +17,13 @@ type State = {
   now: number
   startedAt: number
   nextLaunchAt: number
-  nextId: number
 }
 
 type Action =
   | { type: 'start'; now: number }
   // 乱数を使うとリデューサーが同じ入力で同じ結果を返さなくなるため、フルーツの形は外で決めて渡す
   | { type: 'tick'; now: number; shape: FruitShape }
-  | { type: 'hit'; id: number }
+  | { type: 'hit'; launchedAt: number }
 
 const initialState: State = {
   phase: 'intro',
@@ -33,7 +32,6 @@ const initialState: State = {
   now: 0,
   startedAt: 0,
   nextLaunchAt: 0,
-  nextId: 0,
 }
 
 const reducer = (state: State, action: Action): State => {
@@ -57,21 +55,21 @@ const reducer = (state: State, action: Action): State => {
       return {
         ...state,
         now,
+        // 先に発射したフルーツほど手前にいるので、新しいものを先頭に入れ、あとから描かれる古いものを前面に重ねる
         fruits: [
+          { ...shape, launchedAt: now, duration: flightDurationAt(elapsed) },
           ...state.fruits,
-          { ...shape, id: state.nextId, launchedAt: now, duration: flightDurationAt(elapsed) },
         ],
         nextLaunchAt: now + launchIntervalAt(elapsed),
-        nextId: state.nextId + 1,
       }
     }
     case 'hit': {
-      const fruit = state.fruits.find(({ id }) => id === action.id)
+      const fruit = state.fruits.find(({ launchedAt }) => launchedAt === action.launchedAt)
       if (state.phase !== 'playing' || !fruit) return state
       return {
         ...state,
         score: state.score + fruitKinds[fruit.kind].points,
-        fruits: state.fruits.filter(({ id }) => id !== action.id),
+        fruits: state.fruits.filter(({ launchedAt }) => launchedAt !== action.launchedAt),
       }
     }
   }
@@ -95,6 +93,6 @@ export const useFruitShooting = () => {
     fruits: state.fruits,
     now: state.now,
     start: () => dispatch({ type: 'start', now: performance.now() }),
-    hit: (id: number) => dispatch({ type: 'hit', id }),
+    hit: (launchedAt: number) => dispatch({ type: 'hit', launchedAt }),
   }
 }
