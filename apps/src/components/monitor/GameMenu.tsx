@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FC } from 'react'
-import { Box, Button, Center, Image } from '@chakra-ui/react'
+import { Button, Center, HStack, Image } from '@chakra-ui/react'
 import { FruitShooting } from './fruitShooting/FruitShooting'
 import { fruitKinds } from '../../domain/fruitShooting'
 
@@ -27,11 +27,11 @@ export const GameMenu: FC = () => {
         fontWeight="bold"
         onClick={() => setIsPlaying(true)}
       >
-        <Box position="relative" w={28} h={16}>
-          <Image src={fruitKinds.watermelon.image} alt="" position="absolute" left="0" bottom="0" boxSize={16} />
-          <Image src={fruitKinds.peach.image} alt="" position="absolute" left={10} bottom="0" boxSize={12} />
-          <Image src={fruitKinds.strawberry.image} alt="" position="absolute" left={16} bottom="0" boxSize={10} />
-        </Box>
+        <HStack gap="0" align="end">
+          <Image src={fruitKinds.watermelon.image} alt="" boxSize={16} />
+          <Image src={fruitKinds.peach.image} alt="" boxSize={12} ms={-6} />
+          <Image src={fruitKinds.strawberry.image} alt="" boxSize={10} ms={-5} />
+        </HStack>
         フルーツシューティング
       </Button>
     </Center>
