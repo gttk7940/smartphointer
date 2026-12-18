@@ -4,3 +4,5 @@ import type { PointerPosition } from './pointer'
 export type ControllerMessage =
   | { type: 'pointer'; payload: PointerPosition }
   | { type: 'press'; payload: { isPressed: boolean } }
+  // OS のジェスチャーなどで押下が取り消されたとき。離したときと違い、クリックはしない
+  | { type: 'pressCancel' }

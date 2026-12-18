@@ -45,6 +45,9 @@ export const Monitor: FC = () => {
         setIsPressed(message.payload.isPressed)
         if (!message.payload.isPressed) clickAt(position)
       }
+      if (message.type === 'pressCancel') {
+        setIsPressed(false)
+      }
     } catch (error) {
       console.error(error)
     }
