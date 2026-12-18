@@ -73,6 +73,7 @@ smartphointer/
 ├── CLAUDE.md                  本ファイル（仕様 + 実装ガイド）
 ├── README.md                  使い方
 ├── .github/workflows/deploy.yml  main への push で apps を GitHub Pages へ自動デプロイ
+├── .github/workflows/check.yml   PR ごとに apps の lint・build と server の build を実行
 ├── apps/                      モニター・コントローラーを兼ねる SPA（Vite + React 19）
 │   ├── src/
 │   │   ├── main.tsx           エントリ（ChakraProvider でラップ）
