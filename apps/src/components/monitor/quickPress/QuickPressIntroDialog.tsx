@@ -1,15 +1,16 @@
 import type { FC } from 'react'
 import { Button, Center, Dialog, HStack, List, Portal, Text } from '@chakra-ui/react'
-import { countColors } from '../../domain/quickPress'
+import { countColors } from '../../../domain/quickPress'
 
 type QuickPressIntroDialogProps = {
   open: boolean
   onStart: () => void
+  onBackToHome: () => void
 }
 
-export const QuickPressIntroDialog: FC<QuickPressIntroDialogProps> = ({ open, onStart }) => {
+export const QuickPressIntroDialog: FC<QuickPressIntroDialogProps> = ({ open, onStart, onBackToHome }) => {
   return (
-    // スタートを押す以外に閉じる操作がないので、onOpenChange は受け取らず開いたままにする
+    // どちらかのボタンを選ぶまで閉じないよう、onOpenChange は受け取らない
     <Dialog.Root open={open} placement="center">
       <Portal>
         <Dialog.Backdrop />
@@ -35,9 +36,12 @@ export const QuickPressIntroDialog: FC<QuickPressIntroDialogProps> = ({ open, on
                 ))}
               </HStack>
             </Dialog.Body>
-            <Dialog.Footer justifyContent="center">
+            <Dialog.Footer flexDirection="column" alignItems="center">
               <Button colorPalette="red" size="xl" w={60} onClick={onStart}>
                 スタート
+              </Button>
+              <Button variant="outline" size="lg" w={60} onClick={onBackToHome}>
+                ホームにもどる
               </Button>
             </Dialog.Footer>
           </Dialog.Content>

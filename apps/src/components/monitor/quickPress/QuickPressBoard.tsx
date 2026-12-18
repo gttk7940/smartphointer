@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { Box, Button, SimpleGrid } from '@chakra-ui/react'
-import { countColors, countOf, gridSize } from '../../domain/quickPress'
+import { countColors, countOf, gridSize } from '../../../domain/quickPress'
 
 type QuickPressBoardProps = {
   cells: (number | null)[]

@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { Box, Center } from '@chakra-ui/react'
-import { useQuickPress } from '../../hooks/useQuickPress'
+import { useQuickPress } from '../../../hooks/useQuickPress'
 import { QuickPressBoard } from './QuickPressBoard'
 import { QuickPressScoreboard } from './QuickPressScoreboard'
 import { QuickPressIntroDialog } from './QuickPressIntroDialog'
@@ -19,7 +19,7 @@ export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
         <QuickPressBoard cells={cells} onHit={hit} />
       </Center>
       <QuickPressScoreboard score={score} />
-      <QuickPressIntroDialog open={phase === 'intro'} onStart={start} />
+      <QuickPressIntroDialog open={phase === 'intro'} onStart={start} onBackToHome={onExit} />
       <QuickPressGameOverDialog open={phase === 'over'} onRetry={start} onBackToHome={onExit} />
     </Box>
   )
