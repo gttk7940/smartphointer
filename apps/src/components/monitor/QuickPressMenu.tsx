@@ -5,7 +5,7 @@ import { QuickPress } from './QuickPress'
 import { countColors } from '../../domain/quickPress'
 
 export const QuickPressMenu: FC = () => {
-  // 接続が切れるとこの画面ごと消えるので、次に接続したときはメニューから始まる
+  // 接続が切れるとこの画面ごと消えるので、次に接続したときはホームから始まる
   const [isPlaying, setIsPlaying] = useState(false)
 
   if (isPlaying) return <QuickPress onExit={() => setIsPlaying(false)} />

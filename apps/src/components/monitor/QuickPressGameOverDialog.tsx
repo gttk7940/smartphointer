@@ -4,10 +4,10 @@ import { Button, Dialog, Portal } from '@chakra-ui/react'
 type QuickPressGameOverDialogProps = {
   open: boolean
   onRetry: () => void
-  onBackToMenu: () => void
+  onBackToHome: () => void
 }
 
-export const QuickPressGameOverDialog: FC<QuickPressGameOverDialogProps> = ({ open, onRetry, onBackToMenu }) => {
+export const QuickPressGameOverDialog: FC<QuickPressGameOverDialogProps> = ({ open, onRetry, onBackToHome }) => {
   return (
     // どちらかのボタンを選ぶまで閉じないよう、onOpenChange は受け取らない
     <Dialog.Root open={open} placement="center">
@@ -24,8 +24,8 @@ export const QuickPressGameOverDialog: FC<QuickPressGameOverDialogProps> = ({ op
               <Button colorPalette="red" size="xl" w={80} onClick={onRetry}>
                 もう一度あそぶ
               </Button>
-              <Button variant="outline" size="lg" w={80} onClick={onBackToMenu}>
-                メニューにもどる
+              <Button variant="outline" size="lg" w={80} onClick={onBackToHome}>
+                ホームにもどる
               </Button>
             </Dialog.Footer>
           </Dialog.Content>
