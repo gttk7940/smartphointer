@@ -1,15 +1,13 @@
-import type { FC, ReactNode } from 'react'
+import type { FC } from 'react'
 import { Button, Dialog, Portal } from '@chakra-ui/react'
 
-type GameOverDialogProps = {
+type QuickPressGameOverDialogProps = {
   open: boolean
-  // ゲームによって、ぶつかった理由や最終スコアなどを表示する
-  children?: ReactNode
   onRetry: () => void
-  onBackToMenu: () => void
+  onBackToHome: () => void
 }
 
-export const GameOverDialog: FC<GameOverDialogProps> = ({ open, children, onRetry, onBackToMenu }) => {
+export const QuickPressGameOverDialog: FC<QuickPressGameOverDialogProps> = ({ open, onRetry, onBackToHome }) => {
   return (
     // どちらかのボタンを選ぶまで閉じないよう、onOpenChange は受け取らない
     <Dialog.Root open={open} placement="center">
@@ -22,13 +20,12 @@ export const GameOverDialog: FC<GameOverDialogProps> = ({ open, children, onRetr
                 ゲームオーバー
               </Dialog.Title>
             </Dialog.Header>
-            {children && <Dialog.Body>{children}</Dialog.Body>}
             <Dialog.Footer flexDirection="column" alignItems="center">
               <Button colorPalette="red" size="xl" w={80} onClick={onRetry}>
                 もう一度あそぶ
               </Button>
-              <Button variant="outline" size="lg" w={80} onClick={onBackToMenu}>
-                メニューにもどる
+              <Button variant="outline" size="lg" w={80} onClick={onBackToHome}>
+                ホームにもどる
               </Button>
             </Dialog.Footer>
           </Dialog.Content>

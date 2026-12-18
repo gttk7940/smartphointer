@@ -49,7 +49,7 @@ export const useQuickPress = () => {
   const [game, setGame] = useState(initialGame)
 
   // プレイ中だけ、100 ミリ秒ごとにゲームを進める
-  // phase が変わると後片付け（clearInterval）が呼ばれるので、ゲームオーバーやメニューに戻ったときは止まる
+  // phase が変わると後片付け（clearInterval）が呼ばれるので、ゲームオーバーやホームに戻ったときは止まる
   useEffect(() => {
     if (game.phase !== 'playing') return
     const id = setInterval(() => {

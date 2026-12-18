@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 import { HStack, Text } from '@chakra-ui/react'
 
-type ScoreboardProps = {
+type QuickPressScoreboardProps = {
   score: number
 }
 
-export const Scoreboard: FC<ScoreboardProps> = ({ score }) => {
+export const QuickPressScoreboard: FC<QuickPressScoreboardProps> = ({ score }) => {
   return (
     <HStack
       position="absolute"
@@ -19,7 +19,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({ score }) => {
       borderWidth="2px"
       borderColor="fg"
       rounded="2xl"
-      // 後ろにあるゲームの的もクリックできるように、クリックを下へ通す
+      // 後ろにあるマスもクリックできるように、クリックを下へ通す
       pointerEvents="none"
     >
       <Text fontSize="sm" fontWeight="bold" letterSpacing="widest" color="fg.muted">
