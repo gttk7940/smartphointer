@@ -3,7 +3,7 @@ import { Box, HStack, Image, Text } from '@chakra-ui/react'
 import { useFruitShooting } from '../../hooks/useFruitShooting'
 import type { FruitKind } from '../../domain/fruitShooting'
 import { fruitKinds, fruitPlacement } from '../../domain/fruitShooting'
-import { ScoreBoard } from './ScoreBoard'
+import { Scoreboard } from './Scoreboard'
 import { GameIntroDialog } from './GameIntroDialog'
 import { GameOverDialog } from './GameOverDialog'
 import ground from '../../assets/fruit-shooting/ground.svg'
@@ -43,7 +43,7 @@ export const FruitShooting: FC<FruitShootingProps> = ({ onExit }) => {
           />
         )
       })}
-      <ScoreBoard score={score} />
+      <Scoreboard score={score} />
       <GameIntroDialog open={phase === 'intro'} title="フルーツシューティング" onStart={start}>
         <Text color="fg.muted">
           向こうの大砲から、フルーツが飛んできます。ポインターを合わせてクリックし、ぶつかる前に撃ち落としてください。ぶつかるとゲームオーバーです。時間制限はなく、少しずつ速くなります。

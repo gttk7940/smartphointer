@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 import { HStack, Text } from '@chakra-ui/react'
 
-type ScoreBoardProps = {
+type ScoreboardProps = {
   score: number
 }
 
-export const ScoreBoard: FC<ScoreBoardProps> = ({ score }) => {
+export const Scoreboard: FC<ScoreboardProps> = ({ score }) => {
   return (
     <HStack
       position="absolute"

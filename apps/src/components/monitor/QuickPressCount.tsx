@@ -29,7 +29,7 @@ export const CountButton: FC<CountButtonProps> = ({ count, onClick }) => (
   </Button>
 )
 
-export const CountLegend: FC = () => (
+export const CountColorSamples: FC = () => (
   // 5 から 0 の順に並べたいので、添字の順の countColors を逆向きに並べる
   <HStack py={5} gap={3} justify="center" flexDirection="row-reverse" bg="bg.subtle" rounded="xl">
     {countColors.map((color, count) => (
