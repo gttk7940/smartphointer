@@ -1,8 +1,6 @@
 import type { FC } from 'react'
 import { Button, Center, Dialog, HStack, List, Portal, Text } from '@chakra-ui/react'
-
-// 盤面（QuickPressBoard）の数字の色と同じにする。添字が数字に対応する
-const countColors = ['red.600', 'orange.600', 'yellow.600', 'yellow.500', 'green.500', 'green.600']
+import { countColors } from '../../domain/quickPress'
 
 type QuickPressIntroDialogProps = {
   open: boolean

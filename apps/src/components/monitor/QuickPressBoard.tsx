@@ -1,9 +1,6 @@
 import type { FC } from 'react'
 import { Box, Button, SimpleGrid } from '@chakra-ui/react'
-import { countOf, gridSize } from '../../domain/quickPress'
-
-// 0 に近づくほど赤くして、急ぐべきマスを目立たせる。添字が数字に対応する
-const countColors = ['red.600', 'orange.600', 'yellow.600', 'yellow.500', 'green.500', 'green.600']
+import { countColors, countOf, gridSize } from '../../domain/quickPress'
 
 type QuickPressBoardProps = {
   cells: (number | null)[]

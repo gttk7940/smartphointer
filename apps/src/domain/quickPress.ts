@@ -10,6 +10,9 @@ export const advanceInterval = 100
 export const countdownDuration = 5000
 
 // 残り時間を、画面に出す数字に直す。切り上げるので、残り 4001〜5000 は 5、1〜1000 は 1、0 は 0 になる
+// 数字ごとの色。0 に近づくほど赤くして、急ぐべきマスを目立たせる。添字が数字に対応する
+export const countColors = ['red.600', 'orange.600', 'yellow.600', 'yellow.500', 'green.500', 'green.600']
+
 export const countOf = (remaining: number) => Math.ceil(remaining / 1000)
 
 // 数字が出る間隔。時間がたつほど短くなり、30 秒で半分になる

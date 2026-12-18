@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FC } from 'react'
 import { Box, Button, Center, HStack } from '@chakra-ui/react'
 import { QuickPress } from './QuickPress'
+import { countColors } from '../../domain/quickPress'
 
 export const QuickPressMenu: FC = () => {
   // 接続が切れるとこの画面ごと消えるので、次に接続したときはメニューから始まる
@@ -27,8 +28,8 @@ export const QuickPressMenu: FC = () => {
         onClick={() => setIsPlaying(true)}
       >
         <HStack gap={1}>
-          {['green.600', 'yellow.600', 'red.600'].map((color) => (
-            <Box key={color} w={9} h={12} rounded="lg" bg={color} borderWidth="2px" borderColor="fg" />
+          {[5, 2, 0].map((count) => (
+            <Box key={count} w={9} h={12} rounded="lg" bg={countColors[count]} borderWidth="2px" borderColor="fg" />
           ))}
         </HStack>
         5 × 5 早押し
