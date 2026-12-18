@@ -1,13 +1,9 @@
 import { useState } from 'react'
 import type { FC, ReactNode } from 'react'
-import { Box, Button, Center, HStack, Image, VStack } from '@chakra-ui/react'
-import { FruitShooting } from './FruitShooting'
+import { Box, Button, Center, HStack, VStack } from '@chakra-ui/react'
 import { QuickPress } from './QuickPress'
-import watermelon from '../../assets/fruit-shooting/watermelon.svg'
-import peach from '../../assets/fruit-shooting/peach.svg'
-import strawberry from '../../assets/fruit-shooting/strawberry.svg'
 
-type Game = 'fruitShooting' | 'quickPress'
+type Game = 'quickPress'
 
 type GameButtonProps = {
   icon: ReactNode
@@ -43,23 +39,11 @@ export const GameMenu: FC = () => {
   const [game, setGame] = useState<Game | null>(null)
   const backToMenu = () => setGame(null)
 
-  if (game === 'fruitShooting') return <FruitShooting onExit={backToMenu} />
   if (game === 'quickPress') return <QuickPress onExit={backToMenu} />
 
   return (
     <Center h="full">
       <VStack gap={8}>
-        <GameButton
-          title="フルーツシューティング"
-          icon={
-            <>
-              <Image src={watermelon} alt="" boxSize={16} />
-              <Image src={peach} alt="" boxSize={12} ms={-6} />
-              <Image src={strawberry} alt="" boxSize={10} ms={-5} />
-            </>
-          }
-          onClick={() => setGame('fruitShooting')}
-        />
         <GameButton
           title="5 × 5 早押し"
           icon={
