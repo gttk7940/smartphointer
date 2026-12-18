@@ -102,7 +102,7 @@ smartphointer/
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── fruitShooting.ts フルーツの種類・点数、飛ぶ軌道（2 次ベジェ曲線）と大きさ、速さの上がり方
-│   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方、数字が出る間隔、ゲームオーバーの判定、数字を出すマスの選び方
+│   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方、数字が出る間隔、数字を出すマスの選び方
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/
@@ -110,7 +110,7 @@ smartphointer/
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
 │   │       ├── usePointer.ts  topLeft → bottomRight → done の順でキャリブ
 │   │       ├── useFruitShooting.ts フルーツシューティングの状態（intro → playing → over）を useReducer で持ち、requestAnimationFrame で毎フレーム進める
-│   │       ├── useQuickPress.ts 5 × 5 早押しの状態。useFruitShooting と同じ作り
+│   │       ├── useQuickPress.ts 5 × 5 早押しの状態。各マスの残りミリ秒を配列で持ち、useState と setInterval で 100 ミリ秒ごとに減らす
 │   │       └── useWebRtcDataChannel.ts WebSocket によるシグナリングと RTCPeerConnection を 1 つの effect で管理する。切断されると、PC 側は接続をやり直して次のスマホを待つ
 │   ├── .env.local             VITE_SIGNALING_URL（git ignore 済み）
 │   └── vite.config.ts         base: '/smartphointer/'（GitHub Pages 用）

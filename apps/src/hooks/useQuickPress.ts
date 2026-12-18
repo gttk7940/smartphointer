@@ -1,86 +1,61 @@
-import { useEffect, useReducer } from 'react'
-import { appearIntervalAt, gridSize, isGameOver, pickEmptyCell } from '../domain/quickPress'
+import { useEffect, useState } from 'react'
+import { advanceInterval, appearIntervalAt, countdownDuration, gridSize, pickEmptyCell } from '../domain/quickPress'
 
-type Phase = 'intro' | 'playing' | 'over'
-
-type State = {
-  phase: Phase
+type Game = {
+  phase: 'intro' | 'playing' | 'over'
   score: number
-  // 各マスに数字が出た時刻。数字が出ていないマスは null
+  // 各マスの数字が 0 になるまでの残りミリ秒。数字が出ていないマスは null
   cells: (number | null)[]
-  now: number
-  startedAt: number
-  nextAppearAt: number
+  elapsed: number
+  untilNextAppear: number
 }
 
-type Action =
-  | { type: 'start'; now: number }
-  // 乱数を使うとリデューサーが同じ入力で同じ結果を返さなくなるため、乱数は外で作って渡す
-  | { type: 'advance'; now: number; random: number }
-  | { type: 'hit'; cellIndex: number }
-
-const initialState: State = {
+const initialGame: Game = {
   phase: 'intro',
   score: 0,
   cells: Array<null>(gridSize * gridSize).fill(null),
-  now: 0,
-  startedAt: 0,
-  nextAppearAt: 0,
+  elapsed: 0,
+  untilNextAppear: 0,
 }
 
-const reducer = (state: State, action: Action): State => {
-  switch (action.type) {
-    case 'start':
-      return {
-        ...initialState,
-        phase: 'playing',
-        now: action.now,
-        startedAt: action.now,
-        nextAppearAt: action.now,
-      }
-    case 'advance': {
-      if (state.phase !== 'playing') return state
-      const { now, random } = action
-      if (isGameOver(state.cells, now)) return { ...state, phase: 'over', now }
-      if (now < state.nextAppearAt) return { ...state, now }
-      const cellIndex = pickEmptyCell(state.cells, random)
-      // 空いているマスがないときは、空くまで次の数字を出さない
-      if (cellIndex === undefined) return { ...state, now }
-      return {
-        ...state,
-        now,
-        cells: state.cells.with(cellIndex, now),
-        nextAppearAt: now + appearIntervalAt(now - state.startedAt),
-      }
-    }
-    case 'hit':
-      if (state.phase !== 'playing' || state.cells[action.cellIndex] === null) return state
-      return {
-        ...state,
-        score: state.score + 1,
-        cells: state.cells.with(action.cellIndex, null),
-      }
+const advance = (game: Game, random: number): Game => {
+  const cells = game.cells.map((remaining) => (remaining === null ? null : remaining - advanceInterval))
+  if (cells.some((remaining) => remaining !== null && remaining <= 0)) return { ...game, phase: 'over', cells }
+  const elapsed = game.elapsed + advanceInterval
+  const untilNextAppear = game.untilNextAppear - advanceInterval
+  if (untilNextAppear > 0) return { ...game, cells, elapsed, untilNextAppear }
+  const cellIndex = pickEmptyCell(cells, random)
+  // 空いているマスがないときは、空くまで次の数字を出さない
+  if (cellIndex === undefined) return { ...game, cells, elapsed, untilNextAppear }
+  return {
+    ...game,
+    cells: cells.with(cellIndex, countdownDuration),
+    elapsed,
+    untilNextAppear: appearIntervalAt(elapsed),
   }
 }
 
 export const useQuickPress = () => {
-  const [state, dispatch] = useReducer(reducer, initialState)
+  const [game, setGame] = useState(initialGame)
 
   useEffect(() => {
-    if (state.phase !== 'playing') return
-    let frameId = requestAnimationFrame(function advance(now) {
-      dispatch({ type: 'advance', now, random: Math.random() })
-      frameId = requestAnimationFrame(advance)
-    })
-    return () => cancelAnimationFrame(frameId)
-  }, [state.phase])
+    if (game.phase !== 'playing') return
+    const id = setInterval(() => {
+      // 更新する関数は純粋にする必要があるため、乱数はその外で作って渡す
+      const random = Math.random()
+      setGame((prev) => advance(prev, random))
+    }, advanceInterval)
+    return () => clearInterval(id)
+  }, [game.phase])
 
-  return {
-    phase: state.phase,
-    score: state.score,
-    cells: state.cells,
-    now: state.now,
-    start: () => dispatch({ type: 'start', now: performance.now() }),
-    hit: (cellIndex: number) => dispatch({ type: 'hit', cellIndex }),
-  }
+  const start = () => setGame({ ...initialGame, phase: 'playing' })
+
+  const hit = (cellIndex: number) =>
+    setGame((prev) =>
+      prev.phase !== 'playing' || prev.cells[cellIndex] === null
+        ? prev
+        : { ...prev, score: prev.score + 1, cells: prev.cells.with(cellIndex, null) },
+    )
+
+  return { ...game, start, hit }
 }

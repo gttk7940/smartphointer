@@ -12,12 +12,12 @@ type QuickPressProps = {
 }
 
 export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
-  const { phase, score, cells, now, start, hit } = useQuickPress()
+  const { phase, score, cells, start, hit } = useQuickPress()
 
   return (
     <Box position="absolute" inset="0">
       <Center h="full" pt={12}>
-        <QuickPressBoard cells={cells} now={now} onHit={hit} />
+        <QuickPressBoard cells={cells} onHit={hit} />
       </Center>
       <Scoreboard score={score} />
       <GameIntroDialog open={phase === 'intro'} title="5 × 5 早押し" onStart={start}>
