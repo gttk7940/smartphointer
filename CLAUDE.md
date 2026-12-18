@@ -91,11 +91,11 @@ smartphointer/
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
 │   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
-│   │   │       ├── GameMenu.tsx      接続後のゲームのメニュー。選んだゲームの表示も受け持つ（切断で消えるので、次の接続はメニューから始まる）
+│   │   │       ├── QuickPressMenu.tsx 接続後のメニュー。早押しを選ぶと早押しの画面に切り替える（切断で消えるので、次の接続はメニューから始まる）
 │   │   │       ├── QuickPress.tsx    5 × 5 早押しの画面。盤面（QuickPressBoard）・スコア・ダイアログを組み合わせる
 │   │   │       ├── QuickPressBoard.tsx 5 × 5 のマス
 │   │   │       ├── QuickPressCount.tsx 数字のマス（CountButton）と、説明ダイアログの数字の色の見本（CountColorSamples）。数字の色を両方で使うので 1 ファイルにまとめる
-│   │   │       ├── Scoreboard.tsx / GameIntroDialog.tsx / GameOverDialog.tsx  ゲーム共通のスコア表示と、説明・ゲームオーバーのダイアログ
+│   │   │       ├── QuickPressScoreboard.tsx / QuickPressIntroDialog.tsx / QuickPressGameOverDialog.tsx  スコア表示と、説明・ゲームオーバーのダイアログ
 │   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
