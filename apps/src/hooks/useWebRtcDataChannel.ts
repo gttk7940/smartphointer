@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 type SignalingMessage =
   | { type: 'ready' }
@@ -41,6 +41,8 @@ export const useWebRtcDataChannel = ({
   // 切断後に Monitor が同じ roomId で次の接続を待てるよう、effect を張り直すための番号
   const [session, setSession] = useState(0)
   const channelRef = useRef<RTCDataChannel | null>(null)
+  // onMessage を effect の依存に入れると、呼び出し側が関数を作り直すたびに接続が張り直されるため、Effect Event 経由で呼ぶ
+  const handleMessage = useEffectEvent((data: string) => onMessage?.(data))
 
   const send = useCallback((data: string) => {
     const channel = channelRef.current
@@ -88,7 +90,7 @@ export const useWebRtcDataChannel = ({
       }
 
       channel.onmessage = (event) => {
-        onMessage?.(String(event.data))
+        handleMessage(String(event.data))
       }
     }
 
@@ -179,7 +181,7 @@ export const useWebRtcDataChannel = ({
       ws.close()
       channelRef.current = null
     }
-  }, [isInitiator, onMessage, roomId, signalingUrl, session])
+  }, [isInitiator, roomId, signalingUrl, session])
 
   return { send, disconnect, isConnected }
 }
