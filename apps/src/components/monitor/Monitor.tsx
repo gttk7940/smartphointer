@@ -10,10 +10,7 @@ import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
 import { defaultPointerPosition, toScreenRatio } from '../../domain/pointer'
-
-type ControllerMessage =
-  | { type: 'pointer'; payload: PointerPosition }
-  | { type: 'press'; payload: { isPressed: boolean } }
+import type { ControllerMessage } from '../../domain/controllerMessage'
 
 // ボタンを離したときに、ポインターの下にある要素（ヘッダーのメニューなど）をクリックする
 const clickAt = (position: PointerPosition) => {

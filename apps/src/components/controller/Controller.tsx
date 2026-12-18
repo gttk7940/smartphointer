@@ -5,6 +5,7 @@ import { useDeviceOrientation } from '../../hooks/useDeviceOrientation'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
 import { useRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
+import type { ControllerMessage } from '../../domain/controllerMessage'
 import { usePointer } from '../../hooks/usePointer'
 import { AppHeader } from '../common/AppHeader'
 import { SensorPermissionGuide } from './SensorPermissionGuide'
@@ -26,11 +27,11 @@ export const Controller: FC = () => {
 
   useEffect(() => {
     if (!isConnected || !position) return
-    send(JSON.stringify({ type: 'pointer', payload: position }))
+    send(JSON.stringify({ type: 'pointer', payload: position } satisfies ControllerMessage))
   }, [isConnected, position, send])
 
   const sendPress = (isPressed: boolean) => {
-    send(JSON.stringify({ type: 'press', payload: { isPressed } }))
+    send(JSON.stringify({ type: 'press', payload: { isPressed } } satisfies ControllerMessage))
   }
 
   // センサーの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
