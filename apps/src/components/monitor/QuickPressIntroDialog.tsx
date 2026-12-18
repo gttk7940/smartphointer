@@ -1,6 +1,8 @@
 import type { FC } from 'react'
-import { Button, Dialog, List, Portal } from '@chakra-ui/react'
-import { CountColorSamples } from './QuickPressCount'
+import { Button, Center, Dialog, HStack, List, Portal, Text } from '@chakra-ui/react'
+
+// 盤面（QuickPressBoard）の数字の色と同じにする。添字が数字に対応する
+const countColors = ['red.600', 'orange.600', 'yellow.600', 'yellow.500', 'green.500', 'green.600']
 
 type QuickPressIntroDialogProps = {
   open: boolean
@@ -24,7 +26,16 @@ export const QuickPressIntroDialog: FC<QuickPressIntroDialogProps> = ({ open, on
                 <List.Item>数字は 5 から減っていき、0 になったらゲームオーバーです。</List.Item>
                 <List.Item>数字が出る間隔は、だんだん短くなります。</List.Item>
               </List.Root>
-              <CountColorSamples />
+              {/* 5 から 0 の順に並べたいので、添字の順の countColors を逆向きに並べる */}
+              <HStack py={5} gap={3} justify="center" flexDirection="row-reverse" bg="bg.subtle" rounded="xl">
+                {countColors.map((color, count) => (
+                  <Center key={count} boxSize={14} rounded="xl" bg={color} borderWidth="2px" borderColor="fg">
+                    <Text color="white" fontSize="2xl" fontWeight="bold">
+                      {count}
+                    </Text>
+                  </Center>
+                ))}
+              </HStack>
             </Dialog.Body>
             <Dialog.Footer justifyContent="center">
               <Button colorPalette="red" size="xl" w={60} onClick={onStart}>

@@ -93,9 +93,8 @@ smartphointer/
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
 │   │   │       ├── QuickPressMenu.tsx 接続後のメニュー。早押しを選ぶと早押しの画面に切り替える（切断で消えるので、次の接続はメニューから始まる）
 │   │   │       ├── QuickPress.tsx    5 × 5 早押しの画面。盤面（QuickPressBoard）・スコア・ダイアログを組み合わせる
-│   │   │       ├── QuickPressBoard.tsx 5 × 5 のマス
-│   │   │       ├── QuickPressCount.tsx 数字のマス（CountButton）と、説明ダイアログの数字の色の見本（CountColorSamples）。数字の色を両方で使うので 1 ファイルにまとめる
-│   │   │       ├── QuickPressScoreboard.tsx / QuickPressIntroDialog.tsx / QuickPressGameOverDialog.tsx  スコア表示と、説明・ゲームオーバーのダイアログ
+│   │   │       ├── QuickPressBoard.tsx 5 × 5 のマス。数字の色もここで決める
+│   │   │       ├── QuickPressScoreboard.tsx / QuickPressIntroDialog.tsx / QuickPressGameOverDialog.tsx  スコア表示と、説明（数字の色の見本つき）・ゲームオーバーのダイアログ
 │   │   │       └── PointerLayer.tsx  接続後の画面。画面全体の前面にポインター（SVG）を重ねて表示。押している間は波紋つきの画像にフェードで切り替える。ポインターが乗ったボタンには data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
@@ -136,3 +135,4 @@ smartphointer/
 - 仕様・運用ともに本ファイル、使い方は README.md。情報源を二重化しない。
 - ドキュメントだけを根拠にせず、コードと CI 設定を読んで実装と乖離していないか確認する。
 - バグ修正・リファクタを始める前にユーザーの承認を取る方針（過去のやり取り）。
+- コンポーネントは 1 ファイルに 1 つだけ export し、ファイル名とコンポーネント名をそろえる。
