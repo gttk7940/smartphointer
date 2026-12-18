@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FC } from 'react'
 import { Box, Button, Center, HStack } from '@chakra-ui/react'
 import { QuickPress } from './QuickPress'
-import { countColors } from '../../domain/quickPress'
+import { countColors } from '../../../domain/quickPress'
 
 export const QuickPressMenu: FC = () => {
   // 接続が切れるとこの画面ごと消えるので、次に接続したときはホームから始まる

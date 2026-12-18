@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { Button, Center, Dialog, HStack, List, Portal, Text } from '@chakra-ui/react'
-import { countColors } from '../../domain/quickPress'
+import { countColors } from '../../../domain/quickPress'
 
 type QuickPressIntroDialogProps = {
   open: boolean

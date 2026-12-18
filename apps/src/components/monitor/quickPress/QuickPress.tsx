@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { Box, Center } from '@chakra-ui/react'
-import { useQuickPress } from '../../hooks/useQuickPress'
+import { useQuickPress } from '../../../hooks/useQuickPress'
 import { QuickPressBoard } from './QuickPressBoard'
 import { QuickPressScoreboard } from './QuickPressScoreboard'
 import { QuickPressIntroDialog } from './QuickPressIntroDialog'
