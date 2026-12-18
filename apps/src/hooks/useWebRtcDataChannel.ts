@@ -19,6 +19,10 @@ type UseWebRtcDataChannelResult = {
   isConnected: boolean
 }
 
+// ICE の接続状態が disconnected になってから、切断とみなすまでの時間
+// disconnected は電波の一時的な乱れでも起き、すぐに connected へ戻ることがあるため、少し待つ
+const disconnectedGracePeriod = 5000
+
 const buildSignalingUrl = (signalingUrl: string, roomId: string) =>
   `${signalingUrl}?room=${encodeURIComponent(roomId)}`
 
@@ -61,6 +65,8 @@ export const useWebRtcDataChannel = ({
     }
 
     let offerStarted = false
+    let isClosed = false
+    let disconnectedTimer: ReturnType<typeof setTimeout> | undefined
     // SDP が届く前の ICE candidate を一時保持する。
     let pendingCandidates: RTCIceCandidateInit[] = []
 
@@ -75,6 +81,15 @@ export const useWebRtcDataChannel = ({
       }
     }
 
+    // 相手と通信できなくなったときの後始末。データチャネルの close と ICE の失敗の両方から呼ばれるので、1 回だけ動かす
+    const handleClose = () => {
+      if (isClosed) return
+      isClosed = true
+      channelRef.current?.close()
+      setIsConnected(false)
+      if (isInitiator) setSession((value) => value + 1)
+    }
+
     const setupDataChannel = (channel: RTCDataChannel) => {
       channelRef.current = channel
 
@@ -84,13 +99,20 @@ export const useWebRtcDataChannel = ({
         ws.close()
       }
 
-      channel.onclose = () => {
-        setIsConnected(false)
-        if (isInitiator) setSession((value) => value + 1)
-      }
+      channel.onclose = handleClose
 
       channel.onmessage = (event) => {
         handleMessage(String(event.data))
+      }
+    }
+
+    // 相手のスリープや電波切れでは、データチャネルの close が届くまで数十秒かかることがある。
+    // その間ポインターが止まったまま「接続済み」になるのを避けるため、ICE の接続状態でも切断を検知する
+    pc.onconnectionstatechange = () => {
+      clearTimeout(disconnectedTimer)
+      if (pc.connectionState === 'failed') handleClose()
+      if (pc.connectionState === 'disconnected') {
+        disconnectedTimer = setTimeout(handleClose, disconnectedGracePeriod)
       }
     }
 
@@ -185,6 +207,7 @@ export const useWebRtcDataChannel = ({
     return () => {
       // 張り直しのための close で onclose が動くと、張り直しが繰り返されるため外しておく
       if (channelRef.current) channelRef.current.onclose = null
+      clearTimeout(disconnectedTimer)
       channelRef.current?.close()
       pc.close()
       ws.close()
