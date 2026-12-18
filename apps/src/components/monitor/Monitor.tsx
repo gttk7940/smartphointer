@@ -45,6 +45,9 @@ export const Monitor: FC = () => {
         setIsPressed(message.payload.isPressed)
         if (!message.payload.isPressed) clickAt(position)
       }
+      if (message.type === 'pressCancel') {
+        setIsPressed(false)
+      }
     } catch (error) {
       console.error(error)
     }
@@ -56,6 +59,13 @@ export const Monitor: FC = () => {
     signalingUrl: getSignalingUrl(),
     onMessage: handleMessage,
   })
+
+  // 前回の接続の状態を次の接続に持ち越さないよう、切断されたら初期値に戻す
+  // effect の中で直すと描画が 1 回むだに増えるため、React の推奨どおり描画中に直す
+  if (!isConnected && (isPressed || position !== defaultPointerPosition)) {
+    setIsPressed(false)
+    setPosition(defaultPointerPosition)
+  }
 
   return (
     <Box position="relative" h="100dvh" bg="bg">

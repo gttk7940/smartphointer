@@ -34,6 +34,10 @@ export const Controller: FC = () => {
     send(JSON.stringify({ type: 'press', payload: { isPressed } } satisfies ControllerMessage))
   }
 
+  const sendPressCancel = () => {
+    send(JSON.stringify({ type: 'pressCancel' } satisfies ControllerMessage))
+  }
+
   // センサーの許可前は位置調整の画面に進めないため、やり直しの項目も出さない
   const canRecalibrate = isConnected && isPermitted
 
@@ -50,7 +54,7 @@ export const Controller: FC = () => {
       case 'bottomRight':
         return <CalibrationGuide corner="bottomRight" onConfirm={confirmBottomRight} />
       case 'done':
-        return <Clicker onPressChange={sendPress} />
+        return <Clicker onPressChange={sendPress} onPressCancel={sendPressCancel} />
     }
   }
 

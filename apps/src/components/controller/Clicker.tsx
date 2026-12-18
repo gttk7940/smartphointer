@@ -4,9 +4,10 @@ import { LuCheck } from 'react-icons/lu'
 
 type ClickerProps = {
   onPressChange: (isPressed: boolean) => void
+  onPressCancel: () => void
 }
 
-export const Clicker: FC<ClickerProps> = ({ onPressChange }) => {
+export const Clicker: FC<ClickerProps> = ({ onPressChange, onPressCancel }) => {
   return (
     <VStack flex="1" justify="center" gap={10}>
       <Badge colorPalette="green" size="lg" rounded="full">
@@ -20,7 +21,7 @@ export const Clicker: FC<ClickerProps> = ({ onPressChange }) => {
         fontSize="3xl"
         onPointerDown={() => onPressChange(true)}
         onPointerUp={() => onPressChange(false)}
-        onPointerCancel={() => onPressChange(false)}
+        onPointerCancel={onPressCancel}
       >
         クリック
       </Button>
