@@ -19,7 +19,7 @@ export const QuickPress: FC<QuickPressProps> = ({ onExit }) => {
         <QuickPressBoard cells={cells} onHit={hit} />
       </Center>
       <QuickPressScoreboard score={score} />
-      <QuickPressIntroDialog open={phase === 'intro'} onStart={start} />
+      <QuickPressIntroDialog open={phase === 'intro'} onStart={start} onBackToHome={onExit} />
       <QuickPressGameOverDialog open={phase === 'over'} onRetry={start} onBackToHome={onExit} />
     </Box>
   )
