@@ -26,6 +26,7 @@ export const Monitor: FC = () => {
   const roomId = useOrCreateRoomId()
   const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
   const [isPressed, setIsPressed] = useState(false)
+  const [hoveredButton, setHoveredButton] = useState<HTMLButtonElement | null>(null)
 
   const controllerUrl = new URL(window.location.href)
   controllerUrl.searchParams.set('room', roomId)
@@ -34,6 +35,12 @@ export const Monitor: FC = () => {
     const message = JSON.parse(raw) as ControllerMessage
     if (message.type === 'pointer') {
       setPosition(message.payload)
+      // ポインターの位置でなくボタンを state にするのは、同じボタンの上で動くたびに data-hover を付け直すと、色の変化が毎回やり直しになって暗くならないため
+      setHoveredButton(
+        document
+          .elementFromPoint(message.payload.x * window.innerWidth, message.payload.y * window.innerHeight)
+          ?.closest('button') ?? null,
+      )
     }
     if (message.type === 'press') {
       setIsPressed(message.payload.isPressed)
@@ -60,7 +67,7 @@ export const Monitor: FC = () => {
           onDisconnect={isConnected ? disconnect : undefined}
         />
       </Box>
-      {isConnected && <PointerLayer position={position} isPressed={isPressed} />}
+      {isConnected && <PointerLayer position={position} isPressed={isPressed} hoveredButton={hoveredButton} />}
     </Box>
   )
 }
