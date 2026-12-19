@@ -41,7 +41,7 @@ export const useDeviceOrientation = (): UseDeviceOrientation => {
           if (permissionState === 'granted') {
             startListening()
           } else {
-            window.alert('Device orientation permission denied')
+            window.alert('センサーの使用が許可されませんでした。')
           }
         })
         .catch(console.error)
