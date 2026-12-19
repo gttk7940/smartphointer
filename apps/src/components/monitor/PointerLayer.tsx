@@ -34,6 +34,8 @@ export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => 
           src={pointer}
           alt=""
           w="14"
+          // 右端に近づくと親の幅が画面の残りの幅まで狭まり、画像が縮んで消えてしまうため、縮ませない
+          maxW="none"
           opacity={isPressed ? 0 : 1}
           transitionProperty="opacity"
           transitionDuration="fast"
