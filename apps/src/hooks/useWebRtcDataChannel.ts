@@ -75,6 +75,12 @@ export const useWebRtcDataChannel = ({
       }
     }
 
+    // 相手と通信できなくなったときの後始末。PC は接続をやり直して次のスマホを待つ
+    const handleClose = () => {
+      setIsConnected(false)
+      if (isInitiator) setSession((value) => value + 1)
+    }
+
     const setupDataChannel = (channel: RTCDataChannel) => {
       channelRef.current = channel
 
@@ -84,14 +90,17 @@ export const useWebRtcDataChannel = ({
         ws.close()
       }
 
-      channel.onclose = () => {
-        setIsConnected(false)
-        if (isInitiator) setSession((value) => value + 1)
-      }
+      channel.onclose = handleClose
 
       channel.onmessage = (event) => {
         handleMessage(String(event.data))
       }
+    }
+
+    // 相手のスリープや電波切れでは、データチャネルの close が届くまで 1 分以上かかることがある。
+    // ICE が failed になった時点で後始末をする（通信が途絶えたあとは、データチャネルを閉じても close が来ないため直接呼ぶ）
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState === 'failed') handleClose()
     }
 
     pc.onicecandidate = (event) => {
