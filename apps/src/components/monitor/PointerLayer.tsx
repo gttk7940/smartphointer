@@ -8,17 +8,15 @@ import pointerPressed from '../../assets/pointer-pressed.svg'
 type PointerLayerProps = {
   position: PointerPosition
   isPressed: boolean
+  hoveredButton: HTMLButtonElement | null
 }
 
-export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed }) => {
+export const PointerLayer: FC<PointerLayerProps> = ({ position, isPressed, hoveredButton }) => {
   // ブラウザの :hover は本物のマウスでしか付かないため、Chakra の _hover が見る data-hover を付ける
   useEffect(() => {
-    const button = document
-      .elementFromPoint(position.x * window.innerWidth, position.y * window.innerHeight)
-      ?.closest('button')
-    button?.setAttribute('data-hover', '')
-    return () => button?.removeAttribute('data-hover')
-  }, [position.x, position.y])
+    hoveredButton?.setAttribute('data-hover', '')
+    return () => hoveredButton?.removeAttribute('data-hover')
+  }, [hoveredButton])
 
   return (
     // ヘッダーやダイアログ、メニューの上にもポインターを描くために最前面へ重ねる。クリックは下の要素へ通す
