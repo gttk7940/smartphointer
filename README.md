@@ -43,6 +43,7 @@ localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://local
 - 1 ルーム最大 2 接続まで（3 番目は `1008 'room is full'` で切断）
 - 受信メッセージは同ルームの他方の接続へ転送
 - 1 メッセージの上限は 64 KB（超えると `1009` で切断）
+- 接続できるのは、Origin が `https://gttk7940.github.io` か `http://localhost`（ポートは問わない）のページだけ（それ以外は `1008 'origin not allowed'` で切断）
 
 ## 環境変数
 - `VITE_SIGNALING_URL`: apps が使うシグナリング WebSocket URL。`apps/.env.local` または GitHub Actions Variables。localhost で開いた apps は無視されます。

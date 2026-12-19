@@ -8,6 +8,10 @@ const rooms = new Map<string, Set<WebSocket>>()
 // 大きなメッセージを送り付けられてメモリが尽き、サーバーが落ちるのを防ぐ
 const wss = new WebSocketServer({ port, maxPayload: 64 * 1024 })
 
+// ほかのサイトのページから、このサーバーをシグナリングに使われないよう、アプリの配信元（GitHub Pages）と開発用の localhost だけを許可する
+const isAllowedOrigin = (origin: string | undefined) =>
+  origin === 'https://gttk7940.github.io' || /^http:\/\/localhost(:\d+)?$/.test(origin ?? '')
+
 // roomId と接続の対応をメモリに保持
 const getOrCreateRoomConnections = (roomId: string) => {
   const connections = rooms.get(roomId)
@@ -46,6 +50,11 @@ const broadcast = (
 }
 
 wss.on('connection', (ws, req) => {
+  if (!isAllowedOrigin(req.headers.origin)) {
+    ws.close(1008, 'origin not allowed')
+    return
+  }
+
   const url = new URL(req.url ?? '/', 'http://localhost')
   // ルーム識別のために room パラメーターを必須化
   const roomId = url.searchParams.get('room')
