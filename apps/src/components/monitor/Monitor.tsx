@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { FC } from 'react'
 import { Box } from '@chakra-ui/react'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
@@ -10,10 +10,7 @@ import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
 import { defaultPointerPosition, toScreenRatio } from '../../domain/pointer'
-
-type ControllerMessage =
-  | { type: 'pointer'; payload: PointerPosition }
-  | { type: 'press'; payload: { isPressed: boolean } }
+import type { ControllerMessage } from '../../domain/controllerMessage'
 
 // ボタンを離したときに、ポインターの下にある要素（ヘッダーのメニューなど）をクリックする
 const clickAt = (position: PointerPosition) => {
@@ -30,8 +27,6 @@ export const Monitor: FC = () => {
   const roomId = useRoomId({ generateIfMissing: true })
   const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
   const [isPressed, setIsPressed] = useState(false)
-  // メッセージを受け取る関数を作り直すと接続が張り直されるため、最新の位置は ref から読む
-  const positionRef = useRef(position)
 
   const controllerUrl = useMemo(() => {
     if (!roomId) return null
@@ -40,21 +35,20 @@ export const Monitor: FC = () => {
     return url.toString()
   }, [roomId])
 
-  const handleMessage = useCallback((raw: string) => {
+  const handleMessage = (raw: string) => {
     try {
       const message = JSON.parse(raw) as ControllerMessage
       if (message.type === 'pointer') {
-        positionRef.current = message.payload
         setPosition(message.payload)
       }
       if (message.type === 'press') {
         setIsPressed(message.payload.isPressed)
-        if (!message.payload.isPressed) clickAt(positionRef.current)
+        if (!message.payload.isPressed) clickAt(position)
       }
     } catch (error) {
       console.error(error)
     }
-  }, [])
+  }
 
   const { disconnect, isConnected } = useWebRtcDataChannel({
     roomId,
