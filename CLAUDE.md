@@ -100,11 +100,10 @@ smartphointer/
 │   │   ├── domain/
 │   │   │   ├── pointer.ts     PointerPosition（画面の比率）, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方と色、数字が出る間隔、数字を出すマスの選び方
-│   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/
 │   │       ├── useRoomId.ts   URL の ?room=... を取得。PC 用の useOrCreateRoomId は、無ければ UUID を作る
-│   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
+│   │       ├── useDeviceOrientation.ts deviceorientation event の購読（alpha と beta を返す）＋ iOS の requestPermission 対応
 │   │       ├── usePointer.ts  topLeft → bottomRight → done の順でキャリブ
 │   │       ├── useQuickPress.ts 5 × 5 早押しの状態。各マスの残りミリ秒を配列で持ち、useState と setInterval で 100 ミリ秒ごとに減らす
 │   │       └── useWebRtcDataChannel.ts WebSocket によるシグナリングと RTCPeerConnection を 1 つの effect で管理する。切断されると、PC 側は接続をやり直して次のスマホを待つ

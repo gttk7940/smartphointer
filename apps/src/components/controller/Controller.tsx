@@ -15,10 +15,9 @@ import { NotConnectedGuide } from './NotConnectedGuide'
 
 export const Controller: FC = () => {
   const roomId = useRoomId()
-  const { orientation, isPermitted, handleRequestDeviceOrientationPermission } =
-    useDeviceOrientation()
+  const { angles, isPermitted, requestPermission } = useDeviceOrientation()
   const { position, step, startCalibration, confirmTopLeft, confirmBottomRight } =
-    usePointer(orientation)
+    usePointer(angles)
   const { send, disconnect, isConnected } = useWebRtcDataChannel({
     roomId,
     isInitiator: false,
@@ -40,9 +39,7 @@ export const Controller: FC = () => {
   const renderScreen = () => {
     if (!isConnected) return <NotConnectedGuide />
     if (!isPermitted) {
-      return (
-        <SensorPermissionGuide onRequestPermission={handleRequestDeviceOrientationPermission} />
-      )
+      return <SensorPermissionGuide onRequestPermission={requestPermission} />
     }
     switch (step) {
       case 'topLeft':
