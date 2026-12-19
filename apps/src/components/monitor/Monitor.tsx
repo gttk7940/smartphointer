@@ -68,7 +68,9 @@ export const Monitor: FC = () => {
       {isConnected ? <QuickPressMenu /> : <QrCodeGuide controllerUrl={controllerUrl} />}
       {/* ゲーム画面は全面に広がるため、ヘッダーをあとに置いて前面に出す */}
       <Box position="absolute" top="0" insetX="0" px={8} py={3}>
+        {/* 確認ダイアログを開いたまま切断されると開いた状態が残り、次の接続で勝手に開くため、接続が変わるたびに作り直す */}
         <AppHeader
+          key={isConnected ? 'connected' : 'disconnected'}
           isConnected={isConnected}
           onDisconnect={isConnected ? disconnect : undefined}
         />
