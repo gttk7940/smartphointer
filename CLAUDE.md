@@ -99,7 +99,7 @@ smartphointer/
 │   │   │           ├── QuickPressBoard.tsx 5 × 5 のマス
 │   │   │           └── QuickPressScoreboard.tsx / QuickPressIntroDialog.tsx / QuickPressGameOverDialog.tsx  スコア表示と、説明（数字の色の見本つき）・ゲームオーバーのダイアログ
 │   │   ├── domain/
-│   │   │   ├── pointer.ts     PointerPosition, PointerCalibration, toPointerPosition（角度の最短経路補間）
+│   │   │   ├── pointer.ts     PointerPosition（画面の比率）, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方と色、数字が出る間隔、数字を出すマスの選び方
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
@@ -123,7 +123,7 @@ smartphointer/
 4. 接続後すぐ `{type:'ready'}` を送信。両者が `ready` を受け取ると Initiator（Monitor）が offer を作成
 5. offer/answer/candidate を WebSocket 経由で交換し RTCDataChannel `controller` を確立
 6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'press', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、ポインターの位置の要素へ click イベントを送る
-7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を ±100 にマッピング → Monitor の PointerLayer へ
+7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を画面の比率（左上 0、右下 1）に変換 → Monitor の PointerLayer へ
 
 ## 既知の特性・注意点
 

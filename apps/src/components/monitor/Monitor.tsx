@@ -9,14 +9,13 @@ import { QuickPressMenu } from './quickPress/QuickPressMenu'
 import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
-import { defaultPointerPosition, toScreenRatio } from '../../domain/pointer'
+import { defaultPointerPosition } from '../../domain/pointer'
 import type { ControllerMessage } from '../../domain/controllerMessage'
 
 // ボタンを離したときに、ポインターの下にある要素（ヘッダーのメニューなど）をクリックする
 const clickAt = (position: PointerPosition) => {
-  const ratio = toScreenRatio(position)
-  const clientX = ratio.x * window.innerWidth
-  const clientY = ratio.y * window.innerHeight
+  const clientX = position.x * window.innerWidth
+  const clientY = position.y * window.innerHeight
   // ボタンの中のアイコン（SVG）が返ることもあり、SVG 要素には click() がないため、イベントを送って親へ伝える
   document
     .elementFromPoint(clientX, clientY)
