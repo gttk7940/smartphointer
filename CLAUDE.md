@@ -112,7 +112,7 @@ smartphointer/
 │   ├── .env.local             VITE_SIGNALING_URL（git ignore 済み）
 │   └── vite.config.ts         base: '/smartphointer/'（GitHub Pages 用）
 └── server/                    シグナリングサーバー（Cloud Run 上の WebSocketServer）
-    └── src/index.ts           1 ルーム最大 2 接続。受信メッセージはルーム内の他方へ broadcast。
+    └── src/index.ts           1 ルーム最大 2 接続。受信メッセージはルーム内の他方へ broadcast。接続元の Origin は GitHub Pages と localhost だけ許可。
 ```
 
 ## 通信フロー（実装目線）
@@ -130,6 +130,7 @@ smartphointer/
 - **iOS の DeviceOrientationEvent**: ユーザー操作起点の `requestPermission()` が必要。`useDeviceOrientation` で対応済み。許可拒否時は `window.alert`。
 - **再接続**: 切断されると、PC（Monitor）は同じ roomId のまま接続をやり直し、次のスマホを待つ。スマホ（Controller）は自動では繋ぎ直さず「接続されていません」の画面になるので、QR コードを読み取り直して繋ぐ。
 - **ルーム上限**: server 側は同一ルーム最大 2 接続、3 番目は `1008 'room is full'` で拒否。
+- **Origin の制限**: server は `https://gttk7940.github.io` と `http://localhost` 以外の Origin を拒否する。配信元のドメインを変えたら `server/src/index.ts` も直して再デプロイする。
 - **`react-device-detect`** で Monitor/Controller を切替えているため、PC で開きたいのに iPad 等の判定で Controller になることがある。デバッグ時は端末判定を意識する。
 
 ## 私（Claude）が編集を始める前に
