@@ -2,14 +2,10 @@ import type { FC } from 'react'
 import { Card, Center, QrCode, Text, VStack } from '@chakra-ui/react'
 
 type QrCodeGuideProps = {
-  controllerUrl: string | null
+  controllerUrl: string
 }
 
 export const QrCodeGuide: FC<QrCodeGuideProps> = ({ controllerUrl }) => {
-  if (!controllerUrl) {
-    return <Text>接続用 QR コードを準備中です。</Text>
-  }
-
   return (
     <Center h="full">
       <Card.Root>

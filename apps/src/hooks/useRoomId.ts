@@ -1,15 +1,9 @@
-import { useMemo } from 'react'
+import { useState } from 'react'
 
-type UseRoomIdOptions = {
-  generateIfMissing?: boolean
-}
+const getRoomIdFromUrl = () => new URLSearchParams(window.location.search).get('room')
 
-export const useRoomId = ({ generateIfMissing = false }: UseRoomIdOptions = {}) => {
-  return useMemo(() => {
-    const params = new URLSearchParams(window.location.search)
-    const roomId = params.get('room')
-    if (roomId) return roomId
-    if (!generateIfMissing) return null
-    return crypto.randomUUID()
-  }, [generateIfMissing])
-}
+// スマホ用。URL の ?room=... を返す。URL を直接開いたときなどは null
+export const useRoomId = () => useState(getRoomIdFromUrl)[0]
+
+// PC 用。URL に ?room=... がなければ新しく作る
+export const useOrCreateRoomId = () => useState(() => getRoomIdFromUrl() ?? crypto.randomUUID())[0]
