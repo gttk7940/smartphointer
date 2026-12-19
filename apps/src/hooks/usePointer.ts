@@ -1,66 +1,37 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useState } from 'react'
 import type { DeviceOrientationData } from '../domain/deviceOrientation'
-import {
-  type PointerCalibration,
-  type PointerPosition,
-  toPointerPosition,
-} from '../domain/pointer'
-
-type CalibrationPoint = {
-  alpha: number
-  beta: number
-}
+import { type Angles, type PointerPosition, toPointerPosition } from '../domain/pointer'
 
 export type CalibrationStep = 'topLeft' | 'bottomRight' | 'done'
 
-const toPointerPositionFromOrientation = (
-  orientation: DeviceOrientationData | null,
-  calibration: PointerCalibration | null,
-): PointerPosition | null => {
-  if (!orientation) return null
-  if (!calibration) return null
-  const alpha = orientation.alpha
-  const beta = orientation.beta
-  if (alpha === null || alpha === undefined) return null
-  if (beta === null || beta === undefined) return null
-  return toPointerPosition(alpha, beta, calibration)
+const toAngles = (orientation: DeviceOrientationData | null): Angles | null => {
+  if (orientation === null || orientation.alpha === null || orientation.beta === null) return null
+  return { alpha: orientation.alpha, beta: orientation.beta }
 }
 
 export const usePointer = (orientation: DeviceOrientationData | null) => {
-  const [calibration, setCalibration] = useState<PointerCalibration | null>(null)
-  const [step, setStep] = useState<CalibrationStep>('topLeft')
-  const [topLeft, setTopLeft] = useState<CalibrationPoint | null>(null)
+  const [topLeft, setTopLeft] = useState<Angles | null>(null)
+  const [bottomRight, setBottomRight] = useState<Angles | null>(null)
 
-  const startCalibration = useCallback(() => {
-    setCalibration(null)
+  const angles = toAngles(orientation)
+  const step: CalibrationStep = topLeft === null ? 'topLeft' : bottomRight === null ? 'bottomRight' : 'done'
+  const position: PointerPosition | null =
+    angles !== null && topLeft !== null && bottomRight !== null
+      ? toPointerPosition(angles, { topLeft, bottomRight })
+      : null
+
+  const startCalibration = () => {
     setTopLeft(null)
-    setStep('topLeft')
-  }, [])
+    setBottomRight(null)
+  }
 
-  const confirmTopLeft = useCallback(() => {
-    if (!orientation) return
-    const alpha = orientation.alpha
-    const beta = orientation.beta
-    if (alpha === null || alpha === undefined) return
-    if (beta === null || beta === undefined) return
-    setTopLeft({ alpha, beta })
-    setStep('bottomRight')
-  }, [orientation])
+  const confirmTopLeft = () => {
+    if (angles !== null) setTopLeft(angles)
+  }
 
-  const confirmBottomRight = useCallback(() => {
-    if (!orientation || !topLeft) return
-    const alpha = orientation.alpha
-    const beta = orientation.beta
-    if (alpha === null || alpha === undefined) return
-    if (beta === null || beta === undefined) return
-    setCalibration({ topLeft, bottomRight: { alpha, beta } })
-    setStep('done')
-  }, [orientation, topLeft])
-
-  const position = useMemo(
-    () => toPointerPositionFromOrientation(orientation, calibration),
-    [orientation, calibration],
-  )
+  const confirmBottomRight = () => {
+    if (angles !== null) setBottomRight(angles)
+  }
 
   return {
     position,

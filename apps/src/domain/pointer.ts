@@ -10,15 +10,14 @@ export const defaultPointerPosition: PointerPosition = {
   y: 0,
 }
 
+export type Angles = {
+  alpha: number
+  beta: number
+}
+
 export type PointerCalibration = {
-  topLeft: {
-    alpha: number
-    beta: number
-  }
-  bottomRight: {
-    alpha: number
-    beta: number
-  }
+  topLeft: Angles
+  bottomRight: Angles
 }
 
 const clamp = (value: number, min: number, max: number) =>
@@ -41,8 +40,7 @@ const mapAngleToRange = (value: number, start: number, end: number) => {
 }
 
 export const toPointerPosition = (
-  alpha: number,
-  beta: number,
+  { alpha, beta }: Angles,
   calibration: PointerCalibration,
 ): PointerPosition => ({
   x: mapAngleToRange(alpha, calibration.topLeft.alpha, calibration.bottomRight.alpha),
