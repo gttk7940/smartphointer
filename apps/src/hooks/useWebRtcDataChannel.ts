@@ -140,9 +140,18 @@ export const useWebRtcDataChannel = ({
     const handleSignal = async (message: SignalingMessage) => {
       switch (message.type) {
         case 'ready':
-          if (isInitiator) {
-            await startOffer()
+          if (!isInitiator) {
+            // PC があとから部屋に入ると、スマホが先に送った ready は PC に届かないため、受け取ったら送り返す
+            sendSignal({ type: 'ready' })
+            return
           }
+          // offer を作ったあとに ready が来るのは、接続の途中で前のスマホが抜けて別のスマホが来たとき。
+          // 前のスマホとの RTCPeerConnection は使えないので、作り直して待ち直す
+          if (offerStarted) {
+            setSession((value) => value + 1)
+            return
+          }
+          await startOffer()
           return
         case 'offer': {
           if (isInitiator) return
