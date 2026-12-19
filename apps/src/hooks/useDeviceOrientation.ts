@@ -19,7 +19,6 @@ export const useDeviceOrientation = (): UseDeviceOrientation => {
     setOrientation({
       alpha: event.alpha,
       beta: event.beta,
-      gamma: event.gamma,
     })
   }, [])
 
