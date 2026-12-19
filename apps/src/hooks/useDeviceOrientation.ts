@@ -1,65 +1,42 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type {
-  DeviceOrientationData,
-  DeviceOrientationEventWithRequestPermission,
-} from '../domain/deviceOrientation'
+import { useState } from 'react'
+import type { Angles } from '../domain/pointer'
 
-export type UseDeviceOrientation = {
-  orientation: DeviceOrientationData | null
-  isPermitted: boolean
-  handleRequestDeviceOrientationPermission: () => void
+// iOS Safari だけにある関数で、TypeScript の型定義には含まれていない
+type DeviceOrientationEventWithRequestPermission = typeof DeviceOrientationEvent & {
+  requestPermission?: () => Promise<PermissionState>
 }
 
-export const useDeviceOrientation = (): UseDeviceOrientation => {
-  const [orientation, setOrientation] = useState<DeviceOrientationData | null>(null)
+export const useDeviceOrientation = () => {
+  const [angles, setAngles] = useState<Angles | null>(null)
   const [isPermitted, setIsPermitted] = useState(false)
-  const isListeningRef = useRef(false)
 
-  const handleDeviceOrientation = useCallback((event: DeviceOrientationEvent) => {
-    setOrientation({
-      alpha: event.alpha,
-      beta: event.beta,
+  // Controller は一度表示されると消えないため、登録したイベントは解除しない（useEffect の後片付けが要らない）
+  const startListening = () => {
+    window.addEventListener('deviceorientation', ({ alpha, beta }) => {
+      if (alpha === null || beta === null) return
+      setAngles({ alpha, beta })
     })
-  }, [])
-
-  const startListening = useCallback(() => {
-    if (isListeningRef.current) return
-    window.addEventListener('deviceorientation', handleDeviceOrientation)
-    isListeningRef.current = true
     setIsPermitted(true)
-  }, [handleDeviceOrientation])
-
-  const handleRequestDeviceOrientationPermission = useCallback(() => {
-    const DeviceOrientationEvent = window.DeviceOrientationEvent as unknown as DeviceOrientationEventWithRequestPermission
-    if (
-      DeviceOrientationEvent &&
-      typeof DeviceOrientationEvent.requestPermission === 'function'
-    ) {
-      DeviceOrientationEvent.requestPermission()
-        .then((permissionState) => {
-          if (permissionState === 'granted') {
-            startListening()
-          } else {
-            window.alert('センサーの使用が許可されませんでした。')
-          }
-        })
-        .catch(console.error)
-    } else {
-      startListening()
-    }
-  }, [startListening])
-
-  useEffect(() => {
-    return () => {
-      if (!isListeningRef.current) return
-      window.removeEventListener('deviceorientation', handleDeviceOrientation)
-      isListeningRef.current = false
-    }
-  }, [handleDeviceOrientation])
-
-  return {
-    orientation,
-    isPermitted,
-    handleRequestDeviceOrientationPermission,
   }
+
+  const requestPermission = () => {
+    const { DeviceOrientationEvent } = window as unknown as {
+      DeviceOrientationEvent?: DeviceOrientationEventWithRequestPermission
+    }
+    if (typeof DeviceOrientationEvent?.requestPermission !== 'function') {
+      startListening()
+      return
+    }
+    DeviceOrientationEvent.requestPermission()
+      .then((permissionState) => {
+        if (permissionState === 'granted') {
+          startListening()
+        } else {
+          window.alert('センサーの使用が許可されませんでした。')
+        }
+      })
+      .catch(console.error)
+  }
+
+  return { angles, isPermitted, requestPermission }
 }
