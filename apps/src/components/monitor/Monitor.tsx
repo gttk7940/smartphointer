@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import type { FC } from 'react'
 import { Box } from '@chakra-ui/react'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
-import { useRoomId } from '../../hooks/useRoomId'
+import { useOrCreateRoomId } from '../../hooks/useRoomId'
 import { getSignalingUrl } from '../../domain/signaling'
 import { AppHeader } from '../common/AppHeader'
 import { QuickPressMenu } from './quickPress/QuickPressMenu'
@@ -24,12 +24,11 @@ const clickAt = (position: PointerPosition) => {
 }
 
 export const Monitor: FC = () => {
-  const roomId = useRoomId({ generateIfMissing: true })
+  const roomId = useOrCreateRoomId()
   const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
   const [isPressed, setIsPressed] = useState(false)
 
   const controllerUrl = useMemo(() => {
-    if (!roomId) return null
     const url = new URL(window.location.href)
     url.searchParams.set('room', roomId)
     return url.toString()

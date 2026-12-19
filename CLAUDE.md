@@ -104,7 +104,7 @@ smartphointer/
 │   │   │   ├── deviceOrientation.ts ジャイロ用の型のみ
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/
-│   │       ├── useRoomId.ts   URL の ?room=... を取得（Monitor は無ければ UUID 生成）
+│   │       ├── useRoomId.ts   URL の ?room=... を取得。PC 用の useOrCreateRoomId は、無ければ UUID を作る
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読＋ iOS の requestPermission 対応
 │   │       ├── usePointer.ts  topLeft → bottomRight → done の順でキャリブ
 │   │       ├── useQuickPress.ts 5 × 5 早押しの状態。各マスの残りミリ秒を配列で持ち、useState と setInterval で 100 ミリ秒ごとに減らす
