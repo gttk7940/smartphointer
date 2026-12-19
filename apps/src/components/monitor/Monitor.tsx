@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import type { FC } from 'react'
 import { Box } from '@chakra-ui/react'
 import { useWebRtcDataChannel } from '../../hooks/useWebRtcDataChannel'
@@ -27,11 +27,8 @@ export const Monitor: FC = () => {
   const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
   const [isPressed, setIsPressed] = useState(false)
 
-  const controllerUrl = useMemo(() => {
-    const url = new URL(window.location.href)
-    url.searchParams.set('room', roomId)
-    return url.toString()
-  }, [roomId])
+  const controllerUrl = new URL(window.location.href)
+  controllerUrl.searchParams.set('room', roomId)
 
   const handleMessage = (raw: string) => {
     const message = JSON.parse(raw) as ControllerMessage
@@ -53,7 +50,7 @@ export const Monitor: FC = () => {
 
   return (
     <Box position="relative" h="100dvh" bg="bg">
-      {isConnected ? <QuickPressMenu /> : <QrCodeGuide controllerUrl={controllerUrl} />}
+      {isConnected ? <QuickPressMenu /> : <QrCodeGuide controllerUrl={controllerUrl.toString()} />}
       {/* ゲーム画面は全面に広がるため、ヘッダーをあとに置いて前面に出す */}
       <Box position="absolute" top="0" insetX="0" px={8} py={3}>
         {/* 確認ダイアログを開いたまま切断されると開いた状態が残り、次の接続で勝手に開くため、接続が変わるたびに作り直す */}

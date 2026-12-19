@@ -51,9 +51,9 @@ export const useWebRtcDataChannel = ({
     }
   }, [])
 
-  const disconnect = useCallback(() => {
+  const disconnect = () => {
     channelRef.current?.close()
-  }, [])
+  }
 
   useEffect(() => {
     if (!roomId) {
