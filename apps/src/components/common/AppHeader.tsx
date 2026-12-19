@@ -15,9 +15,6 @@ type AppHeaderProps = {
 export const AppHeader: FC<AppHeaderProps> = ({ isConnected, onRecalibrate, onDisconnect }) => {
   const [isHowToUseOpen, setIsHowToUseOpen] = useState(false)
   const [isDisconnectOpen, setIsDisconnectOpen] = useState(false)
-  // 確認中に相手から切断されるとダイアログだけ消えて state が残り、次の接続で勝手に開くため、ここで閉じておく
-  // effect の中で直すと描画が 1 回むだに増えるため、React の推奨どおり描画中に直す
-  if (!onDisconnect && isDisconnectOpen) setIsDisconnectOpen(false)
 
   return (
     <Flex as="header" w="full" align="center" justify="space-between">
