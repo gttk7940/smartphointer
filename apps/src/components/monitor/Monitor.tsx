@@ -34,17 +34,13 @@ export const Monitor: FC = () => {
   }, [roomId])
 
   const handleMessage = (raw: string) => {
-    try {
-      const message = JSON.parse(raw) as ControllerMessage
-      if (message.type === 'pointer') {
-        setPosition(message.payload)
-      }
-      if (message.type === 'press') {
-        setIsPressed(message.payload.isPressed)
-        if (!message.payload.isPressed) clickAt(position)
-      }
-    } catch (error) {
-      console.error(error)
+    const message = JSON.parse(raw) as ControllerMessage
+    if (message.type === 'pointer') {
+      setPosition(message.payload)
+    }
+    if (message.type === 'press') {
+      setIsPressed(message.payload.isPressed)
+      if (!message.payload.isPressed) clickAt(position)
     }
   }
 
