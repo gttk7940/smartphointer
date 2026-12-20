@@ -8,6 +8,7 @@ import { AppHeader } from '../common/AppHeader'
 import { QuickPressMenu } from './quickPress/QuickPressMenu'
 import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
+import { ReloadGuide } from './ReloadGuide'
 import type { PointerPosition } from '../../domain/pointer'
 import { defaultPointerPosition } from '../../domain/pointer'
 import type { ControllerMessage } from '../../domain/controllerMessage'
@@ -59,16 +60,22 @@ export const Monitor: FC = () => {
     }
   }
 
-  const { disconnect, isConnected } = useWebRtcDataChannel({
+  const { disconnect, isConnected, isSignalingClosed } = useWebRtcDataChannel({
     roomId,
     isInitiator: true,
     signalingUrl: getSignalingUrl(),
     onMessage: handleMessage,
   })
 
+  const renderScreen = () => {
+    if (isConnected) return <QuickPressMenu />
+    if (isSignalingClosed) return <ReloadGuide />
+    return <QrCodeGuide controllerUrl={controllerUrl.toString()} />
+  }
+
   return (
     <Box position="relative" h="100dvh" bg="bg">
-      {isConnected ? <QuickPressMenu /> : <QrCodeGuide controllerUrl={controllerUrl.toString()} />}
+      {renderScreen()}
       {/* ゲーム画面は全面に広がるため、ヘッダーをあとに置いて前面に出す */}
       <Box position="absolute" top="0" insetX="0" px={8} py={3}>
         {/* 確認ダイアログを開いたまま切断されると開いた状態が残り、次の接続で勝手に開くため、接続が変わるたびに作り直す */}
