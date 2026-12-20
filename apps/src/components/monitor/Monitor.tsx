@@ -11,9 +11,20 @@ import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
 import { defaultPointerPosition } from '../../domain/pointer'
 import type { ControllerMessage } from '../../domain/controllerMessage'
+import clickSound from '../../assets/click.mp3'
+
+const clickAudio = new Audio(clickSound)
+
+const playClickSound = () => {
+  // 連打しても毎回頭から鳴らす。再生中に play() を呼んでも、頭に戻らないため
+  clickAudio.currentTime = 0
+  // PC のページを一度も操作していないと再生を止められるが、音が鳴らないだけなので、失敗は握りつぶす
+  clickAudio.play().catch(() => {})
+}
 
 // ボタンを離したときに、ポインターの下にある要素（ヘッダーのメニューなど）をクリックする
 const clickAt = (position: PointerPosition) => {
+  playClickSound()
   const clientX = position.x * window.innerWidth
   const clientY = position.y * window.innerHeight
   // ボタンの中のアイコン（SVG）が返ることもあり、SVG 要素には click() がないため、イベントを送って親へ伝える
