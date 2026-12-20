@@ -22,15 +22,6 @@ type UseWebRtcDataChannelResult = {
 const buildSignalingUrl = (signalingUrl: string, roomId: string) =>
   `${signalingUrl}?room=${encodeURIComponent(roomId)}`
 
-const parseMessage = (data: unknown): SignalingMessage | null => {
-  try {
-    return JSON.parse(String(data)) as SignalingMessage
-  } catch (error) {
-    console.error(error)
-    return null
-  }
-}
-
 export const useWebRtcDataChannel = ({
   roomId,
   isInitiator,
@@ -118,23 +109,23 @@ export const useWebRtcDataChannel = ({
     }
 
     const addIceCandidate = async (candidate: RTCIceCandidateInit) => {
-      if (pc.remoteDescription) {
-        await pc.addIceCandidate(candidate)
+      if (!pc.remoteDescription) {
+        pendingCandidates.push(candidate)
         return
       }
-      pendingCandidates.push(candidate)
+      // candidate が 1 つ失敗しても、ほかの candidate で接続できることがあるため、例外にせずログだけにする
+      try {
+        await pc.addIceCandidate(candidate)
+      } catch (error) {
+        console.error(error)
+      }
     }
 
     const flushPendingCandidates = async () => {
-      if (pendingCandidates.length === 0) return
       const candidates = pendingCandidates
       pendingCandidates = []
       for (const candidate of candidates) {
-        try {
-          await pc.addIceCandidate(candidate)
-        } catch (error) {
-          console.error(error)
-        }
+        await addIceCandidate(candidate)
       }
     }
 
@@ -186,9 +177,7 @@ export const useWebRtcDataChannel = ({
     }
 
     ws.onmessage = async (event) => {
-      const message = parseMessage(event.data)
-      if (!message) return
-      await handleSignal(message)
+      await handleSignal(JSON.parse(String(event.data)) as SignalingMessage)
     }
 
     return () => {
