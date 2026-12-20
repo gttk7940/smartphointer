@@ -79,5 +79,5 @@ PR ごとに、GitHub Actions（`.github/workflows/check.yml`）が apps の lin
 
 ## 環境変数
 
-- `VITE_SIGNALING_URL`: apps が使うシグナリング WebSocket URL。`apps/.env.local` または GitHub Actions Variables。localhost で開いた apps は無視されます。
+- `VITE_SIGNALING_URL`: apps が使うシグナリング WebSocket URL。`apps/.env.local` または GitHub Actions Variables。開発サーバー（`npm run dev`）では無視され、`ws://localhost:8080` を使います。
 - `PORT`: server の listen port（既定 8080。Cloud Run が自動で上書き）。
