@@ -32,7 +32,7 @@ PC とスマホは WebRTC で直接つながり、ジャイロセンサーの値
 
 ## ローカルで動かす
 
-Node.js 20.19 以上（または 22.12 以上）が必要です。localhost で開いた apps は、必ず `ws://localhost:8080` のサーバーにつなぐので、ローカルで試すときは server も起動します。ターミナルを 2 つ開き、それぞれで実行してください。
+Node.js 20.19 以上（または 22.12 以上）が必要です。開発サーバー（`npm run dev`）の apps は、必ず `ws://localhost:8080` のサーバーにつなぐので、ローカルで試すときは server も起動します。ターミナルを 2 つ開き、それぞれで実行してください。
 
 ```
 cd apps
@@ -53,7 +53,7 @@ npm run dev
 **apps**（`apps/` 配下）
 - `npm run dev` ローカル開発サーバー
 - `npm run build` 型チェック + 本番ビルド（出力: `dist/`）
-- `npm run preview` ビルド成果物をローカルでプレビュー
+- `npm run preview` ビルド成果物をローカルでプレビュー（接続先は `VITE_SIGNALING_URL`。`apps/.env.local` に書く）
 - `npm run lint` ESLint
 
 **server**（`server/` 配下）
