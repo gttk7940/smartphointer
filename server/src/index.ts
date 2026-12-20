@@ -22,13 +22,11 @@ const getOrCreateRoomConnections = (roomId: string) => {
   return created
 }
 
-// デバッグ用
+// デバッグ用。roomId は部屋に入るための合言葉にあたるので出さず、数だけにする。
+// オブジェクトを渡すと長いときに複数行になり、ログで読み返しにくいため、1 行の文字列にする
 const logRooms = () => {
-  const summary = Array.from(rooms.entries()).map(([roomId, connections]) => ({
-    roomId,
-    count: connections.size,
-  }))
-  console.log({ rooms: summary })
+  const connectionCount = Array.from(rooms.values()).reduce((sum, connections) => sum + connections.size, 0)
+  console.log(`rooms: ${rooms.size}, connections: ${connectionCount}`)
 }
 
 // 同じルーム内の他の接続にメッセージを転送
@@ -77,16 +75,17 @@ wss.on('connection', (ws, req) => {
     broadcast(roomId, data, ws)
   })
 
-  const cleanup = () => {
+  ws.on('close', () => {
     connections.delete(ws)
     if (connections.size === 0) {
       rooms.delete(roomId)
     }
     logRooms()
-  }
+  })
 
-  ws.on('close', cleanup)
-  ws.on('error', cleanup)
+  // error のあとには必ず close も来るので、後始末は close だけで行う（両方で行うと 2 回走る）。
+  // error のハンドラーがないとプロセスが落ちるため、理由をログに出すだけにする
+  ws.on('error', (error) => console.error(`websocket error: ${error.message}`))
 })
 
 console.log(`signaling server listening on ${port}`)
