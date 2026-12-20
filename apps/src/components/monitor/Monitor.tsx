@@ -9,7 +9,6 @@ import { QuickPressMenu } from './quickPress/QuickPressMenu'
 import { PointerLayer } from './PointerLayer'
 import { QrCodeGuide } from './QrCodeGuide'
 import type { PointerPosition } from '../../domain/pointer'
-import { defaultPointerPosition } from '../../domain/pointer'
 import type { ControllerMessage } from '../../domain/controllerMessage'
 
 // ボタンを離したときに、ポインターの下にある要素（ヘッダーのメニューなど）をクリックする
@@ -24,7 +23,7 @@ const clickAt = (position: PointerPosition) => {
 
 export const Monitor: FC = () => {
   const roomId = useOrCreateRoomId()
-  const [position, setPosition] = useState<PointerPosition>(defaultPointerPosition)
+  const [position, setPosition] = useState<PointerPosition>({ x: 0.5, y: 0.5 })
   const [isPressed, setIsPressed] = useState(false)
   const [hoveredButton, setHoveredButton] = useState<HTMLButtonElement | null>(null)
 

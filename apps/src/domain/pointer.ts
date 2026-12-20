@@ -4,11 +4,6 @@ export type PointerPosition = {
   y: number
 }
 
-export const defaultPointerPosition: PointerPosition = {
-  x: 0.5,
-  y: 0.5,
-}
-
 export type Angles = {
   alpha: number
   beta: number
