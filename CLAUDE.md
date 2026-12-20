@@ -5,7 +5,7 @@
 ## アプリの概要
 
 本アプリは Web アプリであり、スマホと PC を使いレーザーポインター機能を提供する。
-スマホをレーザーポインターとして使うことが技術的に可能かの PoC が目的である。
+スマホをレーザーポインターとして使うことが技術的に可能かの PoC が目的である。5 × 5 早押しのゲームは、動作確認のために作った。
 依存ライブラリと実装はできるだけ最小限・シンプルに保つ。
 
 ## 技術スタック
@@ -42,7 +42,7 @@
 
 ### シグナリングサーバー
 
-モニターアプリとコントローラーアプリの P2P 通信を確立する。
+モニターアプリとコントローラーアプリの P2P 通信を確立する。接続の仕様（ルーム上限、メッセージの上限、許可する Origin）は README の「シグナリングサーバー仕様」を参照。
 
 ### モニターアプリ
 
@@ -90,7 +90,7 @@ smartphointer/
 │   │   │   │   ├── Clicker.tsx               調整完了後の操作画面。「クリック」ボタンを押した・離したことを送る
 │   │   │   │   └── NotConnectedGuide.tsx     接続していないときに、QR コードを読み取るよう案内する
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
-│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した position を PointerLayer に渡す
+│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した位置・押している状態・ポインターの下のボタンを PointerLayer に渡し、ボタンを離したときに位置の要素へ click を送る
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
 │   │   │       ├── PointerLayer.tsx  接続中、画面全体の前面にポインター（SVG）を重ねて表示する層。押している間は波紋つきの画像にフェードで切り替える。Monitor が受信時に決めたポインターの下のボタンに data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   │       └── quickPress/   5 × 5 早押しのコンポーネント
@@ -99,6 +99,7 @@ smartphointer/
 │   │   │           ├── QuickPressBoard.tsx 5 × 5 のマス
 │   │   │           └── QuickPressScoreboard.tsx / QuickPressIntroDialog.tsx / QuickPressGameOverDialog.tsx  スコア表示と、説明（数字の色の見本つき）・ゲームオーバーのダイアログ
 │   │   ├── domain/
+│   │   │   ├── controllerMessage.ts スマホからモニターへ送るメッセージの型（pointer / press）
 │   │   │   ├── pointer.ts     PointerPosition（画面の比率）, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方と色、数字が出る間隔、数字を出すマスの選び方
 │   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
@@ -127,14 +128,24 @@ smartphointer/
 ## 既知の特性・注意点
 
 - **iOS の DeviceOrientationEvent**: ユーザー操作起点の `requestPermission()` が必要。`useDeviceOrientation` で対応済み。許可拒否時は `window.alert`。
-- **再接続**: 切断されると、PC（Monitor）は同じ roomId のまま接続をやり直し、次のスマホを待つ。スマホ（Controller）は自動では繋ぎ直さず「接続されていません」の画面になるので、QR コードを読み取り直して繋ぐ。
-- **ルーム上限**: server 側は同一ルーム最大 2 接続、3 番目は `1008 'room is full'` で拒否。
-- **Origin の制限**: server は `https://gttk7940.github.io` と `http://localhost` 以外の Origin を拒否する。配信元のドメインを変えたら `server/src/index.ts` も直して再デプロイする。
+- **再接続**: 切断されると、PC（Monitor）は同じ roomId のまま接続をやり直し、次のスマホを待つ。接続の途中で別のスマホが来たときや、相手のスリープや電波切れで通信が途絶え ICE が failed になったときも同じ。スマホ（Controller）は自動では繋ぎ直さず「接続されていません」の画面になるので、QR コードを読み取り直して繋ぐ。
+- **TURN サーバーなし**: STUN だけを使うので、機器どうしが直接通信できないネットワークの組み合わせでは接続できない（Issue #36 は未対応）。
+- **押したまま切断されたとき**: PC は「押している状態」を残すので、次の接続の直後は、ポインターが押した見た目で出る。スマホを動かして押して離せば直る（未対応）。
+- **サーバーの制限**: ルーム上限・メッセージの上限・Origin は README の「シグナリングサーバー仕様」のとおり。配信元のドメインを変えたら `server/src/index.ts` の Origin も直して再デプロイする。
 - **`react-device-detect`** で Monitor/Controller を切替えているため、PC で開きたいのに iPad 等の判定で Controller になることがある。デバッグ時は端末判定を意識する。
 
-## 私（Claude）が編集を始める前に
+## 編集を始める前に
 
 - 仕様・運用ともに本ファイル、使い方は README.md。情報源を二重化しない。
 - ドキュメントだけを根拠にせず、コードと CI 設定を読んで実装と乖離していないか確認する。
-- バグ修正・リファクタを始める前にユーザーの承認を取る方針（過去のやり取り）。
-- コンポーネントは 1 ファイルに 1 つだけ export し、ファイル名とコンポーネント名をそろえる。
+- バグ修正・リファクタを始める前にユーザーの承認を取る。
+
+## 規約
+
+- コードコメントは Why / Why not だけを書き、実装の言い換えは書かない。ただし `domain/quickPress.ts` と `hooks/useQuickPress.ts` は、単位や手順を説明するジュニア向けの補足コメントを書いてよい
+- コンポーネントは 1 ファイルに 1 つだけ export し、ファイル名とコンポーネント名をそろえる
+- 画面の文言は「モニター」と書き、カタカナ語の語末 -er / -or / -ar は長音「ー」を付ける（サーバー、ユーザー、ポインター）
+- UI は Chakra UI の部品とトークンを使い、スタイルのベタ書きは基本しない
+- `useEffect` は、接続・タイマー・DOM など React の外との同期だけに使う。値の計算や状態の更新は、描画中やイベントハンドラーで行う
+- 実装はシンプルさを優先する。Issue は「困る頻度」と「足すコードの量・難しさ」で本当に対応するかを判断し、見合わなければ理由を書いて見送る（not planned でクローズ）
+- コミットメッセージ、PR のタイトルと説明は日本語で書く。PR で Issue を直すときは、本文に「Closes #番号」を書く
