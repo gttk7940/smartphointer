@@ -102,7 +102,7 @@ smartphointer/
 │   │   │   ├── controllerMessage.ts スマホからモニターへ送るメッセージの型（pointer / press）
 │   │   │   ├── pointer.ts     PointerPosition（画面の比率）, PointerCalibration, toPointerPosition（角度の最短経路補間）
 │   │   │   ├── quickPress.ts  早押しのマスの数、数字の減り方と色、数字が出る間隔、数字を出すマスの選び方
-│   │   │   └── signaling.ts   getSignalingUrl()（localhost なら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
+│   │   │   └── signaling.ts   getSignalingUrl()（開発サーバーなら ws://localhost:8080、それ以外は VITE_SIGNALING_URL）
 │   │   └── hooks/
 │   │       ├── useRoomId.ts   URL の ?room=... を取得。PC 用の useOrCreateRoomId は、無ければ UUID を作る
 │   │       ├── useDeviceOrientation.ts deviceorientation event の購読（alpha と beta を返す）＋ iOS の requestPermission 対応
