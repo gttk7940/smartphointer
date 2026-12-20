@@ -38,7 +38,7 @@ export const CalibrationGuide: FC<CalibrationGuideProps> = ({ corner, onConfirm 
       <VStack flex="1" justify="center" gap={8}>
         <Image src={illustration} alt="" w="64" />
         <Text textAlign="center" fontSize="xl" fontWeight="bold">
-          スマホの上部を
+          スマホの頭を
           <br />
           モニターの{cornerLabel}に向けた状態で
           <br />
