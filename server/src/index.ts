@@ -4,7 +4,7 @@ const port = Number(process.env.PORT ?? 8080)
 
 const rooms = new Map<string, Set<WebSocket>>()
 
-// シグナリングでやり取りする SDP や ICE candidate は数 KB なので、既定の 100 MB では大きすぎる。
+// シグナリングでやり取りする SDP（ICE の候補を含む）は数 KB なので、既定の 100 MB では大きすぎる。
 // 大きなメッセージを送り付けられてメモリが尽き、サーバーが落ちるのを防ぐ
 const wss = new WebSocketServer({ port, maxPayload: 64 * 1024 })
 

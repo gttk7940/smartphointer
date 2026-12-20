@@ -122,7 +122,7 @@ smartphointer/
 2. スマホで QR を読み取ると同じ URL の Controller が起動
 3. 双方が同じ `roomId` で WebSocket（シグナリング）に接続
 4. 接続後すぐ `{type:'ready'}` を送信。両者が `ready` を受け取ると Initiator（Monitor）が offer を作成
-5. offer/answer/candidate を WebSocket 経由で交換し RTCDataChannel `controller` を確立
+5. ICE の候補を集め終えてから、候補を含めた offer/answer を WebSocket 経由で交換し RTCDataChannel `controller` を確立
 6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'press', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、クリック音を鳴らし、ポインターの位置の要素へ click イベントを送る
 7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を画面の比率（左上 0、右下 1）に変換 → Monitor の PointerLayer へ
 

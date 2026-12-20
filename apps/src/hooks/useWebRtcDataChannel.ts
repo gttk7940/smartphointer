@@ -4,7 +4,6 @@ type SignalingMessage =
   | { type: 'ready' }
   | { type: 'offer'; payload: RTCSessionDescriptionInit }
   | { type: 'answer'; payload: RTCSessionDescriptionInit }
-  | { type: 'candidate'; payload: RTCIceCandidateInit }
 
 type UseWebRtcDataChannelOptions = {
   roomId: string | null
@@ -52,8 +51,6 @@ export const useWebRtcDataChannel = ({
     }
 
     let offerStarted = false
-    // SDP が届く前の ICE candidate を一時保持する。
-    let pendingCandidates: RTCIceCandidateInit[] = []
 
     const ws = new WebSocket(buildSignalingUrl(signalingUrl, roomId))
     const pc = new RTCPeerConnection({
@@ -94,12 +91,6 @@ export const useWebRtcDataChannel = ({
       if (pc.connectionState === 'failed') handleClose()
     }
 
-    pc.onicecandidate = (event) => {
-      if (event.candidate) {
-        sendSignal({ type: 'candidate', payload: event.candidate.toJSON() })
-      }
-    }
-
     if (isInitiator) {
       setupDataChannel(pc.createDataChannel('controller'))
     } else {
@@ -108,33 +99,23 @@ export const useWebRtcDataChannel = ({
       }
     }
 
-    const addIceCandidate = async (candidate: RTCIceCandidateInit) => {
-      if (!pc.remoteDescription) {
-        pendingCandidates.push(candidate)
-        return
-      }
-      // candidate が 1 つ失敗しても、ほかの candidate で接続できることがあるため、例外にせずログだけにする
-      try {
-        await pc.addIceCandidate(candidate)
-      } catch (error) {
-        console.error(error)
-      }
-    }
-
-    const flushPendingCandidates = async () => {
-      const candidates = pendingCandidates
-      pendingCandidates = []
-      for (const candidate of candidates) {
-        await addIceCandidate(candidate)
-      }
-    }
+    // 候補を見つけるたびに送る方式（Trickle ICE）は速くつながるが、SDP より先に届いた候補を溜めておく処理が要る。
+    // つなぐのは最初の 1 回だけなので、候補を集め終えるまで待ち、すべての候補を含めた SDP を 1 回で送る
+    const gatherIceCandidates = () =>
+      new Promise<RTCSessionDescriptionInit>((resolve) => {
+        const resolveIfComplete = () => {
+          if (pc.iceGatheringState === 'complete' && pc.localDescription) resolve(pc.localDescription.toJSON())
+        }
+        pc.onicegatheringstatechange = resolveIfComplete
+        resolveIfComplete()
+      })
 
     const startOffer = async () => {
       if (offerStarted) return
       offerStarted = true
       const offer = await pc.createOffer()
       await pc.setLocalDescription(offer)
-      sendSignal({ type: 'offer', payload: offer })
+      sendSignal({ type: 'offer', payload: await gatherIceCandidates() })
     }
 
     const handleSignal = async (message: SignalingMessage) => {
@@ -156,19 +137,14 @@ export const useWebRtcDataChannel = ({
         case 'offer': {
           if (isInitiator) return
           await pc.setRemoteDescription(message.payload)
-          await flushPendingCandidates()
           const answer = await pc.createAnswer()
           await pc.setLocalDescription(answer)
-          sendSignal({ type: 'answer', payload: answer })
+          sendSignal({ type: 'answer', payload: await gatherIceCandidates() })
           return
         }
         case 'answer':
           if (!isInitiator) return
           await pc.setRemoteDescription(message.payload)
-          await flushPendingCandidates()
-          return
-        case 'candidate':
-          await addIceCandidate(message.payload)
       }
     }
 
