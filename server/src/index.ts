@@ -50,7 +50,8 @@ wss.on('connection', (ws, req) => {
     return
   }
 
-  const url = new URL(req.url ?? '/', 'http://localhost')
+  // req.url はホスト名を含まず、URL クラスはベースがないと解析できないため、ダミーのベースを補う
+  const url = new URL(req.url ?? '/', 'http://example')
   // ルーム識別のために room パラメーターを必須化
   const roomId = url.searchParams.get('room')
   if (roomId === null || roomId === '') {
