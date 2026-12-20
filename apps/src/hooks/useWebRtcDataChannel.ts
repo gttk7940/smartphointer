@@ -17,7 +17,6 @@ type UseWebRtcDataChannelResult = {
   send: (data: string) => void
   disconnect: () => void
   isConnected: boolean
-  isSignalingClosed: boolean
 }
 
 const buildSignalingUrl = (signalingUrl: string, roomId: string) =>
@@ -32,8 +31,6 @@ export const useWebRtcDataChannel = ({
   const [isConnected, setIsConnected] = useState(false)
   // 切断後に Monitor が同じ roomId で次の接続を待てるよう、effect を張り直すための番号
   const [session, setSession] = useState(0)
-  // 切れたときの session を覚えておく。真偽値にすると、やり直したときに false へ戻す処理が要るため
-  const [closedSession, setClosedSession] = useState<number | null>(null)
   const channelRef = useRef<RTCDataChannel | null>(null)
   // onMessage を effect の依存に入れると、呼び出し側が関数を作り直すたびに接続が張り直されるため、Effect Event 経由で呼ぶ
   const handleMessage = useEffectEvent((data: string) => onMessage?.(data))
@@ -80,8 +77,7 @@ export const useWebRtcDataChannel = ({
 
       channel.onopen = () => {
         setIsConnected(true)
-        // P2P が確立したらシグナリングは不要なので閉じる。自分で閉じるときは、切れたとは扱わない
-        ws.onclose = null
+        // P2P が確立したらシグナリングは不要なので閉じる。
         ws.close()
       }
 
@@ -180,10 +176,6 @@ export const useWebRtcDataChannel = ({
       sendSignal({ type: 'ready' })
     }
 
-    // Cloud Run はつないだままの WebSocket をタイムアウト（既定 5 分）で切り、相手が来てもつながらなくなる。
-    // つなぎ直すとタブを開いている間ずっとサーバー代がかかるため、つなぎ直さずに画面で再読み込みを促す
-    ws.onclose = () => setClosedSession(session)
-
     ws.onmessage = async (event) => {
       await handleSignal(JSON.parse(String(event.data)) as SignalingMessage)
     }
@@ -193,11 +185,10 @@ export const useWebRtcDataChannel = ({
       if (channelRef.current) channelRef.current.onclose = null
       channelRef.current?.close()
       pc.close()
-      ws.onclose = null
       ws.close()
       channelRef.current = null
     }
   }, [isInitiator, roomId, signalingUrl, session])
 
-  return { send, disconnect, isConnected, isSignalingClosed: closedSession === session }
+  return { send, disconnect, isConnected }
 }
