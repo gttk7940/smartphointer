@@ -31,13 +31,10 @@ const logRooms = () => {
 
 // 同じルーム内の他の接続にメッセージを転送
 const broadcast = (
-  roomId: string,
+  connections: Set<WebSocket>,
   data: WebSocket.RawData,
   sender: WebSocket,
 ) => {
-  const connections = rooms.get(roomId)
-  if (connections === undefined) return
-
   const payload = data.toString()
   connections.forEach((connection) => {
     if (connection === sender || connection.readyState !== WebSocket.OPEN) {
@@ -72,7 +69,7 @@ wss.on('connection', (ws, req) => {
   logRooms()
 
   ws.on('message', (data) => {
-    broadcast(roomId, data, ws)
+    broadcast(connections, data, ws)
   })
 
   ws.on('close', () => {
