@@ -23,6 +23,8 @@ export const QrCodeGuide: FC<QrCodeGuideProps> = ({ controllerUrl }) => {
               スマホがレーザーポインターになるアプリです。
               <br />
               詳しい使い方は右上の三点リーダーから。
+              <br />
+              スマホがつながらないときは、このページを再読み込みしてください。
             </Text>
           </VStack>
         </Card.Body>
