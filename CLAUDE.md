@@ -90,7 +90,7 @@ smartphointer/
 │   │   │   │   ├── Clicker.tsx               調整完了後の操作画面。「クリック」ボタンを押した・離したことを送る
 │   │   │   │   └── NotConnectedGuide.tsx     接続していないときに、QR コードを読み取るよう案内する
 │   │   │   └── monitor/       PC 側。Monitor.tsx が状態を持ち、表示する画面を出し分ける
-│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した位置・押している状態・ポインターの下のボタンを PointerLayer に渡し、ボタンを離したときに位置の要素へ click を送る
+│   │   │       ├── Monitor.tsx       WebRTC initiator。受信した位置・押している状態・ポインターの下のボタンを PointerLayer に渡し、ボタンを離したときに位置の要素へ click を送り、クリック音を鳴らす
 │   │   │       ├── QrCodeGuide.tsx   接続前に QR コードを表示し、読み取るよう案内
 │   │   │       ├── PointerLayer.tsx  接続中、画面全体の前面にポインター（SVG）を重ねて表示する層。押している間は波紋つきの画像にフェードで切り替える。Monitor が受信時に決めたポインターの下のボタンに data-hover を付け、マウスのホバーと同じ見た目にする
 │   │   │       └── quickPress/   5 × 5 早押しのコンポーネント
@@ -98,6 +98,7 @@ smartphointer/
 │   │   │           ├── QuickPress.tsx    5 × 5 早押しの画面。盤面（QuickPressBoard）・スコア・ダイアログを組み合わせる
 │   │   │           ├── QuickPressBoard.tsx 5 × 5 のマス
 │   │   │           └── QuickPressScoreboard.tsx / QuickPressIntroDialog.tsx / QuickPressGameOverDialog.tsx  スコア表示と、説明（数字の色の見本つき）・ゲームオーバーのダイアログ
+│   │   ├── assets/            画像（SVG）とクリック音（click.mp3、自作）
 │   │   ├── domain/
 │   │   │   ├── controllerMessage.ts スマホからモニターへ送るメッセージの型（pointer / press）
 │   │   │   ├── pointer.ts     PointerPosition（画面の比率）, PointerCalibration, toPointerPosition（角度の最短経路補間）
@@ -122,7 +123,7 @@ smartphointer/
 3. 双方が同じ `roomId` で WebSocket（シグナリング）に接続
 4. 接続後すぐ `{type:'ready'}` を送信。両者が `ready` を受け取ると Initiator（Monitor）が offer を作成
 5. offer/answer/candidate を WebSocket 経由で交換し RTCDataChannel `controller` を確立
-6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'press', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、ポインターの位置の要素へ click イベントを送る
+6. `onopen` で WebSocket は閉じる。以降 Controller → Monitor へ `{type:'pointer', payload:{x,y}}` と `{type:'press', payload:{isPressed}}` を流す。Monitor は押していた状態から離されたときに、クリック音を鳴らし、ポインターの位置の要素へ click イベントを送る
 7. ジャイロ値 (alpha, beta) は `usePointer` でキャリブ範囲（topLeft/bottomRight）を画面の比率（左上 0、右下 1）に変換 → Monitor の PointerLayer へ
 
 ## 既知の特性・注意点
@@ -132,6 +133,7 @@ smartphointer/
 - **TURN サーバーなし**: STUN だけを使うので、機器どうしが直接通信できないネットワークの組み合わせでは接続できない（Issue #36 は未対応）。
 - **押したまま切断されたとき**: PC は「押している状態」を残すので、次の接続の直後は、ポインターが押した見た目で出る。スマホを動かして押して離せば直る（未対応）。
 - **サーバーの制限**: ルーム上限・メッセージの上限・Origin は README の「シグナリングサーバー仕様」のとおり。配信元のドメインを変えたら `server/src/index.ts` の Origin も直して再デプロイする。
+- **クリック音**: ブラウザの自動再生の制限で、PC のページを一度も操作（マウスのクリックなど）していないと、音が鳴らないことがある（未対応）。
 - **`react-device-detect`** で Monitor/Controller を切替えているため、PC で開きたいのに iPad 等の判定で Controller になることがある。デバッグ時は端末判定を意識する。
 
 ## 編集を始める前に
