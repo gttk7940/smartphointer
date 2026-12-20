@@ -1,26 +1,57 @@
 # smartphointer
 
-スマホをレーザーポインターにして、PC の画面で遊べる Web アプリ。スマホのジャイロセンサーの値を WebRTC で PC に送り、PC の画面にポインターを重ねて表示します。ポインターを合わせてスマホのボタンを押すとクリックになり、5 × 5 早押しのゲームを遊べます。
+スマホをレーザーポインターにして、PC の画面で遊べる Web アプリです。スマホのジャイロセンサーの値を WebRTC で PC に送り、PC の画面にポインターを重ねて表示します。ポインターを合わせてスマホのボタンを押すとクリックになり、5 × 5 早押しのゲームを遊べます。
 
-## ディレクトリ構成
-- `apps/` モニター・コントローラー兼用 SPA（Vite + React 19 + Chakra UI v3）
-- `server/` シグナリング用 WebSocket サーバー（Cloud Run）
-- 仕様と実装メモは `CLAUDE.md`
+<p>
+  <img src="docs/screenshots/pc-game.png" alt="PC の画面。5 × 5 の盤面に数字が並び、ポインターが重なっている" width="560">
+  <img src="docs/screenshots/phone-controller.png" alt="スマホの画面。大きな「クリック」ボタンがある" width="150">
+</p>
 
-## セットアップ
+## 試してみる
+
+公開ページ: https://gttk7940.github.io/smartphointer/
+
+PC のブラウザと、ジャイロセンサーを使えるスマホを用意します。
+
+1. PC で公開ページを開くと、QR コードが表示されます。
+2. スマホのカメラで QR コードを読み取り、開いたページで「センサーの使用を許可」を押します。
+3. 案内に従い、スマホの上部を PC の画面の左上端、右下端に向けて、それぞれボタンを押します（位置の調整）。
+4. スマホを動かすと、PC の画面のポインターが動きます。「クリック」ボタンを押すと、ポインターの位置にあるものをクリックします。「5 × 5 早押し」を選んで遊びます。
+
+つながらないときや、動きが遅いときは、次の点を確認してください。
+
+- TURN サーバーを使っていないため、会社や学校のネットワークなど、機器どうしが直接通信できない環境では接続できないことがあります。PC とスマホを同じ Wi-Fi につなぐと、つながりやすくなることがあります
+- しばらく使われていないと、サーバーの起動に数秒かかり、最初の接続が遅れることがあります
+- iPad などのタブレットは、PC ではなくスマホ側として扱われることがあります
+
+## 仕組みと構成
+
+PC とスマホは WebRTC で直接つながり、ジャイロセンサーの値は PC に直接届きます。サーバーは、つなぐための情報を相手に渡すだけ（シグナリング）で、値は通りません。
+
+- `apps/` モニター・コントローラー兼用 SPA（Vite + React 19 + Chakra UI v3）。GitHub Pages で公開
+- `server/` シグナリング用 WebSocket サーバー（Node.js）。Cloud Run で動かす
+- 仕様と実装メモは `CLAUDE.md`（Claude Code 向けの作業ガイドを兼ねる）
+
+## ローカルで動かす
+
+Node.js 20.19 以上（または 22.12 以上）が必要です。localhost で開いた apps は、必ず `ws://localhost:8080` のサーバーにつなぐので、ローカルで試すときは server も起動します。ターミナルを 2 つ開き、それぞれで実行してください。
+
 ```
-cd apps && npm install
-cd server && npm install     # ローカルでシグナリングサーバーを動かす場合のみ
+cd apps
+npm install
+npm run dev
 ```
 
-## ローカル開発
-別ターミナルで両方を起動：
-- apps: `cd apps && npm run dev`
-- server: `cd server && npm run dev`
+```
+cd server
+npm install
+npm run dev
+```
 
-localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://localhost:8080` を強制使用します（`apps/src/domain/signaling.ts`）。
+ローカルの apps をスマホの実機で開くのはおすすめしません。ジャイロセンサーは HTTPS のページでしか使えず、server も、接続を許可しているのが公開ページと `localhost` だけだからです。スマホの実機で確かめるときは、公開ページを使ってください。
 
 ## スクリプト
+
 **apps**（`apps/` 配下）
 - `npm run dev` ローカル開発サーバー
 - `npm run build` 型チェック + 本番ビルド（出力: `dist/`）
@@ -34,11 +65,15 @@ localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://local
 - `npm run deploy` Cloud Run へデプロイ（前提：`gcloud` CLI、`gcloud auth login` 済み、`smartphointer` プロジェクトへのアクセス権）
 
 ## デプロイ
+
+PR ごとに、GitHub Actions（`.github/workflows/check.yml`）が apps の lint・build と server の build を確かめます。
+
 **apps（GitHub Pages）** — main への push を契機に GitHub Actions（`.github/workflows/deploy.yml`）が自動でビルドと Pages へのアップロードを行います。ビルド時に GitHub Actions のリポジトリ Variables `VITE_SIGNALING_URL`（`wss://...`）が埋め込まれます。
 
-**server（Cloud Run）** — `cd server && npm run deploy` を手動で実行。デプロイ先: `smartphointer-signaling`（asia-northeast1, min 0 / max 1, 256Mi, 1 CPU）。URL が変わったら GitHub Actions Variables の `VITE_SIGNALING_URL` を更新し、apps を再デプロイ。
+**server（Cloud Run）** — `cd server && npm run deploy` を手動で実行します。デプロイ先: `smartphointer-signaling`（asia-northeast1, min 0 / max 1, 256Mi, 1 CPU）。URL が変わったら GitHub Actions Variables の `VITE_SIGNALING_URL` を更新し、apps を再デプロイしてください。
 
 ## シグナリングサーバー仕様
+
 - 接続 URL: `ws://localhost:8080/?room=<id>` または `wss://<Cloud Run URL>/?room=<id>`
 - 1 ルーム最大 2 接続まで（3 番目は `1008 'room is full'` で切断）
 - 受信メッセージは同ルームの他方の接続へ転送
@@ -46,5 +81,6 @@ localhost で開いた apps は `VITE_SIGNALING_URL` を無視して `ws://local
 - 接続できるのは、Origin が `https://gttk7940.github.io` か `http://localhost`（ポートは問わない）のページだけ（それ以外は `1008 'origin not allowed'` で切断）
 
 ## 環境変数
+
 - `VITE_SIGNALING_URL`: apps が使うシグナリング WebSocket URL。`apps/.env.local` または GitHub Actions Variables。localhost で開いた apps は無視されます。
 - `PORT`: server の listen port（既定 8080。Cloud Run が自動で上書き）。
